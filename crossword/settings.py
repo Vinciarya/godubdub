@@ -16,3 +16,30 @@ MIN_ANSWER_LENGTH: Final = 3
 MAX_ANSWER_LENGTH: Final = GRID_SIZE
 MAX_NAMES_PER_PUZZLE: Final = 4
 TARGET_SCORES: Final = (5, 6)
+
+NEWS_SECTIONS: Final = (
+    (Topic.SPORTS, "news/Sports", 6),
+    (Topic.ENTERTAINMENT, "news/Arts_and_Entertainment", 6),
+    (Topic.CURRENT_AFFAIRS, "news/Politics", 2),
+    (Topic.CURRENT_AFFAIRS, "news/Business", 2),
+    (Topic.CURRENT_AFFAIRS, "news/Technology", 2),
+    (Topic.OTHER, "news/Health", 3),
+)
+MIN_ARTICLE_WORDS: Final = 100
+MAX_ARTICLE_WORDS: Final = 500
+MAX_ARTICLES_PER_OUTLET: Final = 2
+
+SAD_CHECK_WORDS: Final = 50
+SAD_WORDS: Final = (
+    "abuse|accident|accused|airstrike|airstrikes|arrest|arrested|assault|assaulted|attack|"
+    "attacks|avalanche|blast|bomb|bombed|break-in|burglary|charged|collision|condolences|"
+    "convicted|crash|crashes|crime|crimes|criminal|cyclone|dead|death|deaths|detained|died|"
+    "dies|drought|drowned|drowning|earthquake|explosion|fatal|fighting|flood|floods|fraud|"
+    "funeral|guilty|gunman|hacked|hacker|hit-and-run|hostage|hurricane|jailed|kidnapped|killed|"
+    "killing|kills|landslide|laundering|loses life|lost her life|lost his life|lost their life|"
+    "manslaughter|memorial|memoriam|military strike|military strikes|missile|mourns|murder|"
+    "murdered|obituary|passed away|passes away|police|raid|rape|raped|refugee|refugees|robbery|"
+    "shooting|smuggling|stabbed|stabbing|stolen|suicide|suspect|terrorism|terrorist|theft|"
+    "tornado|trafficking|tragedy|tragic|tribute|tributes|tsunami|typhoon|victim|victims|"
+    "violence|war|wildfire"
+)
