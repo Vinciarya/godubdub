@@ -1,3 +1,4 @@
+import gzip
 import json
 import time
 from collections import Counter
@@ -491,6 +492,22 @@ def test_a_slow_service_is_dropped_at_the_time_limit(
 
     assert_fails(tmp_path, "tries made: 3.*no reply within 0.3 seconds")
     assert time.monotonic() - started < local_server.GENEROUS_SECONDS
+
+
+def test_a_compressed_reply_is_read(service: "local_server.Provider", tmp_path: Path) -> None:
+    def compressed(connection: local_server.Connection) -> None:
+        category = connection.server.requests[-1]["categoryUri"]
+        found = {"articles": {"results": plenty()[category]}}
+        payload = gzip.compress(json.dumps(found).encode())
+        connection.send_response(200)
+        connection.send_header("Content-Encoding", "gzip")
+        connection.send_header("Content-Length", str(len(payload)))
+        connection.end_headers()
+        connection.wfile.write(payload)
+
+    service.replies = [compressed]
+
+    assert len(load_daily_news(NEWS_DATE, KEY, tmp_path).articles) == 21
 
 
 def test_a_trickling_reply_is_dropped_at_the_time_limit(
