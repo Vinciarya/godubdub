@@ -107,11 +107,11 @@ def test_a_busy_provider_is_asked_again(provider: "Provider", status: int) -> No
     assert len(provider.requests) == 2
 
 
-@pytest.mark.parametrize("status", [400, 401, 402, 403, 404, 422])
+@pytest.mark.parametrize("status", [307, 400, 401, 402, 403, 404, 422])
 def test_a_refusal_that_will_not_change_fails_at_once(
     provider: "Provider", waits: list[float], status: int
 ) -> None:
-    provider.replies = [sends(status, {})]
+    provider.replies = [sends(status, {}, {"location": "/v1/elsewhere"})]
 
     with pytest.raises(AIRequestError, match="tries made: 1"):
         client_for(provider).ask("Solve 1A")
@@ -201,15 +201,30 @@ def test_an_error_says_what_failed_and_which_model(provider: "Provider") -> None
         client_for(provider).ask("Solve 1A")
 
 
-def test_the_key_is_never_shown(provider: "Provider") -> None:
-    provider.replies = [sends(401, {"error": {"message": f"Incorrect key: {KEY}"}})]
+@pytest.mark.parametrize("status", [200, 401])
+def test_the_key_is_never_shown(provider: "Provider", status: int) -> None:
+    provider.replies = [sends(status, {"error": {"message": f"Incorrect key: {KEY}"}})]
     client = client_for(provider)
 
     with pytest.raises(AIRequestError) as raised:
         client.ask("Solve 1A")
 
-    error = raised.value
-    assert KEY not in f"{error} {error!r} {error.__context__!r} {error.__cause__!r} {client!r}"
+    assert KEY not in everything_shown_by(raised.value, client)
+
+
+@pytest.mark.parametrize(
+    ("key", "prompt"), [("sk-secret\u2026", "Solve 1A"), (KEY, "Solve \ud800")]
+)
+def test_text_that_cannot_be_sent_fails_at_once_without_showing_the_key(
+    provider: "Provider", key: str, prompt: str
+) -> None:
+    client = AIClient(provider.url, key, "some-model", request_limit=10)
+
+    with pytest.raises(AIRequestError, match="tries made: 1.*cannot be sent") as raised:
+        client.ask(prompt)
+
+    assert key not in everything_shown_by(raised.value, client)
+    assert (raised.value.__context__, raised.value.__cause__) == (None, None)
 
 
 def test_an_empty_key_is_refused_at_once(provider: "Provider") -> None:
@@ -230,6 +245,10 @@ def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None
 
 def test_a_request_may_take_two_minutes() -> None:
     assert ai_client.TIME_LIMIT_SECONDS == 120
+
+
+def everything_shown_by(error: AIRequestError, client: AIClient) -> str:
+    return f"{error} {error!r} {error.__context__!r} {error.__cause__!r} {client!r}"
 
 
 def assert_dropped_at_the_time_limit(client: AIClient) -> None:

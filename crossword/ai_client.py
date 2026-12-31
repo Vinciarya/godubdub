@@ -38,7 +38,11 @@ class AIClient:
         self._request_limit = request_limit
         self._limit_used_up = f"the request limit of {request_limit} is used up"
         self._provider = openai.OpenAI(
-            base_url=url, api_key=api_key, max_retries=0, timeout=TIME_LIMIT_SECONDS
+            base_url=url,
+            api_key=api_key,
+            max_retries=0,
+            timeout=TIME_LIMIT_SECONDS,
+            http_client=openai.DefaultHttpx2Client(follow_redirects=False),
         )
 
     def ask(self, prompt: str) -> dict[str, Any]:
@@ -81,6 +85,8 @@ class AIClient:
             return _Failure(f"no reply within {TIME_LIMIT_SECONDS:g} seconds")
         except (openai.APIConnectionError, httpx2.RequestError):
             return _Failure("the connection failed")
+        except UnicodeEncodeError:
+            return _Failure("the key or the prompt cannot be sent", can_retry=False)
         completion = _json_object(body) or {}
         self._count_tokens(completion)
         return _reply_in(completion)
