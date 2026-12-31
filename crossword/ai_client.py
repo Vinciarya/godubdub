@@ -12,7 +12,6 @@ MAX_TRIES = 3
 LONGEST_WAIT_SECONDS = 60
 FIRST_WAIT_SECONDS = 2
 _BUSY_STATUSES = (408, 409, 429)
-_QUOTED_TEXT = re.compile(r'"(?:\\.|[^"\\])*"?')
 
 
 class AIRequestError(Exception):
@@ -45,14 +44,14 @@ class AIClient:
             http_client=openai.DefaultHttpx2Client(follow_redirects=False),
         )
 
-    def ask(self, prompt: str) -> dict[str, Any]:
+    def ask(self, prompt: str, field: str) -> dict[str, Any]:
         if self._is_request_limit_reached():
             raise self._error(self._limit_used_up, tries_made=0)
         tries_made = 0
         while True:
             self.requests_made += 1
             tries_made += 1
-            outcome = self._try_once(prompt)
+            outcome = self._try_once(prompt, field)
             if not isinstance(outcome, _Failure):
                 return outcome
             self._stop_if_another_try_is_pointless(outcome, tries_made)
@@ -76,7 +75,7 @@ class AIClient:
     def _is_request_limit_reached(self) -> bool:
         return self.requests_made >= self._request_limit
 
-    def _try_once(self, prompt: str) -> dict[str, Any] | _Failure:
+    def _try_once(self, prompt: str, field: str) -> dict[str, Any] | _Failure:
         try:
             body = self._send(prompt)
         except openai.APIStatusError as error:
@@ -89,7 +88,7 @@ class AIClient:
             return _Failure("the key or the prompt cannot be sent", can_retry=False)
         completion = _json_object(body) or {}
         self._count_tokens(completion)
-        return _reply_in(completion)
+        return _reply_in(completion, field)
 
     def _send(self, prompt: str) -> bytes:
         deadline = time.monotonic() + TIME_LIMIT_SECONDS
@@ -137,7 +136,7 @@ def _wait_after(failure: _Failure, tries_made: int) -> float:
     return float(FIRST_WAIT_SECONDS * 2 ** (tries_made - 1))
 
 
-def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | _Failure:
+def _reply_in(completion: dict[str, Any], field: str) -> dict[str, Any] | _Failure:
     try:
         choice = completion["choices"][0]
         text = choice["message"]["content"]
@@ -151,7 +150,10 @@ def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | _Failure:
         )
     if not isinstance(text, str):
         return _Failure("the reply had no text")
-    return _object_that_ends(text) or _Failure("the reply was not a JSON object with content")
+    reply = _object_that_ends(text)
+    if reply is None or field not in reply:
+        return _Failure(f"the reply did not end in a JSON object with {field}")
+    return reply
 
 
 def _object_that_ends(text: str) -> dict[str, Any] | None:
@@ -159,10 +161,7 @@ def _object_that_ends(text: str) -> dict[str, Any] | None:
     for brace in re.finditer("{", text):
         found = _json_object(text[brace.start() :])
         if found is not None:
-            before = _QUOTED_TEXT.sub("", text[: brace.start()])
-            opened = before.count("{"), before.count("[")
-            closed = before.count("}"), before.count("]")
-            return found if opened == closed else None
+            return found
     return None
 
 
