@@ -1,5 +1,6 @@
 import json
 import runpy
+from dataclasses import FrozenInstanceError, fields
 from datetime import date
 from pathlib import Path
 from typing import Any, Final
@@ -10,12 +11,14 @@ from crossword.data_classes import (
     Article,
     Attempt,
     Clue,
+    DailyNews,
     Direction,
     Persona,
     PersonaName,
     PlacedWord,
     Play,
     Puzzle,
+    RoundResult,
     Topic,
 )
 from crossword.settings import PERSONAS, SPORTS_FAN
@@ -84,6 +87,45 @@ def test_a_solved_word_starts_the_count_of_misses_again() -> None:
 
 def test_a_word_solved_twice_counts_once() -> None:
     assert a_play(SPORTS_FAN, "solve solve").words_solved == 1
+
+
+def test_no_data_class_can_be_changed() -> None:
+    assert [type_name(value) for value in one_of_each_data_class() if can_be_changed(value)] == []
+
+
+def test_no_data_class_accepts_new_attributes() -> None:
+    assert [
+        type_name(value) for value in one_of_each_data_class() if hasattr(value, "__dict__")
+    ] == []
+
+
+def one_of_each_data_class() -> list[object]:
+    puzzle = sample_puzzle()
+    word = puzzle.words[0]
+    play = sample_plays()[0]
+    return [
+        word.clue.article,
+        DailyNews(news_date=puzzle.news_date, articles=(word.clue.article,)),
+        word.clue,
+        word,
+        puzzle,
+        play.persona,
+        play.attempts[0],
+        play,
+        RoundResult(puzzle=puzzle, predicted_scores={}, plays=(play,)),
+    ]
+
+
+def can_be_changed(value: Any) -> bool:
+    try:
+        setattr(value, fields(value)[0].name, None)
+    except FrozenInstanceError:
+        return False
+    return True
+
+
+def type_name(value: object) -> str:
+    return type(value).__name__
 
 
 def a_play(persona: Persona, results: str) -> Play:

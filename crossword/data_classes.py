@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
@@ -125,3 +126,10 @@ class Play:
         return len(latest) == self.persona.miss_limit and not any(
             attempt.is_correct for attempt in latest
         )
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RoundResult:
+    puzzle: Puzzle
+    predicted_scores: Mapping[PersonaName, float]
+    plays: tuple[Play, ...]
