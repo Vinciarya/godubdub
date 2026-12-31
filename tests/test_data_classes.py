@@ -1,5 +1,5 @@
 import json
-from dataclasses import FrozenInstanceError, fields
+from dataclasses import FrozenInstanceError, fields, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Final
@@ -61,7 +61,9 @@ def test_the_sample_plays_give_up_when_the_file_says() -> None:
     ]
 
 
-@pytest.mark.parametrize("guess", ["", "MEDAL", "wicket"])
+@pytest.mark.parametrize(
+    "guess", ["", "MEDAL", "wicket", "WICK", "WICKETS", "CKET", " WICKET ", "TICKEW"]
+)
 def test_a_guess_that_is_not_exactly_the_answer_is_a_miss(guess: str) -> None:
     assert not Attempt(word=the_word_wicket(), guess=guess).is_correct
 
@@ -80,12 +82,25 @@ def test_a_persona_has_still_given_up_one_miss_past_its_limit() -> None:
     assert a_play(SPORTS_FAN, "miss " * (SPORTS_FAN.miss_limit + 1)).gave_up
 
 
-def test_a_solved_word_starts_the_count_of_misses_again() -> None:
-    assert not a_play(SPORTS_FAN, "miss miss solve miss miss").gave_up
+def test_wrong_guesses_count_as_misses() -> None:
+    assert a_play(SPORTS_FAN, "wrong wrong wrong").gave_up
+
+
+@pytest.mark.parametrize("results", ["miss solve miss", "miss miss solve miss miss"])
+def test_a_solved_word_starts_the_count_of_misses_again(results: str) -> None:
+    assert not a_play(SPORTS_FAN, results).gave_up
 
 
 def test_a_word_solved_twice_counts_once() -> None:
     assert a_play(SPORTS_FAN, "solve solve").words_solved == 1
+
+
+def test_words_that_share_a_number_count_as_two() -> None:
+    across = a_first_word("PARK", Direction.ACROSS)
+    down = a_first_word("POLL", Direction.DOWN)
+    attempts = (Attempt(word=across, guess="PARK"), Attempt(word=down, guess="POLL"))
+
+    assert Play(persona=SPORTS_FAN, attempts=attempts).words_solved == 2
 
 
 def test_no_data_class_can_be_changed() -> None:
@@ -128,7 +143,7 @@ def type_name(value: object) -> str:
 
 
 def a_play(persona: Persona, results: str) -> Play:
-    guesses = {"solve": "WICKET", "miss": ""}
+    guesses = {"solve": "WICKET", "wrong": "MEDAL", "miss": ""}
     attempts = tuple(
         Attempt(word=the_word_wicket(), guess=guesses[result]) for result in results.split()
     )
@@ -152,6 +167,12 @@ def sample_plays() -> list[Play]:
 
 def the_word_wicket() -> PlacedWord:
     return sample_puzzle().words[1]
+
+
+def a_first_word(answer: str, direction: Direction) -> PlacedWord:
+    word = the_word_wicket()
+    clue = replace(word.clue, answer=answer)
+    return replace(word, clue=clue, number=1, direction=direction, row=1, column=1)
 
 
 def sample_puzzle() -> Puzzle:

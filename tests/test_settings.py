@@ -21,6 +21,10 @@ def test_each_persona_reads_its_own_topic_in_full() -> None:
     }
 
 
+def test_the_personas_cannot_be_changed() -> None:
+    assert isinstance(PERSONAS, tuple)
+
+
 def test_topics_match_dubdubs_checker() -> None:
     assert set(Topic) == TOPICS
 
