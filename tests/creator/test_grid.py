@@ -196,6 +196,47 @@ def test_no_grid_is_found_when_only_a_broken_rule_would_fill_it(
         build_grid(clues(), NO_PLAYS, seed=1)
 
 
+@pytest.mark.parametrize(
+    "order", [1, -1], ids=["a placed clue prints it", "the new clue prints a placed one"]
+)
+def test_no_clue_prints_the_answer_of_another_word(
+    order: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    mount, homeview = some_clues("MOUNT HOMEVIEW")
+    mount = replace(mount, text="Accessory that attaches HomeView to electrical box")
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 2)
+    monkeypatch.setattr(random.Random, "sample", lambda self, clues, count: list(clues))
+
+    with pytest.raises(GridNotFoundError):
+        build_grid([mount, homeview][::order], NO_PLAYS, seed=1)
+
+
+@pytest.mark.parametrize(
+    ("text", "answer"),
+    [("Shelter animals", "ANIMAL"), ("A pet at home", "PETS"), ("Two boxes", "BOX")],
+)
+def test_the_plural_or_singular_of_an_answer_gives_it_away(
+    text: str, answer: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 2)
+
+    with pytest.raises(GridNotFoundError):
+        build_grid(a_clue_and_an_answer(text, answer), NO_PLAYS, seed=1)
+
+
+@pytest.mark.parametrize(
+    ("text", "answer"), [("Total amount raised", "MOUNT"), ("Back-to-back games", "BACKROOMS")]
+)
+def test_a_longer_word_that_only_holds_the_answer_is_allowed(
+    text: str, answer: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 2)
+
+    words = build_grid(a_clue_and_an_answer(text, answer), NO_PLAYS, seed=1)
+
+    assert len(words) == 2
+
+
 def test_the_same_seed_gives_the_same_grid_and_another_seed_another() -> None:
     clues = some_clues(f"{SAMPLE_ANSWERS} {MORE_ANSWERS}")
 
@@ -231,6 +272,11 @@ def five_clues_with_names(names: int) -> list[Clue]:
 def two_clues_with_one_answer() -> list[Clue]:
     [park] = some_clues("PARK")
     return [park, replace(park, text="Green space")]
+
+
+def a_clue_and_an_answer(text: str, answer: str) -> list[Clue]:
+    carrier, other = some_clues(f"OPTIMAL {answer}")
+    return [replace(carrier, text=text), other]
 
 
 def predict_these_scores(
