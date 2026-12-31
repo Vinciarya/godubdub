@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Final
@@ -101,8 +102,16 @@ def sample_puzzle() -> Puzzle:
 
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
+    source = entry["source"]
+    clue = a_clue(Topic(entry["topic"]), answer=entry["answer"])
+    article = replace(
+        clue.article,
+        title=source["title"],
+        url=source["url"],
+        published_date=date.fromisoformat(source["published_date"]),
+    )
     return PlacedWord(
-        clue=a_clue(Topic(entry["topic"]), answer=entry["answer"]),
+        clue=replace(clue, text=entry["clue"], article=article),
         number=int(entry["id"][:-1]),
         direction=Direction(entry["direction"]),
         row=entry["row"],

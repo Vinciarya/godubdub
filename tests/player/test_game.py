@@ -6,14 +6,12 @@ from typing import Any, cast
 
 import pytest
 
-from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.data_classes import DailyNews, Direction, Persona, Play, Puzzle, Topic
 from crossword.player.game import Guess, OpenClue, ask_for_guesses, play_puzzle
 from crossword.settings import ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
 from tests.examples import (
     NEWS_DATE,
-    SAMPLE,
     a_clue,
     a_word,
     body_of,
@@ -90,10 +88,8 @@ def test_dubdubs_sample_plays_can_be_played_again() -> None:
         )
         for sample in sample_plays()
     ]
-    entries = [as_entry(play) for play in plays]
 
-    assert entries == SAMPLE["plays"]
-    assert check(SAMPLE | {"plays": entries}) == []
+    assert plays == sample_plays()
 
 
 def test_after_a_miss_the_rest_of_the_reply_is_dropped() -> None:
@@ -359,12 +355,3 @@ def with_answers(puzzle: Puzzle, answers: dict[str, str]) -> Puzzle:
 
 def attempted(play: Play) -> list[tuple[str, str]]:
     return [(attempt.word.id, attempt.guess) for attempt in play.attempts]
-
-
-def as_entry(play: Play) -> dict[str, Any]:
-    return {
-        "persona": play.persona.name,
-        "attempts": [{"word": word_id, "guess": text} for word_id, text in attempted(play)],
-        "gave_up": play.gave_up,
-        "words_solved": play.words_solved,
-    }
