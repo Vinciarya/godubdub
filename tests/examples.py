@@ -102,7 +102,7 @@ def sample_puzzle() -> Puzzle:
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
     return PlacedWord(
-        clue=a_clue(Topic(entry["topic"]), answer=entry["answer"]),
+        clue=a_clue(Topic(entry["topic"]), is_headline_word=True, answer=entry["answer"]),
         number=int(entry["id"][:-1]),
         direction=Direction(entry["direction"]),
         row=entry["row"],
