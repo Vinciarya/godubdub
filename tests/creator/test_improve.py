@@ -4,8 +4,7 @@ from crossword.creator import grid
 from crossword.creator.improve import CreatorMemory, describe_change, improve_creator
 from crossword.data_classes import Clue, PersonaName, PuzzleResult, Topic
 from crossword.settings import PERSONAS, SPORTS_FAN
-from tests.creator.test_scoreboard import a_round
-from tests.examples import a_clue, a_play, a_word, sample_plays, sample_puzzle
+from tests.examples import a_clue, a_play, a_round, a_word, sample_plays, sample_puzzle
 
 SPORTS = PersonaName.SPORTS_FAN
 ENTERTAINMENT = PersonaName.ENTERTAINMENT_FAN

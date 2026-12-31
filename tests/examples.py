@@ -1,4 +1,5 @@
 import json
+from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 from typing import Any, Final
@@ -14,6 +15,7 @@ from crossword.data_classes import (
     PlacedWord,
     Play,
     Puzzle,
+    PuzzleResult,
     Topic,
 )
 from crossword.settings import PERSONAS
@@ -76,6 +78,11 @@ def a_play(persona: Persona, clue: Clue, results: str) -> Play:
         Attempt(word=a_word(clue), guess=guesses[result]) for result in results.split()
     )
     return Play(persona=persona, attempts=attempts)
+
+
+def a_round(*plays: Play, words: Sequence[PlacedWord] = ()) -> PuzzleResult:
+    puzzle = Puzzle(news_date=NEWS_DATE, words=tuple(words))
+    return PuzzleResult(puzzle=puzzle, predicted_scores=(), plays=plays)
 
 
 def sample_plays() -> list[Play]:

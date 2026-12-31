@@ -1,4 +1,3 @@
-from collections.abc import Sequence
 from dataclasses import FrozenInstanceError, fields
 from itertools import product
 
@@ -8,15 +7,13 @@ from crossword.creator.scoreboard import Scoreboard
 from crossword.data_classes import (
     Attempt,
     PersonaName,
-    PlacedWord,
     Play,
     PredictedScore,
-    Puzzle,
     PuzzleResult,
     Topic,
 )
 from crossword.settings import CURRENT_AFFAIRS_FAN, ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
-from tests.examples import NEWS_DATE, a_clue, a_play, a_word
+from tests.examples import a_clue, a_play, a_round, a_word
 
 SPORTS = PersonaName.SPORTS_FAN
 ENTERTAINMENT = PersonaName.ENTERTAINMENT_FAN
@@ -146,8 +143,3 @@ def a_hard_round() -> PuzzleResult:
         a_play(ENTERTAINMENT_FAN, clue, "solve" + " wrong" * 4),
         a_play(CURRENT_AFFAIRS_FAN, clue, "wrong " * 6),
     )
-
-
-def a_round(*plays: Play, words: Sequence[PlacedWord] = ()) -> PuzzleResult:
-    puzzle = Puzzle(news_date=NEWS_DATE, words=tuple(words))
-    return PuzzleResult(puzzle=puzzle, predicted_scores=(), plays=plays)
