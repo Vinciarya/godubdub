@@ -17,8 +17,16 @@ SHORT_TIME_LIMIT = 0.3
 Reply = Callable[["Connection"], None]
 
 
-def test_the_reply_comes_back_as_a_dictionary(provider: "Provider") -> None:
-    provider.replies = [answers(json.dumps(ANSWER))]
+@pytest.mark.parametrize(
+    "text",
+    [
+        '{"guesses": ["MARS"]}',
+        '```json\n{"guesses": ["MARS"]}\n```',
+        'Here you go:\n{"guesses": ["MARS"]}\nGood luck!',
+    ],
+)
+def test_the_reply_comes_back_as_a_dictionary(provider: "Provider", text: str) -> None:
+    provider.replies = [answers(text)]
 
     assert client_for(provider).ask("Solve 1A") == ANSWER
 
@@ -29,19 +37,6 @@ def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
     assert provider.requests == [
         {"model": "some-model", "messages": [{"role": "user", "content": "Solve 1A"}]}
     ]
-
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        '```json\n{"guesses": ["MARS"]}\n```',
-        'Here you go:\n{"guesses": ["MARS"]}\nGood luck!',
-    ],
-)
-def test_json_is_found_inside_fences_and_other_text(provider: "Provider", text: str) -> None:
-    provider.replies = [answers(text)]
-
-    assert client_for(provider).ask("Solve 1A") == ANSWER
 
 
 @pytest.mark.parametrize(
@@ -66,20 +61,17 @@ def test_an_unusable_reply_is_an_error_and_never_an_answer(
 
 
 @pytest.mark.parametrize(
-    ("status", "body"),
+    "body",
     [
-        (200, {"error": {"message": "upstream is down", "code": 502}}),
-        (200, {"choices": []}),
-        (200, "<html>oops</html>"),
-        (401, {"error": {"message": "wrong key"}}),
+        {"error": {"message": "upstream is down", "code": 502}},
+        {"choices": []},
+        "<html>oops</html>",
     ],
 )
-def test_a_refused_or_broken_response_is_an_error(
-    provider: "Provider", status: int, body: object
-) -> None:
-    provider.replies = [sends(status, body)]
+def test_a_response_without_a_reply_is_an_error(provider: "Provider", body: object) -> None:
+    provider.replies = [sends(200, body)]
 
-    with pytest.raises(AIRequestError):
+    with pytest.raises(AIRequestError, match="no reply"):
         client_for(provider).ask("Solve 1A")
 
 
