@@ -34,6 +34,12 @@ def test_a_word_id_is_its_number_and_the_first_letter_of_its_direction() -> None
     assert [word.id for word in sample_puzzle().words] == [word["id"] for word in SAMPLE["words"]]
 
 
+def test_a_placed_word_knows_which_letter_is_in_each_square() -> None:
+    word = a_word(a_clue(answer="CAT"), Direction.DOWN)
+
+    assert word.letters == {(1, 1): "C", (2, 1): "A", (3, 1): "T"}
+
+
 def test_a_clue_has_the_topic_of_its_article() -> None:
     assert [word.clue.topic for word in sample_puzzle().words] == [
         word["topic"] for word in SAMPLE["words"]

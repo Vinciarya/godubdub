@@ -53,7 +53,7 @@ def _fill_grid(clues: Sequence[Clue], randomness: random.Random) -> list[PlacedW
         if word is None:
             break
         words.append(word)
-        letters.update(zip(word.cells, word.clue.answer, strict=True))
+        letters.update(word.letters)
     return words
 
 
@@ -107,13 +107,13 @@ def _crossing_starts(clue: Clue, letters: _Letters) -> list[tuple[int, int, Dire
 def _fits(word: PlacedWord, letters: _Letters) -> bool:
     if not _is_inside_the_grid(word):
         return False
-    cells = word.cells
+    own_letters = word.letters
+    cells = list(own_letters)
     return (
         _has_free_ends(cells, word.direction, letters)
         and not _runs_along_a_word(cells, letters)
         and all(
-            _can_hold(cell, letter, word.direction, letters)
-            for cell, letter in zip(cells, word.clue.answer, strict=True)
+            _can_hold(cell, letter, word.direction, letters) for cell, letter in own_letters.items()
         )
     )
 
