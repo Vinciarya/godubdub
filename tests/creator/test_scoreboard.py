@@ -46,13 +46,13 @@ def test_with_no_plays_eight_clues_predict_four_words_for_each_persona() -> None
 
 @pytest.mark.parametrize("topic", Topic)
 @pytest.mark.parametrize(
-    ("guessed_right", "own_rate", "other_headline_rate"),
-    [(True, 7 / 9, 2 / 3), (False, 2 / 9, 1 / 3)],
+    ("result", "own_rate", "other_headline_rate"),
+    [("solve", 7 / 9, 2 / 3), ("wrong", 2 / 9, 1 / 3)],
 )
 def test_one_headline_word_moves_the_headline_rates_only(
-    topic: Topic, guessed_right: bool, own_rate: float, other_headline_rate: float
+    topic: Topic, result: str, own_rate: float, other_headline_rate: float
 ) -> None:
-    play = a_play(SPORTS_FAN, a_clue(topic, HEADLINE), [guessed_right])
+    play = a_play(SPORTS_FAN, a_clue(topic, HEADLINE), result)
 
     scoreboard = Scoreboard.from_rounds([a_round(play)])
 
@@ -85,7 +85,7 @@ def test_a_predicted_score_adds_up_the_rates_of_the_clues() -> None:
 
 
 def test_a_predicted_score_uses_the_topic_and_kind_of_each_clue() -> None:
-    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), [True])
+    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), "solve")
     clues = [
         a_clue(Topic.SPORTS, HEADLINE),
         a_clue(Topic.OTHER, HEADLINE),
@@ -100,7 +100,7 @@ def test_a_predicted_score_uses_the_topic_and_kind_of_each_clue() -> None:
 
 
 def test_a_word_nobody_tried_changes_nothing() -> None:
-    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), [True])
+    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), "solve")
     untried = a_word(a_clue(Topic.OTHER, ARTICLE_ONLY))
 
     with_untried = Scoreboard.from_rounds([a_round(play, words=[untried])])
@@ -110,8 +110,8 @@ def test_a_word_nobody_tried_changes_nothing() -> None:
 
 @pytest.mark.parametrize("order", [1, -1], ids=["oldest first", "newest first"])
 def test_every_round_counts_in_any_order(order: int) -> None:
-    solved = a_round(a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), [True]))
-    missed = a_round(a_play(ENTERTAINMENT_FAN, a_clue(Topic.SPORTS, HEADLINE), [False]))
+    solved = a_round(a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), "solve"))
+    missed = a_round(a_play(ENTERTAINMENT_FAN, a_clue(Topic.SPORTS, HEADLINE), "wrong"))
 
     scoreboard = Scoreboard.from_rounds([solved, missed][::order])
 
@@ -132,9 +132,9 @@ def test_a_scoreboard_cannot_be_changed() -> None:
 def a_hard_round() -> PuzzleResult:
     clue = a_clue(Topic.SPORTS, ARTICLE_ONLY)
     return a_round(
-        a_play(SPORTS_FAN, clue, [True] * 8),
-        a_play(ENTERTAINMENT_FAN, clue, [True] + [False] * 4),
-        a_play(CURRENT_AFFAIRS_FAN, clue, [False] * 6),
+        a_play(SPORTS_FAN, clue, "solve " * 8),
+        a_play(ENTERTAINMENT_FAN, clue, "solve" + " wrong" * 4),
+        a_play(CURRENT_AFFAIRS_FAN, clue, "wrong " * 6),
     )
 
 
@@ -143,10 +143,10 @@ def a_round(*plays: Play, words: Sequence[PlacedWord] = ()) -> PuzzleResult:
     return PuzzleResult(puzzle=puzzle, predicted_scores=(), plays=plays)
 
 
-def a_play(persona: Persona, clue: Clue, results: list[bool]) -> Play:
+def a_play(persona: Persona, clue: Clue, results: str) -> Play:
+    guesses = {"solve": clue.answer, "wrong": "DARK"}
     attempts = tuple(
-        Attempt(word=a_word(clue), guess=clue.answer if guessed_right else "")
-        for guessed_right in results
+        Attempt(word=a_word(clue), guess=guesses[result]) for result in results.split()
     )
     return Play(persona=persona, attempts=attempts)
 
