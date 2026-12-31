@@ -55,7 +55,7 @@ def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
         '[{"guesses": ["MARS"]}',
         '[{"guesses": ["MARS"]}]',
         "{}",
-        "[" * 100_000 + "]" * 100_000,
+        '{"a": ' + "[" * 100_000 + "]" * 100_000 + "}",
     ],
 )
 def test_an_unusable_reply_is_an_error_and_never_an_answer(
@@ -89,17 +89,19 @@ def test_an_unfinished_reply_is_never_an_answer(
 
 
 @pytest.mark.parametrize(
-    "body",
+    ("body", "reason"),
     [
-        {"error": {"message": "upstream is down", "code": 502}},
-        {"choices": []},
-        "<html>oops</html>",
+        ({"error": {"message": "upstream is down", "code": 502}}, "no reply: upstream is down"),
+        ({"choices": []}, "no reply"),
+        ("<html>oops</html>", "no reply"),
     ],
 )
-def test_a_response_without_a_reply_is_an_error(provider: "Provider", body: object) -> None:
+def test_a_response_without_a_reply_is_an_error(
+    provider: "Provider", body: object, reason: str
+) -> None:
     provider.replies = [sends(200, body)]
 
-    with pytest.raises(AIRequestError, match="tries made: 3.*no reply"):
+    with pytest.raises(AIRequestError, match=f"tries made: 3.*{reason}"):
         client_for(provider).ask("Solve 1A")
 
 
