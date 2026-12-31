@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from crossword import ai_client
-from crossword.ai_client import AIClient, AIRequestError
+from crossword.ai_client import AIClient, AIRequestError, AIService
 
 KEY = "sk-fake-secret-key"
 ANSWER = {"guesses": ["MARS"]}
@@ -35,12 +35,24 @@ def test_the_reply_comes_back_as_a_dictionary(provider: "Provider", text: str) -
     assert client_for(provider).ask("Solve 1A", "guesses") == ANSWER
 
 
-def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
-    client_for(provider).ask("Solve 1A", "guesses")
+@pytest.mark.parametrize(
+    ("reasoning_effort", "also_sent"),
+    [
+        (None, {}),
+        ("", {}),
+        ("low", {"reasoning_effort": "low"}),
+        ("high", {"reasoning_effort": "high"}),
+    ],
+)
+def test_the_provider_gets_the_prompt_the_model_and_any_reasoning_effort(
+    provider: "Provider", reasoning_effort: str | None, also_sent: dict[str, str]
+) -> None:
+    service = AIService(provider.url, KEY, "some-model", reasoning_effort)
 
-    assert provider.requests == [
-        {"model": "some-model", "messages": [{"role": "user", "content": "Solve 1A"}]}
-    ]
+    AIClient(service, request_limit=10).ask("Solve 1A", "guesses")
+
+    sent = {"model": "some-model", "messages": [{"role": "user", "content": "Solve 1A"}]}
+    assert provider.requests == [sent | also_sent]
 
 
 @pytest.mark.parametrize(
@@ -244,13 +256,17 @@ def test_the_key_is_never_shown(provider: "Provider", status: int) -> None:
     assert KEY not in everything_shown_by(raised.value, client)
 
 
+def test_printing_a_service_does_not_show_its_key() -> None:
+    assert KEY not in repr(AIService("https://example.com/v1", KEY, "some-model"))
+
+
 @pytest.mark.parametrize(
     ("key", "prompt"), [("sk-secret\u2026", "Solve 1A"), (KEY, "Solve \ud800")]
 )
 def test_text_that_cannot_be_sent_fails_at_once_without_showing_the_key(
     provider: "Provider", key: str, prompt: str
 ) -> None:
-    client = AIClient(provider.url, key, "some-model", request_limit=10)
+    client = AIClient(AIService(provider.url, key, "some-model"), request_limit=10)
 
     with pytest.raises(AIRequestError, match="tries made: 1.*cannot be sent") as raised:
         client.ask(prompt, "guesses")
@@ -261,7 +277,7 @@ def test_text_that_cannot_be_sent_fails_at_once_without_showing_the_key(
 
 def test_an_empty_key_is_refused_at_once(provider: "Provider") -> None:
     with pytest.raises(AIRequestError, match="No key"):
-        AIClient(provider.url, "", "some-model", request_limit=10)
+        AIClient(AIService(provider.url, "", "some-model"), request_limit=10)
 
 
 def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None:
@@ -309,7 +325,7 @@ def short_time_limit(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def client_for(provider: "Provider", request_limit: int = 10) -> AIClient:
-    return AIClient(provider.url, KEY, "some-model", request_limit=request_limit)
+    return AIClient(AIService(provider.url, KEY, "some-model"), request_limit=request_limit)
 
 
 class Connection(BaseHTTPRequestHandler):

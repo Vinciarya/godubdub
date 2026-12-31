@@ -1,7 +1,7 @@
 import json
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import httpx2
@@ -19,6 +19,14 @@ class AIRequestError(Exception):
 
 
 @dataclass(frozen=True, slots=True)
+class AIService:
+    url: str
+    api_key: str = field(repr=False)
+    model: str
+    reasoning_effort: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class _Failure:
     reason: str
     can_retry: bool = True
@@ -26,19 +34,18 @@ class _Failure:
 
 
 class AIClient:
-    def __init__(self, url: str, api_key: str, model: str, request_limit: int) -> None:
-        if not api_key:
-            raise AIRequestError(f"No key was given for {model}")
+    def __init__(self, service: AIService, request_limit: int) -> None:
+        if not service.api_key:
+            raise AIRequestError(f"No key was given for {service.model}")
         self.requests_made = 0
         self.tokens_used = 0
         self.cached_tokens_used = 0
-        self._api_key = api_key
-        self._model = model
+        self._service = service
         self._request_limit = request_limit
         self._limit_used_up = f"the request limit of {request_limit} is used up"
         self._provider = openai.OpenAI(
-            base_url=url,
-            api_key=api_key,
+            base_url=service.url,
+            api_key=service.api_key,
             max_retries=0,
             timeout=TIME_LIMIT_SECONDS,
             http_client=openai.DefaultHttpx2Client(follow_redirects=False),
@@ -92,9 +99,12 @@ class AIClient:
 
     def _send(self, prompt: str) -> bytes:
         deadline = time.monotonic() + TIME_LIMIT_SECONDS
+        effort = self._service.reasoning_effort
         body = bytearray()
         with self._provider.chat.completions.with_streaming_response.create(
-            model=self._model, messages=[{"role": "user", "content": prompt}]
+            model=self._service.model,
+            messages=[{"role": "user", "content": prompt}],
+            extra_body={"reasoning_effort": effort} if effort else None,
         ) as response:
             for chunk in response.iter_bytes():
                 body += chunk
@@ -109,8 +119,8 @@ class AIClient:
         )
 
     def _error(self, reason: str, tries_made: int) -> AIRequestError:
-        message = f"No reply from {self._model}, tries made: {tries_made}. Reason: {reason}"
-        return AIRequestError(message.replace(self._api_key, "[key]"))
+        message = f"No reply from {self._service.model}, tries made: {tries_made}. Reason: {reason}"
+        return AIRequestError(message.replace(self._service.api_key, "[key]"))
 
 
 def _refusal(error: openai.APIStatusError) -> _Failure:

@@ -1,20 +1,53 @@
+import json
 from datetime import date
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 from crossword.data_classes import (
     Article,
     Attempt,
     Clue,
+    DailyNews,
     Direction,
     Persona,
+    PersonaName,
     PlacedWord,
     Play,
+    Puzzle,
     Topic,
 )
+from crossword.settings import PERSONAS
 
 PROJECT: Final = Path(__file__).parent.parent
 NEWS_DATE: Final = date(2026, 12, 30)
+SAMPLE: Final[dict[str, Any]] = json.loads(
+    (PROJECT / "sample_puzzle.json").read_text(encoding="utf-8")
+)
+
+
+def an_article(
+    topic: Topic = Topic.SPORTS, title: str = "Town opens a park", text: str = ""
+) -> Article:
+    return Article(
+        title=title,
+        url="https://example.com/news/park",
+        published_date=NEWS_DATE,
+        topic=topic,
+        text=text,
+    )
+
+
+def headline_of(topic: Topic) -> str:
+    return f"Headline zorvak {topic}"
+
+
+def body_of(topic: Topic) -> str:
+    return f"Body quimbly {topic}"
+
+
+def news_on_every_topic() -> DailyNews:
+    articles = tuple(an_article(topic, headline_of(topic), body_of(topic)) for topic in Topic)
+    return DailyNews(news_date=NEWS_DATE, articles=articles)
 
 
 def a_clue(
@@ -23,15 +56,8 @@ def a_clue(
     answer: str = "PARK",
     is_name: bool = False,
 ) -> Clue:
-    article = Article(
-        title="Town opens a park",
-        url="https://example.com/news/park",
-        published_date=NEWS_DATE,
-        topic=topic,
-        text="",
-    )
     return Clue(
-        article=article,
+        article=an_article(topic),
         answer=answer,
         text="Green space",
         supporting_sentence="",
@@ -50,3 +76,35 @@ def a_play(persona: Persona, clue: Clue, results: str) -> Play:
         Attempt(word=a_word(clue), guess=guesses[result]) for result in results.split()
     )
     return Play(persona=persona, attempts=attempts)
+
+
+def sample_plays() -> list[Play]:
+    words = {word.id: word for word in sample_puzzle().words}
+    personas = {persona.name: persona for persona in PERSONAS}
+    return [
+        Play(
+            persona=personas[PersonaName(play["persona"])],
+            attempts=tuple(
+                Attempt(word=words[attempt["word"]], guess=attempt["guess"])
+                for attempt in play["attempts"]
+            ),
+        )
+        for play in SAMPLE["plays"]
+    ]
+
+
+def sample_puzzle() -> Puzzle:
+    return Puzzle(
+        news_date=date.fromisoformat(SAMPLE["news_date"]),
+        words=tuple(sample_word(entry) for entry in SAMPLE["words"]),
+    )
+
+
+def sample_word(entry: dict[str, Any]) -> PlacedWord:
+    return PlacedWord(
+        clue=a_clue(Topic(entry["topic"]), answer=entry["answer"]),
+        number=int(entry["id"][:-1]),
+        direction=Direction(entry["direction"]),
+        row=entry["row"],
+        column=entry["col"],
+    )
