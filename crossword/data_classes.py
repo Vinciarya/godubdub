@@ -52,7 +52,6 @@ class Clue:
     article: Article
     answer: str
     text: str
-    supporting_sentence: str
     is_name: bool
     is_headline_word: bool
 

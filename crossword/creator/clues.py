@@ -9,7 +9,6 @@ from crossword.data_classes import Article, Clue, DailyNews, Topic
 from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PROMPTS_FOLDER
 
 REPLY_TRIES = 3
-_ONE_QUOTE_MARK = str.maketrans(dict.fromkeys('\u2018\u2019\u201c\u201d"', "'"))
 _Read = TypeVar("_Read")
 
 
@@ -35,7 +34,6 @@ def write_clues(news: DailyNews, used_answers: Collection[str], ai: AIClient) ->
 
 def find_clue_problems(clue: Clue) -> list[str]:
     article = f"{clue.article.title}\n{clue.article.text}"
-    sentence = _flatten(clue.supporting_sentence)
     letters_of_the_text = re.sub(r"[^a-z]", "", clue.text.lower())
     checks = (
         (
@@ -45,10 +43,6 @@ def find_clue_problems(clue: Clue) -> list[str]:
         (_has_word(article, clue.answer), "the answer is not a word in its article"),
         (clue.text, "the clue is empty"),
         (clue.answer.lower() not in letters_of_the_text, "the clue contains the answer"),
-        (
-            sentence and sentence in _flatten(article),
-            "the supporting sentence is not in the article",
-        ),
     )
     return [problem for passed, problem in checks if not passed]
 
@@ -118,7 +112,6 @@ def _read_clue(entry: object, articles: list[Article], news: DailyNews) -> Clue 
             "article": int(number),
             "answer": str(answer),
             "clue": str(text),
-            "sentence": str(sentence),
             "is_name": bool(is_name),
             **others,
         } if not others and type(number) is int and 1 <= number <= len(articles):
@@ -127,7 +120,6 @@ def _read_clue(entry: object, articles: list[Article], news: DailyNews) -> Clue 
                 article=articles[number - 1],
                 answer=answer,
                 text=text.strip(),
-                supporting_sentence=sentence.strip(),
                 is_name=is_name,
                 is_headline_word=any(_has_word(article.title, answer) for article in news.articles),
             )
@@ -179,7 +171,3 @@ def _is_fair(clue: Clue, solution: _Solution) -> bool:
 
 def _has_word(text: str, word: str) -> bool:
     return re.search(rf"\b{re.escape(word)}\b", text, flags=re.IGNORECASE) is not None
-
-
-def _flatten(text: str) -> str:
-    return " ".join(text.translate(_ONE_QUOTE_MARK).split()).casefold()

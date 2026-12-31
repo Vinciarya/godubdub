@@ -40,6 +40,4 @@ Two rules are broken most often. Check every clue against both before you reply.
    For the answer GARDEN, "The town opened a new garden" is thrown away. "Where the town now grows vegetables" is fine.
 
 Reply with only this JSON:
-{"clues": [{"article": 1, "answer": "WORD", "clue": "...", "sentence": "...", "is_name": false}]}
-
-"sentence" is one sentence from that article that shows the answer to your clue. Copy it exactly: do not shorten, join or reword it.
+{"clues": [{"article": 1, "answer": "WORD", "clue": "...", "is_name": false}]}
