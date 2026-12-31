@@ -65,7 +65,7 @@ def test_with_no_plays_the_grid_with_the_most_crossings_wins(
 
     words = build_grid(some_clues(f"{ring} {chain}"), NO_PLAYS, seed=1)
 
-    assert crossings(words) == 4
+    assert filled_squares(words) == 8
 
 
 def test_the_grid_whose_predicted_scores_are_nearest_the_target_wins(
@@ -107,7 +107,9 @@ def test_grids_with_the_same_words_are_compared_by_their_crossings(
 
     words = build_grid(clues, a_scoreboard(plays), seed=3)
 
-    assert crossings(words) == crossings(build_grid(clues, NO_PLAYS, seed=3)) == 6
+    letters_less_six_crossings = 35 - 6
+    assert filled_squares(words) == letters_less_six_crossings
+    assert filled_squares(build_grid(clues, NO_PLAYS, seed=3)) == letters_less_six_crossings
 
 
 @pytest.mark.parametrize(
@@ -164,9 +166,9 @@ def a_scoreboard(plays: Sequence[Play]) -> Scoreboard:
     return Scoreboard.from_rounds([result])
 
 
-def crossings(words: Sequence[PlacedWord]) -> int:
-    filled = {cell for word in words for cell in word.cells}
-    return sum(len(word.cells) for word in words) - len(filled)
+def filled_squares(words: Sequence[PlacedWord]) -> int:
+    rows = Puzzle(news_date=NEWS_DATE, words=tuple(words)).rows
+    return sum(square != "#" for row in rows for square in row)
 
 
 def some_clues(answers: str, is_headline_word: bool = False) -> list[Clue]:
