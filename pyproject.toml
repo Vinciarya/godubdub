@@ -1,0 +1,31 @@
+[project]
+name = "godubdub"
+version = "0.1.0"
+description = "Two AI agents: one creates crosswords from a day's news and learns from how the other plays them."
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["mypy>=2.5", "pytest>=9.2", "ruff>=0.17"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--import-mode=importlib"]
+
+[tool.mypy]
+files = ["crossword", "tests"]
+strict = true
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["check_puzzle.py", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "B", "UP", "SIM", "C4", "PLC0415", "PTH", "TID252"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"

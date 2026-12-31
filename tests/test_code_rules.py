@@ -1,0 +1,38 @@
+import ast
+import tokenize
+from pathlib import Path
+
+PROJECT = Path(__file__).parent.parent
+DUBDUB_CHECKER = PROJECT / "check_puzzle.py"
+
+
+def test_our_code_has_no_comments() -> None:
+    assert [name(file) for file in our_python_files() if has_comment(file)] == []
+
+
+def test_our_code_has_no_docstrings() -> None:
+    assert [name(file) for file in our_python_files() if has_docstring(file)] == []
+
+
+def our_python_files() -> list[Path]:
+    main_folder = PROJECT.glob("*.py")
+    crossword = PROJECT.glob("crossword/**/*.py")
+    tests = PROJECT.glob("tests/**/*.py")
+    return [file for file in [*main_folder, *crossword, *tests] if file != DUBDUB_CHECKER]
+
+
+def name(file: Path) -> str:
+    return file.relative_to(PROJECT).as_posix()
+
+
+def has_comment(file: Path) -> bool:
+    with file.open("rb") as source:
+        return any(token.type == tokenize.COMMENT for token in tokenize.tokenize(source.readline))
+
+
+def has_docstring(file: Path) -> bool:
+    can_have_docstring = (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+    return any(
+        isinstance(node, can_have_docstring) and ast.get_docstring(node) is not None
+        for node in ast.walk(ast.parse(file.read_bytes()))
+    )
