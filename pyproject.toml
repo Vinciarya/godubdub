@@ -23,6 +23,10 @@ addopts = ["--import-mode=importlib"]
 files = ["crossword", "tests"]
 strict = true
 
+[[tool.mypy.overrides]]
+module = "check_puzzle"
+follow_imports = "skip"
+
 [tool.ruff]
 line-length = 100
 extend-exclude = ["check_puzzle.py", "docs"]
