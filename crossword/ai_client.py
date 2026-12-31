@@ -36,15 +36,14 @@ class AIClient:
         self._api_key = api_key
         self._model = model
         self._request_limit = request_limit
+        self._limit_used_up = f"the request limit of {request_limit} is used up"
         self._provider = openai.OpenAI(
             base_url=url, api_key=api_key, max_retries=0, timeout=TIME_LIMIT_SECONDS
         )
 
     def ask(self, prompt: str) -> dict[str, Any]:
         if self.requests_made >= self._request_limit:
-            raise self._error(
-                f"the request limit of {self._request_limit} is used up", tries_made=0
-            )
+            raise self._error(self._limit_used_up, tries_made=0)
         tries_made = 0
         while True:
             self.requests_made += 1
@@ -68,10 +67,7 @@ class AIClient:
         if tries_made == MAX_TRIES:
             raise self._error(failure.reason, tries_made)
         if self.requests_made >= self._request_limit:
-            raise self._error(
-                f"{failure.reason}. The request limit of {self._request_limit} is used up",
-                tries_made,
-            )
+            raise self._error(f"{failure.reason}, and {self._limit_used_up}", tries_made)
 
     def _try_once(self, prompt: str) -> dict[str, Any] | _Failure:
         try:
