@@ -17,6 +17,7 @@ from crossword.data_classes import (
     PersonaName,
     PlacedWord,
     Play,
+    PredictedScore,
     Puzzle,
     PuzzleResult,
     Topic,
@@ -103,6 +104,23 @@ def test_words_that_share_a_number_count_as_two() -> None:
     assert Play(persona=SPORTS_FAN, attempts=attempts).words_solved == 2
 
 
+def test_predicted_scores_stay_the_same_when_the_callers_estimates_change() -> None:
+    estimates = {PersonaName.SPORTS_FAN: 5.5}
+    result = PuzzleResult(
+        puzzle=sample_puzzle(),
+        predicted_scores=tuple(
+            PredictedScore(persona_name=name, score=score) for name, score in estimates.items()
+        ),
+        plays=(),
+    )
+
+    estimates.clear()
+
+    assert result.predicted_scores == (
+        PredictedScore(persona_name=PersonaName.SPORTS_FAN, score=5.5),
+    )
+
+
 def test_no_data_class_can_be_changed() -> None:
     assert [type_name(value) for value in one_of_each_data_class() if can_be_changed(value)] == []
 
@@ -117,6 +135,7 @@ def one_of_each_data_class() -> list[object]:
     puzzle = sample_puzzle()
     word = puzzle.words[0]
     play = sample_plays()[0]
+    score = PredictedScore(persona_name=PersonaName.SPORTS_FAN, score=5.5)
     return [
         word.clue.article,
         DailyNews(news_date=puzzle.news_date, articles=(word.clue.article,)),
@@ -126,7 +145,8 @@ def one_of_each_data_class() -> list[object]:
         play.persona,
         play.attempts[0],
         play,
-        PuzzleResult(puzzle=puzzle, predicted_scores={}, plays=(play,)),
+        score,
+        PuzzleResult(puzzle=puzzle, predicted_scores=(score,), plays=(play,)),
     ]
 
 

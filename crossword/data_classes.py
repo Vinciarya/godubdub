@@ -1,4 +1,3 @@
-from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
@@ -129,7 +128,13 @@ class Play:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class PredictedScore:
+    persona_name: PersonaName
+    score: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class PuzzleResult:
     puzzle: Puzzle
-    predicted_scores: Mapping[PersonaName, float]
+    predicted_scores: tuple[PredictedScore, ...]
     plays: tuple[Play, ...]
