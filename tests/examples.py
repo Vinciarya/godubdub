@@ -7,6 +7,7 @@ from crossword.data_classes import (
     Article,
     Attempt,
     Clue,
+    DailyNews,
     Direction,
     Persona,
     PersonaName,
@@ -24,21 +25,39 @@ SAMPLE: Final[dict[str, Any]] = json.loads(
 )
 
 
+def an_article(
+    topic: Topic = Topic.SPORTS, title: str = "Town opens a park", text: str = ""
+) -> Article:
+    return Article(
+        title=title,
+        url="https://example.com/news/park",
+        published_date=NEWS_DATE,
+        topic=topic,
+        text=text,
+    )
+
+
+def headline_of(topic: Topic) -> str:
+    return f"Headline zorvak {topic}"
+
+
+def body_of(topic: Topic) -> str:
+    return f"Body quimbly {topic}"
+
+
+def news_on_every_topic() -> DailyNews:
+    articles = tuple(an_article(topic, headline_of(topic), body_of(topic)) for topic in Topic)
+    return DailyNews(news_date=NEWS_DATE, articles=articles)
+
+
 def a_clue(
     topic: Topic = Topic.SPORTS,
     is_headline_word: bool = False,
     answer: str = "PARK",
     is_name: bool = False,
 ) -> Clue:
-    article = Article(
-        title="Town opens a park",
-        url="https://example.com/news/park",
-        published_date=NEWS_DATE,
-        topic=topic,
-        text="",
-    )
     return Clue(
-        article=article,
+        article=an_article(topic),
         answer=answer,
         text="Green space",
         supporting_sentence="",

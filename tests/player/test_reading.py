@@ -1,9 +1,9 @@
 import pytest
 
-from crossword.data_classes import Article, DailyNews, Persona, Topic
+from crossword.data_classes import Persona, Topic
 from crossword.player.reading import select_reading
 from crossword.settings import CURRENT_AFFAIRS_FAN, ENTERTAINMENT_FAN, SPORTS_FAN
-from tests.examples import NEWS_DATE
+from tests.examples import body_of, headline_of, news_on_every_topic
 
 
 @pytest.mark.parametrize(
@@ -24,25 +24,3 @@ def test_a_persona_reads_every_headline() -> None:
     reading = select_reading(SPORTS_FAN, news_on_every_topic())
 
     assert [topic for topic in Topic if headline_of(topic) not in reading] == []
-
-
-def news_on_every_topic() -> DailyNews:
-    articles = tuple(
-        Article(
-            title=headline_of(topic),
-            url="https://example.com/news",
-            published_date=NEWS_DATE,
-            topic=topic,
-            text=body_of(topic),
-        )
-        for topic in Topic
-    )
-    return DailyNews(news_date=NEWS_DATE, articles=articles)
-
-
-def headline_of(topic: Topic) -> str:
-    return f"Headline zorvak {topic}"
-
-
-def body_of(topic: Topic) -> str:
-    return f"Body quimbly {topic}"

@@ -7,17 +7,10 @@ import pytest
 
 from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
-from crossword.data_classes import (
-    Article,
-    DailyNews,
-    Persona,
-    Play,
-    Puzzle,
-    Topic,
-)
+from crossword.data_classes import DailyNews, Persona, Play, Puzzle
 from crossword.player.game import Guess, OpenClue, ask_for_guesses, play_puzzle
 from crossword.settings import ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
-from tests.examples import NEWS_DATE, SAMPLE, sample_plays, sample_puzzle
+from tests.examples import SAMPLE, news_on_every_topic, sample_plays, sample_puzzle
 
 OPEN_CLUES = [
     OpenClue(word_id="1D", text="Film preview", letters="_______"),
@@ -82,7 +75,9 @@ def test_a_good_reply_after_a_bad_one_is_used() -> None:
 
 def test_dubdubs_sample_plays_can_be_played_again() -> None:
     plays = [
-        play_puzzle(sample_puzzle(), sample.persona, sample_news(), FakeAI(replays(sample)).client)
+        play_puzzle(
+            sample_puzzle(), sample.persona, news_on_every_topic(), FakeAI(replays(sample)).client
+        )
         for sample in sample_plays()
     ]
     entries = [as_entry(play) for play in plays]
@@ -99,7 +94,7 @@ def test_after_a_miss_the_rest_of_the_reply_is_dropped() -> None:
         )
     )
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert attempted(play)[:2] == [("2D", "WICKED"), ("3A", "")]
 
@@ -107,7 +102,7 @@ def test_after_a_miss_the_rest_of_the_reply_is_dropped() -> None:
 def test_a_later_guess_that_no_longer_fits_is_dropped() -> None:
     ai = FakeAI(script(reply_with(("1D", "TRAILER"), ("3A", "OLIVE")), reply_with(("2D", ""))))
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert attempted(play)[:2] == [("1D", "TRAILER"), ("2D", "")]
 
@@ -118,7 +113,7 @@ def test_a_later_guess_of_the_wrong_length_is_dropped(too_long_or_short: str) ->
         script(reply_with(("2D", "WICKET"), ("3A", too_long_or_short)), reply_with(("4D", "")))
     )
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert attempted(play)[:2] == [("2D", "WICKET"), ("4D", "")]
 
@@ -126,7 +121,7 @@ def test_a_later_guess_of_the_wrong_length_is_dropped(too_long_or_short: str) ->
 def test_the_first_guess_of_a_reply_is_played_even_if_it_does_not_fit() -> None:
     ai = FakeAI(script(reply_with(("1D", "TRAILER")), reply_with(("3A", "OLIVE"))))
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert attempted(play)[:2] == [("1D", "TRAILER"), ("3A", "OLIVE")]
 
@@ -140,7 +135,7 @@ def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it() -> N
         )
     )
 
-    play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert "3A, 5 letters, _____:" in ai.prompts[1]
     assert "4D, 6 letters, ______:" in ai.prompts[1]
@@ -151,7 +146,7 @@ def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it() -> N
 def test_a_persona_stops_at_its_miss_limit(persona: Persona) -> None:
     ai = FakeAI(guesses_nothing)
 
-    play = play_puzzle(sample_puzzle(), persona, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), persona, news_on_every_topic(), ai.client)
 
     assert (len(play.attempts), play.gave_up) == (persona.miss_limit, True)
     assert len(ai.prompts) == persona.miss_limit
@@ -167,7 +162,7 @@ def test_a_solved_word_starts_the_count_of_misses_again() -> None:
         )
     )
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert len(play.attempts) == 6
 
@@ -176,7 +171,7 @@ def test_the_play_ends_when_every_word_has_been_tried() -> None:
     every_answer = [(word.id, word.clue.answer) for word in sample_puzzle().words]
     ai = FakeAI(reply_with(*every_answer))
 
-    play = play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert (play.words_solved, len(play.attempts), len(ai.prompts)) == (8, 8, 1)
 
@@ -189,7 +184,7 @@ def test_an_ai_failure_stops_the_play(replies_before_the_failure: list[tuple[str
     ai = FakeAI(script(*good, fails))
 
     with pytest.raises(AIRequestError, match="provider is down"):
-        play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), ai.client)
+        play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 
     assert len(ai.prompts) == len(good) + 1
 
@@ -197,8 +192,8 @@ def test_an_ai_failure_stops_the_play(replies_before_the_failure: list[tuple[str
 def test_nothing_is_remembered_between_plays() -> None:
     first, second = FakeAI(guesses_nothing), FakeAI(guesses_nothing)
 
-    play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), first.client)
-    play_puzzle(sample_puzzle(), SPORTS_FAN, sample_news(), second.client)
+    play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), first.client)
+    play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), second.client)
 
     assert first.prompts == second.prompts
 
@@ -236,7 +231,7 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
 
 @pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
 def test_text_a_persona_may_not_read_never_changes_what_it_sees(persona: Persona) -> None:
-    news = sample_news()
+    news = news_on_every_topic()
     other_text = replace(
         news,
         articles=tuple(
@@ -304,7 +299,7 @@ def prompts_for(
 ) -> list[str]:
     sample = sample_plays()[PERSONAS.index(persona)]
     ai = FakeAI(replays(sample))
-    play_puzzle(puzzle, persona, news or sample_news(), ai.client)
+    play_puzzle(puzzle, persona, news or news_on_every_topic(), ai.client)
     return ai.prompts
 
 
@@ -314,20 +309,6 @@ def with_answers(puzzle: Puzzle, answers: dict[str, str]) -> Puzzle:
         for word in puzzle.words
     )
     return replace(puzzle, words=words)
-
-
-def sample_news() -> DailyNews:
-    articles = tuple(
-        Article(
-            title=f"Headline zorvak {number}",
-            url="https://example.com/news",
-            published_date=NEWS_DATE,
-            topic=topic,
-            text=f"Body quimbly {number}",
-        )
-        for number, topic in enumerate(Topic)
-    )
-    return DailyNews(news_date=NEWS_DATE, articles=articles)
 
 
 def attempted(play: Play) -> list[tuple[str, str]]:
