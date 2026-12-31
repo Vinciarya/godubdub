@@ -86,14 +86,18 @@ def test_the_first_change_names_the_three_rates_that_moved_most() -> None:
     )
 
 
-def test_a_rate_that_falls_is_said_to_fall() -> None:
-    missed = a_round(a_play(SPORTS_FAN, a_clue(Topic.CURRENT_AFFAIRS, HEADLINE), "miss"))
+@pytest.mark.parametrize(
+    ("is_headline_word", "kind"), [(HEADLINE, "headline"), (ARTICLE_ONLY, "article-only")]
+)
+def test_a_rate_that_falls_is_said_to_fall(is_headline_word: bool, kind: str) -> None:
+    clue = a_clue(Topic.CURRENT_AFFAIRS, is_headline_word)
+    missed = a_round(a_play(SPORTS_FAN, clue, "miss"))
 
     sentence = describe_change(improve_creator([]), improve_creator([missed]))
 
     assert sentence.startswith(
         "Estimated solve rates that changed most: "
-        "the sports fan on headline words from current affairs news fell from 50% to 22%; "
+        f"the sports fan on {kind} words from current affairs news fell from 50% to 22%; "
     )
 
 
