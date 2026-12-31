@@ -6,7 +6,7 @@ from typing import Any, TypeVar
 
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.data_classes import Article, Clue, DailyNews
-from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PROMPTS_FOLDER
+from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PERSONAS, PROMPTS_FOLDER
 
 REPLY_TRIES = 3
 _ONE_QUOTE_MARK = str.maketrans(dict.fromkeys('\u2018\u2019\u201c\u201d"', "'"))
@@ -22,16 +22,14 @@ class _Solution:
 
 
 def write_clues(news: DailyNews, used_answers: Collection[str], ai: AIClient) -> list[Clue]:
-    prompt = _fill_prompt(
-        "write_clues.txt",
-        articles=_list_articles(news.articles),
-        used_answers=", ".join(sorted(used_answers)) or "none",
-    )
-    written = _ask_until_usable(prompt, "clues", lambda reply: _read_clues(reply, news), ai)
     clues: dict[str, Clue] = {}
-    for clue in written:
-        if clue.answer not in used_answers and not find_clue_problems(clue):
-            clues.setdefault(clue.answer, clue)
+    for persona in PERSONAS:
+        articles = [article for article in news.articles if article.topic == persona.topic]
+        if not articles:
+            continue
+        for clue in _ask_for_clues(articles, news, used_answers, ai):
+            if clue.answer not in used_answers and not find_clue_problems(clue):
+                clues.setdefault(clue.answer, clue)
     return list(clues.values())
 
 
@@ -73,6 +71,17 @@ def check_clues(clues: list[Clue], ai: AIClient) -> list[Clue]:
     ]
 
 
+def _ask_for_clues(
+    articles: list[Article], news: DailyNews, used_answers: Collection[str], ai: AIClient
+) -> list[Clue]:
+    prompt = _fill_prompt(
+        "write_clues.txt",
+        articles=_list_articles(articles),
+        used_answers=", ".join(sorted(used_answers)) or "none",
+    )
+    return _ask_until_usable(prompt, "clues", lambda reply: _read_clues(reply, articles, news), ai)
+
+
 def _ask_until_usable(
     prompt: str, field: str, read: Callable[[dict[str, Any]], list[_Read]], ai: AIClient
 ) -> list[_Read]:
@@ -94,16 +103,16 @@ def _list_articles(articles: Sequence[Article]) -> str:
     )
 
 
-def _read_clues(reply: dict[str, Any], news: DailyNews) -> list[Clue]:
+def _read_clues(reply: dict[str, Any], articles: list[Article], news: DailyNews) -> list[Clue]:
     match reply:
         case {"clues": [*entries]} if len(reply) == 1:
-            clues = [_read_clue(entry, news) for entry in entries]
+            clues = [_read_clue(entry, articles, news) for entry in entries]
             return [clue for clue in clues if clue is not None]
         case _:
             return []
 
 
-def _read_clue(entry: object, news: DailyNews) -> Clue | None:
+def _read_clue(entry: object, articles: list[Article], news: DailyNews) -> Clue | None:
     match entry:
         case {
             "article": int(number),
@@ -112,10 +121,10 @@ def _read_clue(entry: object, news: DailyNews) -> Clue | None:
             "sentence": str(sentence),
             "is_name": bool(is_name),
             **others,
-        } if not others and type(number) is int and 1 <= number <= len(news.articles):
+        } if not others and type(number) is int and 1 <= number <= len(articles):
             answer = answer.strip().upper()
             return Clue(
-                article=news.articles[number - 1],
+                article=articles[number - 1],
                 answer=answer,
                 text=text.strip(),
                 supporting_sentence=sentence.strip(),

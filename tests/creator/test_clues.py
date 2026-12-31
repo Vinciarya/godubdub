@@ -14,7 +14,6 @@ from tests.examples import NEWS_DATE, SAMPLE, an_article
 PARK_TEXT = "The town opened a new park on Monday. Its pond holds 200 orange fish."
 PARK = an_article(title="Town opens a park", text=PARK_TEXT)
 BAND = an_article(
-    Topic.ENTERTAINMENT,
     title="Band drops an album",
     text="The band played a\u2019 surprise set, and it\u2019s \u201cjust the start\u201d.",
 )
@@ -47,6 +46,38 @@ def test_a_word_in_another_articles_headline_is_a_headline_word() -> None:
     fish, band = write_clues(news, set(), ai.client)
 
     assert (fish.is_headline_word, band.is_headline_word, band.article) == (True, True, BAND)
+
+
+def test_each_persona_topic_gets_its_own_request_and_other_news_none() -> None:
+    topics = [Topic.OTHER, Topic.CURRENT_AFFAIRS, Topic.SPORTS, Topic.ENTERTAINMENT]
+    articles = tuple(
+        an_article(topic, title=f"News {topic}", text=f"{word} is here.")
+        for topic, word in zip(topics, ["Kale", "Vote", "Goal", "Film"], strict=True)
+    )
+    ai = FakeAI(
+        written(entry(answer="GOAL", sentence="is here")),
+        written(entry(answer="FILM", sentence="is here")),
+        written(entry(answer="VOTE", sentence="is here")),
+    )
+
+    clues = write_clues(DailyNews(news_date=NEWS_DATE, articles=articles), set(), ai.client)
+
+    assert [(clue.answer, clue.topic) for clue in clues] == [
+        ("GOAL", Topic.SPORTS),
+        ("FILM", Topic.ENTERTAINMENT),
+        ("VOTE", Topic.CURRENT_AFFAIRS),
+    ]
+    assert ["News sports" in prompt for prompt in ai.prompts] == [True, False, False]
+    assert not any("Kale" in prompt for prompt in ai.prompts)
+
+
+def test_a_headline_of_another_topic_still_makes_a_headline_word() -> None:
+    fish = an_article(Topic.ENTERTAINMENT, title="Fish film opens", text="A film.")
+    ai = FakeAI(written(entry(answer="FISH")), written(entry(answer="FILM", sentence="A film")))
+
+    clues = write_clues(DailyNews(news_date=NEWS_DATE, articles=(PARK, fish)), set(), ai.client)
+
+    assert [clue.is_headline_word for clue in clues] == [True, True]
 
 
 def test_the_prompt_shows_every_article_by_number_and_the_used_answers() -> None:
