@@ -1,17 +1,21 @@
 import re
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import date
 from typing import Any, cast
 
 import pytest
 
 from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
-from crossword.data_classes import DailyNews, Persona, Play, Puzzle, Topic
+from crossword.data_classes import DailyNews, Direction, Persona, Play, Puzzle, Topic
 from crossword.player.game import Guess, OpenClue, ask_for_guesses, play_puzzle
 from crossword.settings import ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
 from tests.examples import (
+    NEWS_DATE,
     SAMPLE,
+    a_clue,
+    a_word,
     body_of,
     headline_of,
     news_on_every_topic,
@@ -235,6 +239,16 @@ def test_the_order_of_the_words_never_changes_what_the_player_sees() -> None:
     assert prompts_for(reordered) == prompts_for(sample_puzzle())
 
 
+def test_words_that_share_a_number_are_listed_across_first() -> None:
+    down_then_across = (a_word(a_clue(), Direction.DOWN), a_word(a_clue(), Direction.ACROSS))
+    puzzle = Puzzle(news_date=NEWS_DATE, words=down_then_across)
+    ai = FakeAI(reply_with(("1A", "PARK"), ("1D", "PARK")))
+
+    play_puzzle(puzzle, SPORTS_FAN, news_on_every_topic(), ai.client)
+
+    assert ai.prompts[0].index("1A, 4 letters") < ai.prompts[0].index("1D, 4 letters")
+
+
 def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees() -> None:
     puzzle = sample_puzzle()
     words = tuple(
@@ -246,6 +260,7 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
                     word.clue.article,
                     title="Plimsor",
                     url="https://example.com/plimsor",
+                    published_date=date(2000, 1, 1),
                     topic=Topic.OTHER,
                     text="Plimsor",
                 ),
