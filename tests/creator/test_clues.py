@@ -9,7 +9,8 @@ from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.creator.clues import check_clues, find_clue_problems, write_clues
 from crossword.data_classes import Article, Clue, DailyNews, Topic
-from tests.examples import NEWS_DATE, SAMPLE, an_article
+from crossword.settings import PROMPTS_FOLDER
+from tests.examples import NEWS_DATE, PROJECT, SAMPLE, an_article
 
 PARK_TEXT = "The town opened a new park on Monday. Its pond holds 200 orange fish."
 PARK = an_article(title="Town opens a park", text=PARK_TEXT)
@@ -48,7 +49,7 @@ def test_a_word_in_another_articles_headline_is_a_headline_word() -> None:
     assert (fish.is_headline_word, band.is_headline_word, band.article) == (True, True, BAND)
 
 
-def test_each_persona_topic_gets_its_own_request_and_other_news_none() -> None:
+def test_each_topic_gets_its_own_request_and_other_news_none() -> None:
     topics = [Topic.OTHER, Topic.CURRENT_AFFAIRS, Topic.SPORTS, Topic.ENTERTAINMENT]
     articles = tuple(
         an_article(topic, title=f"News {topic}", text=f"{word} is here.")
@@ -69,6 +70,16 @@ def test_each_persona_topic_gets_its_own_request_and_other_news_none() -> None:
     ]
     assert ["News sports" in prompt for prompt in ai.prompts] == [True, False, False]
     assert not any("Kale" in prompt for prompt in ai.prompts)
+
+
+def test_the_clue_writer_is_not_told_who_reads_which_topic() -> None:
+    files = [
+        PROJECT / "crossword" / "creator" / "clues.py",
+        PROMPTS_FOLDER / "write_clues.txt",
+        PROMPTS_FOLDER / "check_clues.txt",
+    ]
+
+    assert [file.name for file in files if "persona" in file.read_text("utf-8").lower()] == []
 
 
 def test_a_headline_of_another_topic_still_makes_a_headline_word() -> None:

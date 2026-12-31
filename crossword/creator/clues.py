@@ -5,8 +5,8 @@ from string import Template
 from typing import Any, TypeVar
 
 from crossword.ai_client import AIClient, AIRequestError
-from crossword.data_classes import Article, Clue, DailyNews
-from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PERSONAS, PROMPTS_FOLDER
+from crossword.data_classes import Article, Clue, DailyNews, Topic
+from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PROMPTS_FOLDER
 
 REPLY_TRIES = 3
 _ONE_QUOTE_MARK = str.maketrans(dict.fromkeys('\u2018\u2019\u201c\u201d"', "'"))
@@ -23,8 +23,8 @@ class _Solution:
 
 def write_clues(news: DailyNews, used_answers: Collection[str], ai: AIClient) -> list[Clue]:
     clues: dict[str, Clue] = {}
-    for persona in PERSONAS:
-        articles = [article for article in news.articles if article.topic == persona.topic]
+    for topic in (topic for topic in Topic if topic is not Topic.OTHER):
+        articles = [article for article in news.articles if article.topic == topic]
         if not articles:
             continue
         for clue in _ask_for_clues(articles, news, used_answers, ai):
