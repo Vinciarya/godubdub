@@ -21,30 +21,8 @@ class Scoreboard:
 
     @classmethod
     def from_rounds(cls, past_rounds: Iterable[PuzzleResult]) -> Self:
-        solved: Counter[_Group] = Counter()
-        tried: Counter[_Group] = Counter()
-        solved_of_kind: Counter[bool] = Counter()
-        tried_of_kind: Counter[bool] = Counter()
-        for result in past_rounds:
-            for play in result.plays:
-                for attempt in play.attempts:
-                    clue = attempt.word.clue
-                    group = (play.persona.name, clue.topic, clue.is_headline_word)
-                    solved[group] += attempt.is_correct
-                    tried[group] += 1
-                    solved_of_kind[clue.is_headline_word] += attempt.is_correct
-                    tried_of_kind[clue.is_headline_word] += 1
-
-        solve_rates: dict[_Group, float] = {}
-        for persona_name, topic, is_headline_word in product(PersonaName, Topic, (True, False)):
-            group = (persona_name, topic, is_headline_word)
-            average = (solved_of_kind[is_headline_word] + IMAGINED_SOLVES_IN_AVERAGE) / (
-                tried_of_kind[is_headline_word] + IMAGINED_TRIES_IN_AVERAGE
-            )
-            solve_rates[group] = (solved[group] + IMAGINED_TRIES_IN_SOLVE_RATE * average) / (
-                tried[group] + IMAGINED_TRIES_IN_SOLVE_RATE
-            )
-        return cls(MappingProxyType(solve_rates))
+        solved, tried = _count_words(past_rounds)
+        return cls(MappingProxyType(_calculate_solve_rates(solved, tried)))
 
     def solve_rate(self, persona_name: PersonaName, topic: Topic, is_headline_word: bool) -> float:
         return self._solve_rates[persona_name, topic, is_headline_word]
@@ -60,3 +38,30 @@ class Scoreboard:
             )
             for persona in PERSONAS
         )
+
+
+def _count_words(past_rounds: Iterable[PuzzleResult]) -> tuple[Counter[_Group], Counter[_Group]]:
+    solved: Counter[_Group] = Counter()
+    tried: Counter[_Group] = Counter()
+    for result in past_rounds:
+        for play in result.plays:
+            for attempt in play.attempts:
+                clue = attempt.word.clue
+                group = (play.persona.name, clue.topic, clue.is_headline_word)
+                solved[group] += attempt.is_correct
+                tried[group] += 1
+    return solved, tried
+
+
+def _calculate_solve_rates(solved: Counter[_Group], tried: Counter[_Group]) -> dict[_Group, float]:
+    solve_rates: dict[_Group, float] = {}
+    for is_headline_word in (True, False):
+        groups = list(product(PersonaName, Topic, (is_headline_word,)))
+        average = (sum(solved[group] for group in groups) + IMAGINED_SOLVES_IN_AVERAGE) / (
+            sum(tried[group] for group in groups) + IMAGINED_TRIES_IN_AVERAGE
+        )
+        for group in groups:
+            solve_rates[group] = (solved[group] + IMAGINED_TRIES_IN_SOLVE_RATE * average) / (
+                tried[group] + IMAGINED_TRIES_IN_SOLVE_RATE
+            )
+    return solve_rates
