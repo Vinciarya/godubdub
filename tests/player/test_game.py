@@ -28,6 +28,7 @@ OPEN_CLUES = [
     OpenClue(word_id="3A", text="Set of songs", letters="A____"),
 ]
 READING = "Headline zorvak"
+MOST_REQUESTS = 24
 
 
 def test_guesses_come_back_in_order_without_spaces_and_in_capitals() -> None:
@@ -56,6 +57,7 @@ def test_the_prompt_starts_with_the_reading_and_lists_the_open_clues() -> None:
         {"guesses": []},
         {"guesses": "ALBUM"},
         {"guesses": ["ALBUM"]},
+        {"guesses": [{"word": "1D", "guess": "TRAILER"}, {"word": "3A"}]},
         {"guesses": [{"word": "3A"}]},
         {"guesses": [{"guess": "ALBUM"}]},
         {"guesses": [{"word": "3A", "guess": None}]},
@@ -237,6 +239,7 @@ class FakeAI:
 
     def ask(self, prompt: str) -> dict[str, Any]:
         self.prompts.append(prompt)
+        assert len(self.prompts) <= MOST_REQUESTS, "the play is not moving forward"
         return self.answer(prompt)
 
 
