@@ -1,4 +1,3 @@
-import codecs
 import re
 from collections.abc import Callable
 from dataclasses import replace
@@ -10,17 +9,14 @@ from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.data_classes import (
     Article,
-    Attempt,
     DailyNews,
     Persona,
-    PlacedWord,
     Play,
     Puzzle,
     Topic,
 )
 from crossword.player.game import Guess, OpenClue, ask_for_guesses, play_puzzle
-from crossword.player.reading import select_reading
-from crossword.settings import PERSONAS, SPORTS_FAN
+from crossword.settings import ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
 from tests.examples import NEWS_DATE, SAMPLE, sample_plays, sample_puzzle
 
 OPEN_CLUES = [
@@ -91,9 +87,10 @@ def test_dubdubs_sample_plays_can_be_played_again() -> None:
         play_puzzle(sample_puzzle(), sample.persona, sample_news(), FakeAI(replays(sample)).client)
         for sample in sample_plays()
     ]
+    entries = [as_entry(play) for play in plays]
 
-    assert plays == sample_plays()
-    assert check(SAMPLE | {"plays": [as_entry(play) for play in plays]}) == []
+    assert entries == SAMPLE["plays"]
+    assert check(SAMPLE | {"plays": entries}) == []
 
 
 def test_after_a_miss_the_rest_of_the_reply_is_dropped() -> None:
@@ -208,27 +205,51 @@ def test_nothing_is_remembered_between_plays() -> None:
     assert first.prompts == second.prompts
 
 
+def test_letters_of_unsolved_words_never_change_what_the_player_sees() -> None:
+    other_letters = with_answers(sample_puzzle(), {"4D": "BONNET", "6D": "PARKER"})
+
+    assert prompts_for(other_letters) == prompts_for(sample_puzzle())
+
+
+def test_the_order_of_the_words_never_changes_what_the_player_sees() -> None:
+    reordered = replace(sample_puzzle(), words=sample_puzzle().words[::-1])
+
+    assert prompts_for(reordered) == prompts_for(sample_puzzle())
+
+
+def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees() -> None:
+    puzzle = sample_puzzle()
+    words = tuple(
+        replace(
+            word,
+            clue=replace(
+                word.clue,
+                article=replace(word.clue.article, title="Plimsor", text="Plimsor"),
+                supporting_sentence="Plimsor",
+                is_name=True,
+                is_headline_word=True,
+            ),
+        )
+        for word in puzzle.words
+    )
+
+    assert prompts_for(replace(puzzle, words=words)) == prompts_for(puzzle)
+
+
 @pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
-def test_no_prompt_shows_an_unsolved_answer_or_an_article_outside_the_topic(
-    persona: Persona,
-) -> None:
-    puzzle = invented_puzzle()
-    answers = {word.id: word.clue.answer for word in puzzle.words}
-    sample = sample_plays()[[p.name for p in PERSONAS].index(persona.name)]
-    ai = FakeAI(replays_in_code(sample))
+def test_text_a_persona_may_not_read_never_changes_what_it_sees(persona: Persona) -> None:
     news = sample_news()
-
-    play_puzzle(puzzle, persona, news, ai.client)
-
-    for prompt in ai.prompts:
-        open_ids = re.findall(r"^(\w+), \d+ letters", prompt, re.MULTILINE)
-        assert [answers[word_id] for word_id in open_ids if answers[word_id] in prompt] == []
-        assert [
-            article.topic
+    other_text = replace(
+        news,
+        articles=tuple(
+            article if article.topic == persona.topic else replace(article, text="Plimsor " * 40)
             for article in news.articles
-            if article.topic != persona.topic and article.text in prompt
-        ] == []
-        assert prompt.startswith(select_reading(persona, news))
+        ),
+    )
+
+    assert prompts_for(sample_puzzle(), persona, other_text) == prompts_for(
+        sample_puzzle(), persona, news
+    )
 
 
 class FakeAI:
@@ -279,24 +300,21 @@ def replays(play: Play) -> Callable[[str], dict[str, Any]]:
     return answer
 
 
-def replays_in_code(play: Play) -> Callable[[str], dict[str, Any]]:
-    coded = tuple(
-        Attempt(word=attempt.word, guess=in_code(attempt.guess)) for attempt in play.attempts
+def prompts_for(
+    puzzle: Puzzle, persona: Persona = ENTERTAINMENT_FAN, news: DailyNews | None = None
+) -> list[str]:
+    sample = sample_plays()[PERSONAS.index(persona)]
+    ai = FakeAI(replays(sample))
+    play_puzzle(puzzle, persona, news or sample_news(), ai.client)
+    return ai.prompts
+
+
+def with_answers(puzzle: Puzzle, answers: dict[str, str]) -> Puzzle:
+    words = tuple(
+        replace(word, clue=replace(word.clue, answer=answers.get(word.id, word.clue.answer)))
+        for word in puzzle.words
     )
-    return replays(replace(play, attempts=coded))
-
-
-def in_code(text: str) -> str:
-    return codecs.encode(text, "rot13")
-
-
-def invented_puzzle() -> Puzzle:
-    puzzle = sample_puzzle()
-    return replace(puzzle, words=tuple(with_answer_in_code(word) for word in puzzle.words))
-
-
-def with_answer_in_code(word: PlacedWord) -> PlacedWord:
-    return replace(word, clue=replace(word.clue, answer=in_code(word.clue.answer)))
+    return replace(puzzle, words=words)
 
 
 def sample_news() -> DailyNews:

@@ -47,7 +47,7 @@ def _find_open_clues(puzzle: Puzzle, play: Play) -> list[OpenClue]:
     tried = {attempt.word for attempt in play.attempts}
     return [
         OpenClue(word_id=word.id, text=word.clue.text, letters=_show_letters(word, play))
-        for word in puzzle.words
+        for word in sorted(puzzle.words, key=lambda word: (word.number, word.direction))
         if word not in tried
     ]
 
