@@ -1,4 +1,5 @@
 import json
+from collections.abc import Sequence
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -15,6 +16,7 @@ from crossword.data_classes import (
     PlacedWord,
     Play,
     Puzzle,
+    PuzzleResult,
     Topic,
 )
 from crossword.settings import PERSONAS
@@ -78,6 +80,11 @@ def a_play(persona: Persona, clue: Clue, results: str) -> Play:
     return Play(persona=persona, attempts=attempts)
 
 
+def a_round(*plays: Play, words: Sequence[PlacedWord] = ()) -> PuzzleResult:
+    puzzle = Puzzle(news_date=NEWS_DATE, words=tuple(words))
+    return PuzzleResult(puzzle=puzzle, predicted_scores=(), plays=plays)
+
+
 def sample_plays() -> list[Play]:
     words = {word.id: word for word in sample_puzzle().words}
     personas = {persona.name: persona for persona in PERSONAS}
@@ -102,7 +109,7 @@ def sample_puzzle() -> Puzzle:
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
     source = entry["source"]
-    clue = a_clue(Topic(entry["topic"]), answer=entry["answer"])
+    clue = a_clue(Topic(entry["topic"]), is_headline_word=True, answer=entry["answer"])
     article = replace(
         clue.article,
         title=source["title"],
