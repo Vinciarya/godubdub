@@ -311,7 +311,9 @@ def sends_one_space_at_a_time() -> Reply:
     def reply(connection: Connection) -> None:
         connection.send_response(200)
         connection.end_headers()
-        while not connection.server.closing.wait(SHORT_TIME_LIMIT / 3):
+        for _ in range(30):
+            if connection.server.closing.wait(SHORT_TIME_LIMIT / 3):
+                return
             try:
                 connection.wfile.write(b" ")
             except OSError:
