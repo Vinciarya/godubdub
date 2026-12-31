@@ -42,7 +42,7 @@ class AIClient:
         )
 
     def ask(self, prompt: str) -> dict[str, Any]:
-        if self.requests_made >= self._request_limit:
+        if self._is_request_limit_reached():
             raise self._error(self._limit_used_up, tries_made=0)
         tries_made = 0
         while True:
@@ -66,8 +66,11 @@ class AIClient:
             )
         if tries_made == MAX_TRIES:
             raise self._error(failure.reason, tries_made)
-        if self.requests_made >= self._request_limit:
+        if self._is_request_limit_reached():
             raise self._error(f"{failure.reason}, and {self._limit_used_up}", tries_made)
+
+    def _is_request_limit_reached(self) -> bool:
+        return self.requests_made >= self._request_limit
 
     def _try_once(self, prompt: str) -> dict[str, Any] | _Failure:
         try:
