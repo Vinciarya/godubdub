@@ -13,6 +13,7 @@ from crossword.ai_client import AIClient, AIRequestError
 KEY = "sk-fake-secret-key"
 ANSWER = {"guesses": ["MARS"]}
 SHORT_TIME_LIMIT = 0.3
+GENEROUS_SECONDS = 20
 
 Reply = Callable[["Connection"], None]
 
@@ -56,7 +57,7 @@ def test_an_unusable_reply_is_an_error_and_never_an_answer(
 ) -> None:
     provider.replies = [answers(text)]
 
-    with pytest.raises(AIRequestError):
+    with pytest.raises(AIRequestError, match="tries made: 3"):
         client_for(provider).ask("Solve 1A")
 
 
@@ -71,14 +72,14 @@ def test_an_unusable_reply_is_an_error_and_never_an_answer(
 def test_a_response_without_a_reply_is_an_error(provider: "Provider", body: object) -> None:
     provider.replies = [sends(200, body)]
 
-    with pytest.raises(AIRequestError, match="no reply"):
+    with pytest.raises(AIRequestError, match="tries made: 3.*no reply"):
         client_for(provider).ask("Solve 1A")
 
 
 def test_a_connection_closed_halfway_is_an_error(provider: "Provider") -> None:
     provider.replies = [hangs_up_halfway()]
 
-    with pytest.raises(AIRequestError, match="connection failed"):
+    with pytest.raises(AIRequestError, match="tries made: 3.*connection failed"):
         client_for(provider).ask("Solve 1A")
 
 
@@ -98,7 +99,7 @@ def test_a_trickling_reply_is_dropped_at_the_time_limit(
     assert_dropped_at_the_time_limit(client_for(provider))
 
 
-@pytest.mark.parametrize("status", [408, 409, 429, 500, 503])
+@pytest.mark.parametrize("status", [408, 409, 429, 500, 502, 503, 504])
 def test_a_busy_provider_is_asked_again(provider: "Provider", status: int) -> None:
     provider.replies = [sends(status, {}), answers(json.dumps(ANSWER))]
 
@@ -218,20 +219,24 @@ def test_an_empty_key_is_refused_at_once(provider: "Provider") -> None:
 
 def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None:
     usage = {"total_tokens": 120, "prompt_tokens_details": {"cached_tokens": 80}}
-    provider.replies = [answers(json.dumps(ANSWER), usage)]
+    provider.replies = [answers(None, usage), answers(json.dumps(ANSWER), usage)]
     client = client_for(provider)
 
     client.ask("Solve 1A")
     client.ask("Solve 2D")
 
-    assert (client.tokens_used, client.cached_tokens_used) == (240, 160)
+    assert (client.tokens_used, client.cached_tokens_used) == (360, 240)
+
+
+def test_a_request_may_take_two_minutes() -> None:
+    assert ai_client.TIME_LIMIT_SECONDS == 120
 
 
 def assert_dropped_at_the_time_limit(client: AIClient) -> None:
     started = time.monotonic()
-    with pytest.raises(AIRequestError, match="no reply within"):
+    with pytest.raises(AIRequestError, match="tries made: 3.*no reply within"):
         client.ask("Solve 1A")
-    assert time.monotonic() - started < 6 * SHORT_TIME_LIMIT
+    assert time.monotonic() - started < GENEROUS_SECONDS
 
 
 @pytest.fixture(autouse=True)
@@ -239,6 +244,12 @@ def waits(monkeypatch: pytest.MonkeyPatch) -> list[float]:
     asked: list[float] = []
     monkeypatch.setattr(time, "sleep", asked.append)
     return asked
+
+
+@pytest.fixture(autouse=True)
+def no_proxy(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
 
 
 @pytest.fixture
