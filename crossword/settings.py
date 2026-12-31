@@ -1,6 +1,9 @@
+from pathlib import Path
 from typing import Final
 
 from crossword.data_classes import GRID_SIZE, Persona, PersonaName, Topic
+
+PROMPTS_FOLDER: Final = Path(__file__).parents[1] / "prompts"
 
 SPORTS_FAN: Final = Persona(name=PersonaName.SPORTS_FAN, topic=Topic.SPORTS, miss_limit=3)
 ENTERTAINMENT_FAN: Final = Persona(
