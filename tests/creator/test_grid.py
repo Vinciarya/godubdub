@@ -103,11 +103,12 @@ def test_the_grid_nearest_the_target_for_all_three_personas_wins(
             "CAT CUP": (5, 5, 0),
             "CAB CAT": (0, 5, 5),
             "CAN CAT": (8, 8, 0),
+            "CAM CAT": (5, 0, 5),
         },
         otherwise=(0, 0, 0),
     )
 
-    words = build_grid(some_clues("CAT COW CUP CAB CAN"), NO_PLAYS, seed)
+    words = build_grid(some_clues("CAT COW CUP CAB CAN CAM"), NO_PLAYS, seed)
 
     assert sorted(word.clue.answer for word in words) == ["CAT", "COW"]
 
