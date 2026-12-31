@@ -25,4 +25,7 @@ line-length = 100
 extend-exclude = ["check_puzzle.py", "docs"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "B", "UP", "SIM", "C4", "PLC0415", "PTH"]
+select = ["E", "F", "I", "N", "B", "UP", "SIM", "C4", "PLC0415", "PTH", "TID252"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
