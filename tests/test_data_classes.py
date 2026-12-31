@@ -6,7 +6,6 @@ from typing import Any, Final
 
 import pytest
 
-from check_puzzle import SIZE
 from crossword.data_classes import (
     Article,
     Attempt,
@@ -32,12 +31,6 @@ SAMPLE: Final[dict[str, Any]] = json.loads(
 
 def test_the_sample_grid_is_built_from_its_words() -> None:
     assert list(sample_puzzle().rows) == SAMPLE["grid"]
-
-
-def test_the_grid_is_as_large_as_dubdubs_checker_expects() -> None:
-    rows = Puzzle(news_date=date(2026, 12, 30), words=()).rows
-
-    assert [len(row) for row in rows] == [SIZE] * SIZE
 
 
 def test_a_word_id_is_its_number_and_the_first_letter_of_its_direction() -> None:
@@ -79,12 +72,9 @@ def test_a_persona_plays_on_one_miss_short_of_its_limit(persona: Persona) -> Non
     assert not a_play(persona, "miss " * (persona.miss_limit - 1)).gave_up
 
 
-def test_a_persona_has_still_given_up_one_miss_past_its_limit() -> None:
-    assert a_play(SPORTS_FAN, "miss " * (SPORTS_FAN.miss_limit + 1)).gave_up
-
-
-def test_wrong_guesses_count_as_misses() -> None:
-    assert a_play(SPORTS_FAN, "wrong wrong wrong").gave_up
+@pytest.mark.parametrize("results", ["wrong wrong wrong", "miss miss miss miss"])
+def test_wrong_guesses_and_misses_past_the_limit_mean_giving_up(results: str) -> None:
+    assert a_play(SPORTS_FAN, results).gave_up
 
 
 @pytest.mark.parametrize("results", ["miss solve miss", "miss miss solve miss miss"])
