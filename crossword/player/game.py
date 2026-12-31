@@ -37,7 +37,7 @@ def ask_for_guesses(open_clues: list[OpenClue], reading: str, ai: AIClient) -> l
     prompt = _write_prompt(open_clues, reading)
     open_ids = [clue.word_id for clue in open_clues]
     for _ in range(REPLY_TRIES):
-        guesses = _read_guesses(ai.ask(prompt), open_ids)
+        guesses = _read_guesses(ai.ask(prompt, "guesses"), open_ids)
         if guesses:
             return guesses
     raise AIRequestError(f"No usable guesses in {REPLY_TRIES} replies for {', '.join(open_ids)}")

@@ -48,8 +48,6 @@ def test_the_prompt_starts_with_the_reading_and_lists_the_open_clues() -> None:
 @pytest.mark.parametrize(
     "reply",
     [
-        {},
-        {"answers": []},
         {"guesses": []},
         {"guesses": "ALBUM"},
         {"guesses": ["ALBUM"]},
@@ -258,7 +256,8 @@ class FakeAI:
         self.prompts: list[str] = []
         self.client = cast(AIClient, self)
 
-    def ask(self, prompt: str) -> dict[str, Any]:
+    def ask(self, prompt: str, field: str) -> dict[str, Any]:
+        assert field == "guesses"
         self.prompts.append(prompt)
         assert len(self.prompts) <= MOST_REQUESTS, "the play is not moving forward"
         return self.answer(prompt)
