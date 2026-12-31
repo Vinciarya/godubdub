@@ -462,7 +462,7 @@ def test_a_refusal_fails_at_once(
     assert (len(service.requests), waits) == (1, [])
 
 
-@pytest.mark.parametrize("status", [429, 500, 503])
+@pytest.mark.parametrize("status", [408, 429, 500, 503])
 def test_a_busy_service_is_tried_three_times(
     service: "local_server.Provider", tmp_path: Path, waits: list[float], status: int
 ) -> None:
@@ -491,6 +491,15 @@ def test_a_slow_service_is_dropped_at_the_time_limit(
 
     assert_fails(tmp_path, "tries made: 3.*no reply within 0.3 seconds")
     assert time.monotonic() - started < local_server.GENEROUS_SECONDS
+
+
+def test_a_trickling_reply_is_dropped_at_the_time_limit(
+    service: "local_server.Provider", tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(news, "TIME_LIMIT_SECONDS", local_server.SHORT_TIME_LIMIT)
+    service.replies = [local_server.sends_one_space_at_a_time()]
+
+    assert_fails(tmp_path, "tries made: 3.*no reply within 0.3 seconds")
 
 
 def test_a_connection_closed_halfway_is_tried_three_times(
