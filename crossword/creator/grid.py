@@ -20,8 +20,10 @@ class GridNotFoundError(Exception):
 
 def build_grid(clues: Sequence[Clue], scoreboard: Scoreboard, seed: int) -> tuple[PlacedWord, ...]:
     randomness = random.Random(seed)
-    attempts = (_fill_grid(randomness.sample(clues, len(clues)), randomness) for _ in range(TRIES))
-    complete = [words for words in attempts if len(words) == WORDS_PER_PUZZLE]
+    tried_grids = (
+        _fill_grid(randomness.sample(clues, len(clues)), randomness) for _ in range(TRIES)
+    )
+    complete = [words for words in tried_grids if len(words) == WORDS_PER_PUZZLE]
     if not complete:
         raise GridNotFoundError(
             f"No grid of {WORDS_PER_PUZZLE} words from {len(clues)} clues in {TRIES} tries"
