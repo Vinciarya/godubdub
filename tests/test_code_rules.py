@@ -21,6 +21,15 @@ def test_only_the_ai_client_imports_openai() -> None:
     assert importers == ["crossword/ai_client.py"]
 
 
+def test_the_creator_and_the_player_never_import_each_other() -> None:
+    assert importers_of("crossword.player", PROJECT / "crossword" / "creator") == []
+    assert importers_of("crossword.creator", PROJECT / "crossword" / "player") == []
+
+
+def importers_of(package: str, folder: Path) -> list[str]:
+    return [name(file) for file in folder.glob("**/*.py") if has_import_of(file, package)]
+
+
 def our_python_files() -> list[Path]:
     main_folder = PROJECT.glob("*.py")
     crossword = PROJECT.glob("crossword/**/*.py")
@@ -50,5 +59,10 @@ def has_import_of(file: Path, package: str) -> bool:
     imported = [
         alias.name for node in nodes if isinstance(node, ast.Import) for alias in node.names
     ]
-    imported += [node.module or "" for node in nodes if isinstance(node, ast.ImportFrom)]
-    return any(module.split(".")[0] == package for module in imported)
+    imported += [
+        f"{node.module}.{alias.name}"
+        for node in nodes
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+    ]
+    return any(module == package or module.startswith(f"{package}.") for module in imported)

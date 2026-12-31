@@ -15,7 +15,7 @@ from crossword import news
 from crossword.data_classes import DailyNews, Topic
 from crossword.news import NewsError, load_daily_news
 from tests import local_server
-from tests.examples import NEWS_DATE
+from tests.examples import NEWS_DATE, an_article
 
 KEY = "news-fake-secret-key"
 
@@ -52,18 +52,12 @@ def test_a_day_has_six_articles_for_each_persona_and_three_more(
 def test_an_article_keeps_its_title_link_date_and_full_text(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
-    first = an_article("first", title="Town opens a park", body="green " * 120)
-    serve(service, plenty_with(SPORTS, first))
+    park = a_result("park", title="Town opens a park", body="green " * 120)
+    serve(service, plenty_with(SPORTS, park))
 
-    article = load_daily_news(NEWS_DATE, KEY, tmp_path).articles[0]
+    daily_news = load_daily_news(NEWS_DATE, KEY, tmp_path)
 
-    assert (article.title, article.url, article.published_date, article.topic, article.text) == (
-        "Town opens a park",
-        "https://example.com/news/first",
-        NEWS_DATE,
-        Topic.SPORTS,
-        "green " * 120,
-    )
+    assert daily_news.articles[0] == an_article(text="green " * 120)
 
 
 def test_current_affairs_takes_two_each_from_politics_business_and_technology(
@@ -118,7 +112,7 @@ def serve(service: "local_server.Provider", results: Results) -> None:
     service.replies = [reply]
 
 
-def an_article(name: str, **changes: Any) -> Result:
+def a_result(name: str, **changes: Any) -> Result:
     return {
         "title": f"Headline {name}",
         "body": "word " * 200,
@@ -133,7 +127,7 @@ def an_article(name: str, **changes: Any) -> Result:
 
 def plenty() -> Results:
     return {
-        category: [an_article(f"{category.removeprefix('news/')}-{n}") for n in range(count + 1)]
+        category: [a_result(f"{category.removeprefix('news/')}-{n}") for n in range(count + 1)]
         for category, count in NEEDED.items()
     }
 
@@ -151,7 +145,7 @@ def plenty_with(category: str, *first: Result) -> Results:
 def test_an_article_has_100_to_500_words(
     service: "local_server.Provider", tmp_path: Path, words: int, kept: bool
 ) -> None:
-    probe = an_article("probe", body="word\n" * words)
+    probe = a_result("probe", body="word\n" * words)
 
     assert is_chosen(service, tmp_path, probe) == kept
 
@@ -175,7 +169,7 @@ def test_an_article_has_100_to_500_words(
 def test_an_article_was_published_on_the_utc_day_asked_for(
     service: "local_server.Provider", tmp_path: Path, published: str, kept: bool
 ) -> None:
-    probe = an_article("probe", date="2026-12-30", dateTimePub=published)
+    probe = a_result("probe", date="2026-12-30", dateTimePub=published)
 
     assert is_chosen(service, tmp_path, probe) == kept
 
@@ -183,7 +177,7 @@ def test_an_article_was_published_on_the_utc_day_asked_for(
 def test_the_services_own_date_field_is_not_used(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
-    probe = an_article("probe", date="2021-03-04")
+    probe = a_result("probe", date="2021-03-04")
 
     assert is_chosen(service, tmp_path, probe)
 
@@ -208,7 +202,7 @@ def test_the_services_own_date_field_is_not_used(
 def test_an_unusable_article_is_skipped(
     service: "local_server.Provider", tmp_path: Path, changes: Result
 ) -> None:
-    assert not is_chosen(service, tmp_path, an_article("probe", **changes))
+    assert not is_chosen(service, tmp_path, a_result("probe", **changes))
 
 
 @pytest.mark.parametrize("result", ["not an article", 7, None, [], {}])
@@ -223,8 +217,8 @@ def test_a_result_that_is_not_an_article_is_skipped(
 def test_a_headline_inside_part_of_a_word_is_not_a_repeat(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
-    short = an_article("short", title="Town opens a park")
-    longer = an_article("longer", title="Town opens a parking garage")
+    short = a_result("short", title="Town opens a park")
+    longer = a_result("longer", title="Town opens a parking garage")
     serve(service, plenty_with(SPORTS, short, longer))
 
     assert {"short", "longer"} <= names(load_daily_news(NEWS_DATE, KEY, tmp_path))
@@ -234,9 +228,9 @@ def test_one_outlet_gives_at_most_two_articles_in_the_whole_day(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
     one_outlet = {"source": {"uri": "busy.example.com"}}
-    results = plenty_with(SPORTS, an_article("first", **one_outlet))
-    results[ENTERTAINMENT].insert(0, an_article("second", **one_outlet))
-    results[HEALTH].insert(0, an_article("third", **one_outlet))
+    results = plenty_with(SPORTS, a_result("first", **one_outlet))
+    results[ENTERTAINMENT].insert(0, a_result("second", **one_outlet))
+    results[HEALTH].insert(0, a_result("third", **one_outlet))
     serve(service, results)
 
     assert names(load_daily_news(NEWS_DATE, KEY, tmp_path)) & {"first", "second", "third"} == {
@@ -248,7 +242,7 @@ def test_one_outlet_gives_at_most_two_articles_in_the_whole_day(
 def test_the_third_article_from_an_outlet_is_skipped_within_one_category(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
-    same = [an_article(name, source={"uri": "busy.example.com"}) for name in ("a", "b", "c")]
+    same = [a_result(name, source={"uri": "busy.example.com"}) for name in ("a", "b", "c")]
     serve(service, plenty_with(SPORTS, *same))
 
     assert names(load_daily_news(NEWS_DATE, KEY, tmp_path)) & {"a", "b", "c"} == {"a", "b"}
@@ -268,8 +262,8 @@ def test_the_third_article_from_an_outlet_is_skipped_within_one_category(
 def test_a_story_is_used_only_once(
     service: "local_server.Provider", tmp_path: Path, repeat: Result, category: str
 ) -> None:
-    results = plenty_with(SPORTS, an_article("original"))
-    results[category].insert(1, an_article("repeat", **repeat))
+    results = plenty_with(SPORTS, a_result("original"))
+    results[category].insert(1, a_result("repeat", **repeat))
     serve(service, results)
 
     daily_news = load_daily_news(NEWS_DATE, KEY, tmp_path)
@@ -300,7 +294,7 @@ def test_a_story_is_used_only_once(
 def test_a_headline_about_death_crime_or_disaster_is_skipped(
     service: "local_server.Provider", tmp_path: Path, title: str
 ) -> None:
-    assert not is_chosen(service, tmp_path, an_article("probe", title=title))
+    assert not is_chosen(service, tmp_path, a_result("probe", title=title))
 
 
 @pytest.mark.parametrize(
@@ -316,7 +310,7 @@ def test_a_headline_about_death_crime_or_disaster_is_skipped(
 def test_a_headline_that_only_sounds_violent_is_kept(
     service: "local_server.Provider", tmp_path: Path, title: str
 ) -> None:
-    assert is_chosen(service, tmp_path, an_article("probe", title=title))
+    assert is_chosen(service, tmp_path, a_result("probe", title=title))
 
 
 @pytest.mark.parametrize(
@@ -333,7 +327,7 @@ def test_a_headline_that_only_sounds_violent_is_kept(
 def test_the_first_50_words_are_checked_too(
     service: "local_server.Provider", tmp_path: Path, body: str, kept: bool
 ) -> None:
-    assert is_chosen(service, tmp_path, an_article("probe", body=body)) == kept
+    assert is_chosen(service, tmp_path, a_result("probe", body=body)) == kept
 
 
 def test_the_same_reply_gives_the_same_articles(
