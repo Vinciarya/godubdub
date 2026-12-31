@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
@@ -81,6 +82,10 @@ class PlacedWord:
             case Direction.DOWN:
                 return tuple((self.row + step, self.column) for step in steps)
 
+    @property
+    def letters(self) -> Mapping[tuple[int, int], str]:
+        return dict(zip(self.cells, self.clue.answer, strict=True))
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Puzzle:
@@ -89,11 +94,7 @@ class Puzzle:
 
     @property
     def rows(self) -> tuple[str, ...]:
-        letters = {
-            cell: letter
-            for word in self.words
-            for cell, letter in zip(word.cells, word.clue.answer, strict=True)
-        }
+        letters = {cell: letter for word in self.words for cell, letter in word.letters.items()}
         positions = range(1, GRID_SIZE + 1)
         return tuple(
             "".join(letters.get((row, column), "#") for column in positions) for row in positions
