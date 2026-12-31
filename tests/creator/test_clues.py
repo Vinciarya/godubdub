@@ -23,7 +23,12 @@ WITHOUT_A_NAME_MARK = {"article": 1, "answer": "POND", "clue": "Water", "sentenc
 
 
 def test_a_reply_becomes_clues_with_their_article_and_headline_mark() -> None:
-    ai = FakeAI(written(entry(answer=" pond ", clue=" Where the fish swim "), entry(answer="PARK")))
+    ai = FakeAI(
+        written(
+            entry(answer=" pond ", clue=" Where the fish swim "),
+            entry(answer="PARK", is_name=True),
+        )
+    )
 
     pond, park = write_clues(NEWS, set(), ai.client)
 
@@ -35,7 +40,7 @@ def test_a_reply_becomes_clues_with_their_article_and_headline_mark() -> None:
         is_name=False,
         is_headline_word=False,
     )
-    assert park.is_headline_word
+    assert (park.is_headline_word, park.is_name) == (True, True)
 
 
 def test_a_word_in_another_articles_headline_is_a_headline_word() -> None:
@@ -321,6 +326,12 @@ def test_the_check_prompt_shows_articles_clues_and_lengths_but_no_answers() -> N
                 {"number": 1, "answer": "POND", "other_answers": [], "is_supported": True}
             ]
             * 2
+        },
+        {
+            "solutions": [
+                {"number": 1, "answer": "POND", "other_answers": [], "is_supported": True},
+                {"number": 1, "answer": "LAKE", "other_answers": [], "is_supported": "no"},
+            ]
         },
     ],
 )
