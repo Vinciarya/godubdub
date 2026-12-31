@@ -15,6 +15,12 @@ def test_our_code_has_no_docstrings() -> None:
     assert [name(file) for file in our_python_files() if has_docstring(file)] == []
 
 
+def test_only_the_ai_client_imports_openai() -> None:
+    importers = [name(file) for file in our_python_files() if has_import_of(file, "openai")]
+
+    assert importers == ["crossword/ai_client.py"]
+
+
 def our_python_files() -> list[Path]:
     main_folder = PROJECT.glob("*.py")
     crossword = PROJECT.glob("crossword/**/*.py")
@@ -37,3 +43,12 @@ def has_docstring(file: Path) -> bool:
         isinstance(node, can_have_docstring) and ast.get_docstring(node) is not None
         for node in ast.walk(ast.parse(file.read_bytes()))
     )
+
+
+def has_import_of(file: Path, package: str) -> bool:
+    nodes = list(ast.walk(ast.parse(file.read_bytes())))
+    imported = [
+        alias.name for node in nodes if isinstance(node, ast.Import) for alias in node.names
+    ]
+    imported += [node.module or "" for node in nodes if isinstance(node, ast.ImportFrom)]
+    return any(module.split(".")[0] == package for module in imported)
