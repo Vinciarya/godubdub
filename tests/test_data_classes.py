@@ -1,15 +1,12 @@
 import json
-from dataclasses import FrozenInstanceError, fields, replace
+from dataclasses import FrozenInstanceError, fields
 from datetime import date
-from pathlib import Path
 from typing import Any, Final
 
 import pytest
 
 from crossword.data_classes import (
-    Article,
     Attempt,
-    Clue,
     DailyNews,
     Direction,
     Persona,
@@ -22,8 +19,8 @@ from crossword.data_classes import (
     Topic,
 )
 from crossword.settings import PERSONAS, SPORTS_FAN
+from tests.examples import PROJECT, a_clue, a_play, a_word
 
-PROJECT: Final = Path(__file__).parent.parent
 SAMPLE: Final[dict[str, Any]] = json.loads(
     (PROJECT / "sample_puzzle.json").read_text(encoding="utf-8")
 )
@@ -64,31 +61,31 @@ def test_a_guess_that_is_not_exactly_the_answer_is_a_miss(guess: str) -> None:
 
 @pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
 def test_a_persona_gives_up_at_its_miss_limit(persona: Persona) -> None:
-    assert a_play(persona, "miss " * persona.miss_limit).gave_up
+    assert a_play(persona, a_clue(), "miss " * persona.miss_limit).gave_up
 
 
 @pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
 def test_a_persona_plays_on_one_miss_short_of_its_limit(persona: Persona) -> None:
-    assert not a_play(persona, "miss " * (persona.miss_limit - 1)).gave_up
+    assert not a_play(persona, a_clue(), "miss " * (persona.miss_limit - 1)).gave_up
 
 
 @pytest.mark.parametrize("results", ["wrong wrong wrong", "miss miss miss miss"])
 def test_wrong_guesses_and_misses_past_the_limit_mean_giving_up(results: str) -> None:
-    assert a_play(SPORTS_FAN, results).gave_up
+    assert a_play(SPORTS_FAN, a_clue(), results).gave_up
 
 
 @pytest.mark.parametrize("results", ["miss solve miss", "miss miss solve miss miss"])
 def test_a_solved_word_starts_the_count_of_misses_again(results: str) -> None:
-    assert not a_play(SPORTS_FAN, results).gave_up
+    assert not a_play(SPORTS_FAN, a_clue(), results).gave_up
 
 
 def test_a_word_solved_twice_counts_once() -> None:
-    assert a_play(SPORTS_FAN, "solve solve").words_solved == 1
+    assert a_play(SPORTS_FAN, a_clue(), "solve solve").words_solved == 1
 
 
 def test_words_that_share_a_number_count_as_two() -> None:
-    across = a_first_word("PARK", Direction.ACROSS)
-    down = a_first_word("POLL", Direction.DOWN)
+    across = a_word(a_clue(answer="PARK"), Direction.ACROSS)
+    down = a_word(a_clue(answer="POLL"), Direction.DOWN)
     attempts = (Attempt(word=across, guess="PARK"), Attempt(word=down, guess="POLL"))
 
     assert Play(persona=SPORTS_FAN, attempts=attempts).words_solved == 2
@@ -135,14 +132,6 @@ def type_name(value: object) -> str:
     return type(value).__name__
 
 
-def a_play(persona: Persona, results: str) -> Play:
-    guesses = {"solve": "WICKET", "wrong": "MEDAL", "miss": ""}
-    attempts = tuple(
-        Attempt(word=the_word_wicket(), guess=guesses[result]) for result in results.split()
-    )
-    return Play(persona=persona, attempts=attempts)
-
-
 def sample_plays() -> list[Play]:
     words = {word.id: word for word in sample_puzzle().words}
     personas = {persona.name: persona for persona in PERSONAS}
@@ -162,12 +151,6 @@ def the_word_wicket() -> PlacedWord:
     return sample_puzzle().words[1]
 
 
-def a_first_word(answer: str, direction: Direction) -> PlacedWord:
-    word = the_word_wicket()
-    clue = replace(word.clue, answer=answer)
-    return replace(word, clue=clue, number=1, direction=direction, row=1, column=1)
-
-
 def sample_puzzle() -> Puzzle:
     return Puzzle(
         news_date=date.fromisoformat(SAMPLE["news_date"]),
@@ -176,23 +159,8 @@ def sample_puzzle() -> Puzzle:
 
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
-    article = Article(
-        title=entry["source"]["title"],
-        url=entry["source"]["url"],
-        published_date=date.fromisoformat(entry["source"]["published_date"]),
-        topic=Topic(entry["topic"]),
-        text="",
-    )
-    clue = Clue(
-        article=article,
-        answer=entry["answer"],
-        text=entry["clue"],
-        supporting_sentence="",
-        is_name=False,
-        is_headline_word=False,
-    )
     return PlacedWord(
-        clue=clue,
+        clue=a_clue(Topic(entry["topic"]), answer=entry["answer"]),
         number=int(entry["id"][:-1]),
         direction=Direction(entry["direction"]),
         row=entry["row"],

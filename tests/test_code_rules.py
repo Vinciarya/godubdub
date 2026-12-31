@@ -2,7 +2,8 @@ import ast
 import tokenize
 from pathlib import Path
 
-PROJECT = Path(__file__).parent.parent
+from tests.examples import PROJECT
+
 DUBDUB_CHECKER = PROJECT / "check_puzzle.py"
 
 

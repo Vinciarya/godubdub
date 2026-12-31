@@ -1,17 +1,11 @@
 from collections.abc import Sequence
 from dataclasses import FrozenInstanceError, fields
-from datetime import date
 from itertools import product
 
 import pytest
 
 from crossword.creator.scoreboard import Scoreboard
 from crossword.data_classes import (
-    Article,
-    Attempt,
-    Clue,
-    Direction,
-    Persona,
     PersonaName,
     PlacedWord,
     Play,
@@ -21,6 +15,7 @@ from crossword.data_classes import (
     Topic,
 )
 from crossword.settings import CURRENT_AFFAIRS_FAN, ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
+from tests.examples import NEWS_DATE, a_clue, a_play, a_word
 
 SPORTS = PersonaName.SPORTS_FAN
 ENTERTAINMENT = PersonaName.ENTERTAINMENT_FAN
@@ -139,35 +134,5 @@ def a_hard_round() -> PuzzleResult:
 
 
 def a_round(*plays: Play, words: Sequence[PlacedWord] = ()) -> PuzzleResult:
-    puzzle = Puzzle(news_date=date(2026, 12, 30), words=tuple(words))
+    puzzle = Puzzle(news_date=NEWS_DATE, words=tuple(words))
     return PuzzleResult(puzzle=puzzle, predicted_scores=(), plays=plays)
-
-
-def a_play(persona: Persona, clue: Clue, results: str) -> Play:
-    guesses = {"solve": clue.answer, "wrong": "DARK"}
-    attempts = tuple(
-        Attempt(word=a_word(clue), guess=guesses[result]) for result in results.split()
-    )
-    return Play(persona=persona, attempts=attempts)
-
-
-def a_word(clue: Clue) -> PlacedWord:
-    return PlacedWord(clue=clue, number=1, direction=Direction.ACROSS, row=1, column=1)
-
-
-def a_clue(topic: Topic, is_headline_word: bool) -> Clue:
-    article = Article(
-        title="Town opens a park",
-        url="https://example.com/news/park",
-        published_date=date(2026, 12, 30),
-        topic=topic,
-        text="",
-    )
-    return Clue(
-        article=article,
-        answer="PARK",
-        text="Green space",
-        supporting_sentence="",
-        is_name=False,
-        is_headline_word=is_headline_word,
-    )
