@@ -23,4 +23,5 @@ jobs:
       - run: uv run ruff check
       - run: uv run mypy
       - run: uv run pytest
+      - run: uv run --isolated --python 3.11 pytest
       - run: python check_puzzle.py sample_puzzle.json

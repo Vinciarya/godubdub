@@ -1,5 +1,4 @@
 import json
-import runpy
 from dataclasses import FrozenInstanceError, fields
 from datetime import date
 from pathlib import Path
@@ -7,6 +6,7 @@ from typing import Any, Final
 
 import pytest
 
+from check_puzzle import SIZE
 from crossword.data_classes import (
     Article,
     Attempt,
@@ -24,7 +24,6 @@ from crossword.data_classes import (
 from crossword.settings import PERSONAS, SPORTS_FAN
 
 PROJECT: Final = Path(__file__).parent.parent
-CHECKER: Final = runpy.run_path(str(PROJECT / "check_puzzle.py"))
 SAMPLE: Final[dict[str, Any]] = json.loads(
     (PROJECT / "sample_puzzle.json").read_text(encoding="utf-8")
 )
@@ -37,7 +36,7 @@ def test_the_sample_grid_is_built_from_its_words() -> None:
 def test_the_grid_is_as_large_as_dubdubs_checker_expects() -> None:
     rows = Puzzle(news_date=date(2026, 12, 30), words=()).rows
 
-    assert [len(row) for row in rows] == [CHECKER["SIZE"]] * CHECKER["SIZE"]
+    assert [len(row) for row in rows] == [SIZE] * SIZE
 
 
 def test_a_word_id_is_its_number_and_the_first_letter_of_its_direction() -> None:

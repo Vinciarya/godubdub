@@ -1,7 +1,4 @@
-import runpy
-from pathlib import Path
-from typing import Final
-
+from check_puzzle import LIMIT, TOPICS, WORDS
 from crossword.data_classes import PersonaName, Topic
 from crossword.settings import (
     MAX_ANSWER_LENGTH,
@@ -11,11 +8,9 @@ from crossword.settings import (
     WORDS_PER_PUZZLE,
 )
 
-CHECKER: Final = runpy.run_path(str(Path(__file__).parent.parent / "check_puzzle.py"))
-
 
 def test_miss_limits_match_dubdubs_checker() -> None:
-    assert {persona.name: persona.miss_limit for persona in PERSONAS} == CHECKER["LIMIT"]
+    assert {persona.name: persona.miss_limit for persona in PERSONAS} == LIMIT
 
 
 def test_each_persona_reads_its_own_topic_in_full() -> None:
@@ -27,11 +22,11 @@ def test_each_persona_reads_its_own_topic_in_full() -> None:
 
 
 def test_topics_match_dubdubs_checker() -> None:
-    assert set(Topic) == CHECKER["TOPICS"]
+    assert set(Topic) == TOPICS
 
 
 def test_a_puzzle_has_as_many_words_as_dubdubs_checker_expects() -> None:
-    assert CHECKER["WORDS"] == WORDS_PER_PUZZLE
+    assert WORDS == WORDS_PER_PUZZLE
 
 
 def test_answers_are_three_to_nine_letters_long() -> None:
