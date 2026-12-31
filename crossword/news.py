@@ -159,32 +159,34 @@ def _request_results(news_date: date, category: str, api_key: str) -> list[Any]:
     }
     reply = _json_in(_send(query, category, api_key))
     if reply is None:
-        raise _request_error(category, "the reply was not JSON", api_key)
+        raise _request_error(category, "the reply was not JSON", reply, api_key)
     articles = reply.get("articles") if isinstance(reply, dict) else None
     results = articles.get("results") if isinstance(articles, dict) else None
     if not isinstance(results, list):
-        reason = f"the reply had no articles{_detail_from(reply)}"
-        raise _request_error(category, reason, api_key)
+        raise _request_error(category, "the reply had no articles", reply, api_key)
     return results
 
 
 def _send(query: dict[str, Any], category: str, api_key: str) -> httpx2.Response:
-    for tries_made in range(1, MAX_TRIES + 1):
+    tries_made = 0
+    while True:
+        tries_made += 1
         try:
             response = _post(query)
-        except httpx2.TimeoutException:
-            reason = f"no reply within {TIME_LIMIT_SECONDS:g} seconds"
-        except httpx2.RequestError:
-            reason = "the connection failed"
+        except httpx2.RequestError as error:
+            timed_out = isinstance(error, httpx2.TimeoutException)
+            silence = f"no reply within {TIME_LIMIT_SECONDS:g} seconds"
+            reason = silence if timed_out else "the connection failed"
+            reply, can_retry = None, True
         else:
             if response.status_code == 200:
                 return response
-            reason = f"HTTP {response.status_code}{_detail_from(_json_in(response))}"
-            if response.status_code not in (408, 429) and response.status_code < 500:
-                break
-        if tries_made < MAX_TRIES:
-            time.sleep(RETRY_WAIT_SECONDS)
-    raise _request_error(category, f"tries made: {tries_made}. {reason}", api_key)
+            reason = f"HTTP {response.status_code}"
+            reply = _json_in(response)
+            can_retry = response.status_code in (408, 429) or response.status_code >= 500
+        if not can_retry or tries_made == MAX_TRIES:
+            raise _request_error(category, f"tries made: {tries_made}. {reason}", reply, api_key)
+        time.sleep(RETRY_WAIT_SECONDS)
 
 
 def _post(query: dict[str, Any]) -> httpx2.Response:
@@ -205,13 +207,11 @@ def _json_in(response: httpx2.Response) -> object:
         return None
 
 
-def _detail_from(reply: object) -> str:
-    message = reply.get("error") if isinstance(reply, dict) else None
-    return f": {message}" if isinstance(message, str) else ""
-
-
-def _request_error(category: str, reason: str, api_key: str) -> NewsError:
+def _request_error(category: str, reason: str, reply: object, api_key: str) -> NewsError:
     message = f"No news from {category}: {reason}"
+    match reply:
+        case {"error": str(detail)}:
+            message += f": {detail}"
     return NewsError(message.replace(api_key, "[key]"))
 
 
