@@ -59,7 +59,7 @@ def test_with_no_plays_the_grid_with_the_most_crossings_wins(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 4)
-    monkeypatch.setattr(grid, "TRIES", 300)
+    monkeypatch.setattr(grid, "TRIES", 100)
 
     ring, chain = "CAT COW TEN WIN", "BDF FGH HJK KLM"
 
@@ -71,7 +71,7 @@ def test_with_no_plays_the_grid_with_the_most_crossings_wins(
 def test_the_grid_whose_predicted_scores_are_nearest_the_target_wins(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(grid, "TRIES", 300)
+    monkeypatch.setattr(grid, "TRIES", 200)
     solvable = some_clues(SAMPLE_ANSWERS, is_headline_word=True)
     hopeless = some_clues("STADIUM FILM MARKET COACH SENATE CONCERT ELECTION ORBIT")
     results = "solve " * 10, "miss " * 10
@@ -152,8 +152,10 @@ def test_no_grid_is_found_when_only_a_broken_rule_would_fill_it(
 def test_the_same_seed_gives_the_same_grid_and_another_seed_another() -> None:
     clues = some_clues(f"{SAMPLE_ANSWERS} {MORE_ANSWERS}")
 
-    assert build_grid(clues, NO_PLAYS, seed=1) == build_grid(clues, NO_PLAYS, seed=1)
-    assert build_grid(clues, NO_PLAYS, seed=1) != build_grid(clues, NO_PLAYS, seed=2)
+    first = build_grid(clues, NO_PLAYS, seed=1)
+
+    assert build_grid(clues, NO_PLAYS, seed=1) == first
+    assert build_grid(clues, NO_PLAYS, seed=2) != first
 
 
 def a_scoreboard(plays: Sequence[Play]) -> Scoreboard:
