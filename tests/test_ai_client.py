@@ -1,4 +1,6 @@
 import json
+import socket
+import struct
 import time
 from typing import Any
 
@@ -9,7 +11,6 @@ from crossword.ai_client import AIClient, AIRequestError, AIService
 from tests import local_server
 from tests.local_server import (
     ANSWER,
-    GENEROUS_SECONDS,
     SHORT_TIME_LIMIT,
     Connection,
     Provider,
@@ -22,6 +23,19 @@ from tests.local_server import (
 )
 
 KEY = "sk-fake-secret-key"
+TOO_LATE_SECONDS = 2.5
+
+
+def resets_halfway(connection: Connection) -> None:
+    connection.send_response(200)
+    connection.send_header("Content-Length", "500")
+    connection.end_headers()
+    connection.wfile.write(b'{"choi')
+    connection.server.closing.wait(0.1)
+    drop_without_waiting = struct.pack("ii", 1, 0)
+    connection.connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, drop_without_waiting)
+    socket.close(connection.connection.detach())
+
 
 provider = local_server.provider
 no_proxy = local_server.no_proxy
@@ -136,6 +150,7 @@ def test_a_response_without_a_reply_is_an_error(
         hangs_up_halfway(),
         sends(200, "not zipped", {"content-encoding": "gzip"}),
         lambda connection: None,
+        resets_halfway,
     ],
 )
 def test_a_broken_response_is_a_connection_failure(
@@ -167,7 +182,8 @@ def test_a_trickling_reply_is_dropped_at_the_time_limit(
 def test_each_reply_that_finishes_within_two_minutes_is_kept(
     provider: "Provider", clock: list[float], seconds: int
 ) -> None:
-    provider.replies = [answers_later(clock, seconds)]
+    good_reply = answers(json.dumps(ANSWER))
+    provider.replies = [later(clock, seconds, sends(500, {})), later(clock, seconds, good_reply)]
     client = client_for(provider)
 
     assert client.ask("Solve 1A", "guesses") == ANSWER
@@ -177,13 +193,13 @@ def test_each_reply_that_finishes_within_two_minutes_is_kept(
 def test_a_reply_that_finishes_after_two_minutes_is_dropped(
     provider: "Provider", clock: list[float]
 ) -> None:
-    provider.replies = [answers_later(clock, 121)]
+    provider.replies = [later(clock, 121, answers(json.dumps(ANSWER)))]
 
     with pytest.raises(AIRequestError, match="tries made: 3.*no reply within 120 seconds"):
         client_for(provider).ask("Solve 1A", "guesses")
 
 
-@pytest.mark.parametrize("status", [408, 409, 429, 500, 502, 503, 504])
+@pytest.mark.parametrize("status", [408, 409, 429, 500, 502, 503, 504, 529])
 def test_a_busy_provider_is_asked_again(provider: "Provider", status: int) -> None:
     provider.replies = [sends(status, {}), answers(json.dumps(ANSWER))]
 
@@ -220,12 +236,13 @@ def test_it_gives_up_after_three_tries_with_longer_waits(
     assert (len(provider.requests), waits) == (3, [2, 4])
 
 
+@pytest.mark.parametrize("status", [429, 503])
 @pytest.mark.parametrize("seconds", [0, 59, 60])
 def test_a_short_wait_that_the_provider_asks_for_is_taken(
-    provider: "Provider", waits: list[float], seconds: int
+    provider: "Provider", waits: list[float], status: int, seconds: int
 ) -> None:
     provider.replies = [
-        sends(429, {}, {"retry-after": str(seconds)}),
+        sends(status, {}, {"retry-after": str(seconds)}),
         answers(json.dumps(ANSWER)),
     ]
 
@@ -334,17 +351,17 @@ def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None
 def test_the_provider_is_told_that_a_request_may_take_two_minutes(
     provider: "Provider",
 ) -> None:
-    told: list[str] = []
+    told: list[float] = []
 
     def reply(connection: Connection) -> None:
-        told.append(connection.headers["x-stainless-read-timeout"])
+        told.append(float(connection.headers["x-stainless-read-timeout"]))
         answers(json.dumps(ANSWER))(connection)
 
     provider.replies = [reply]
 
     client_for(provider).ask("Solve 1A", "guesses")
 
-    assert told == ["120.0"]
+    assert told == [120]
 
 
 def everything_shown_by(error: AIRequestError, client: AIClient) -> str:
@@ -355,7 +372,7 @@ def assert_dropped_at_the_time_limit(client: AIClient) -> None:
     started = time.monotonic()
     with pytest.raises(AIRequestError, match="tries made: 3.*no reply within"):
         client.ask("Solve 1A", "guesses")
-    assert time.monotonic() - started < GENEROUS_SECONDS
+    assert time.monotonic() - started < TOO_LATE_SECONDS
 
 
 @pytest.fixture
@@ -370,10 +387,10 @@ def clock(monkeypatch: pytest.MonkeyPatch) -> list[float]:
     return seconds_passed
 
 
-def answers_later(clock: list[float], seconds: int) -> Reply:
+def later(clock: list[float], seconds: int, then: Reply) -> Reply:
     def reply(connection: Connection) -> None:
         clock[0] += seconds
-        answers(json.dumps(ANSWER))(connection)
+        then(connection)
 
     return reply
 
