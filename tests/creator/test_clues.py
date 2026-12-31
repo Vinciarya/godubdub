@@ -231,13 +231,28 @@ def test_an_answer_across_two_words_is_refused_because_dubdubs_checker_refuses_i
     assert any(problem.endswith("clue contains the answer") for problem in check(puzzle))
 
 
+def test_an_answer_only_in_the_headline_is_fine() -> None:
+    article = an_article(title="Otters return", text="They are back.")
+
+    assert find_clue_problems(a_good_clue(article=article, answer="OTTERS")) == []
+
+
+def test_replies_shaped_like_the_examples_in_the_prompts_are_accepted() -> None:
+    news = DailyNews(news_date=NEWS_DATE, articles=(an_article(text="A word to the wise."),))
+    ai = FakeAI(example_reply_in("write_clues.txt"), example_reply_in("check_clues.txt"))
+
+    written = write_clues(news, set(), ai.client)
+
+    assert [clue.answer for clue in check_clues(written, ai.client)] == ["WORD"]
+
+
 def test_an_empty_clue_is_a_problem() -> None:
     assert find_clue_problems(a_good_clue(text="")) == ["the clue is empty"]
 
 
 def test_clues_that_are_solved_blind_with_one_answer_are_kept() -> None:
     clues = [a_good_clue(), a_good_clue(answer="FISH"), a_good_clue(article=BAND, answer="BAND")]
-    ai = FakeAI(solved(solution(1, " pond "), solution(2, "CARP"), solution(3, "BAND", ["band"])))
+    ai = FakeAI(solved(solution(2, "CARP"), solution(1, " pond "), solution(3, "BAND", ["band"])))
 
     assert check_clues(clues, ai.client) == [clues[0], clues[2]]
     assert ai.fields == ["solutions"]
@@ -339,6 +354,12 @@ def solution(number: int, answer: str, other_answers: Sequence[str] = ()) -> dic
 
 def solved(*solutions: object) -> dict[str, Any]:
     return {"solutions": list(solutions)}
+
+
+def example_reply_in(file_name: str) -> dict[str, Any]:
+    lines = (PROMPTS_FOLDER / file_name).read_text("utf-8").splitlines()
+    reply: dict[str, Any] = json.loads(next(line for line in lines if line.startswith('{"')))
+    return reply
 
 
 def a_good_clue(article: Article = PARK, **changes: Any) -> Clue:
