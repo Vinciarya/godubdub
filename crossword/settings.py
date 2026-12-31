@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 from typing import Final
 
@@ -19,6 +20,12 @@ MIN_ANSWER_LENGTH: Final = 3
 MAX_ANSWER_LENGTH: Final = GRID_SIZE
 MAX_NAMES_PER_PUZZLE: Final = 4
 TARGET_SCORES: Final = (5, 6)
+
+LEARNING_DATES: Final = tuple(date(2026, 12, day) for day in range(26, 31))
+FINAL_DATES: Final = (date(2026, 12, 31), date(2027, 1, 1), date(2027, 1, 2))
+
+CREATOR_REQUEST_LIMIT: Final = 50
+PLAYER_REQUEST_LIMIT: Final = 200
 
 NEWS_SECTIONS: Final = (
     (Topic.SPORTS, "news/Sports", 6),

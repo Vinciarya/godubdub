@@ -16,14 +16,14 @@ def save_puzzle(puzzle_id: str, result: PuzzleResult, folder: Path) -> Path:
     if problems:
         raise InvalidPuzzleError(f"Puzzle {puzzle_id} was not saved: {'; '.join(problems)}")
     puzzle_file = folder / f"{puzzle_id}.json"
-    _write_whole_file(puzzle_file, text)
+    write_whole_file(puzzle_file, text.encode("utf-8"))
     return puzzle_file
 
 
-def _write_whole_file(path: Path, text: str) -> None:
+def write_whole_file(path: Path, content: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_file = path.with_suffix(".tmp")
-    temporary_file.write_text(text, encoding="utf-8")
+    temporary_file.write_bytes(content)
     temporary_file.replace(path)
 
 

@@ -1,10 +1,12 @@
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, cast
 
+from crossword.ai_client import AIClient
 from crossword.data_classes import (
     Article,
     Attempt,
@@ -123,3 +125,95 @@ def sample_word(entry: dict[str, Any]) -> PlacedWord:
         row=entry["row"],
         column=entry["col"],
     )
+
+
+DAY_WORDS: Final = (
+    "TRAILER WICKET ALBUM BUDGET MEDAL MERGER ACTOR SINGER TEAM ARENA COACH RECORD TOUR VOTE",
+    "TRAIN STONE RIVER NIGHT EARTH HORSE TIGER PLANE HEART NORTH SNAKE OCEAN TRADE PAINT",
+    "LEMON APPLE MELON OLIVE MANGO GRAPE PEACH BEAN PEAR PLUM DATE LIME ONION PASTA",
+)
+_TOPICS_WITH_CLUES: Final = (Topic.SPORTS, Topic.ENTERTAINMENT, Topic.CURRENT_AFFAIRS)
+
+
+def news_of(news_date: date, words: str) -> DailyNews:
+    answers = words.split()
+    articles = tuple(
+        an_article(topic, f"News {topic}", " ".join(answers[start::3]))
+        for start, topic in enumerate(_TOPICS_WITH_CLUES)
+    )
+    return DailyNews(
+        news_date=news_date,
+        articles=tuple(replace(article, published_date=news_date) for article in articles),
+    )
+
+
+class AnsweringAI:
+    def __init__(self, first_batch: int = 9, stop_after: int | None = None) -> None:
+        self.prompts: list[str] = []
+        self.fields: list[str] = []
+        self.first_batch = first_batch
+        self.stop_after = stop_after
+
+    @property
+    def client(self) -> AIClient:
+        return cast(AIClient, self)
+
+    def ask(self, prompt: str, field: str) -> dict[str, Any]:
+        if len(self.prompts) == self.stop_after:
+            raise KeyboardInterrupt
+        self.prompts.append(prompt)
+        self.fields.append(field)
+        match field:
+            case "clues":
+                return {"clues": self._clues(prompt)}
+            case "solutions":
+                return {"solutions": _solutions(prompt)}
+            case _:
+                return {"guesses": _guesses(prompt)}
+
+    def _clues(self, prompt: str) -> list[dict[str, Any]]:
+        known = {word for words in DAY_WORDS for word in words.split()}
+        entries = []
+        for line in prompt.splitlines():
+            words = line.split()
+            if words and set(words) <= known:
+                if not re.search(rf"\b{words[0]}, ", prompt):
+                    words = words[: self.first_batch]
+                entries += [
+                    {"article": 1, "answer": word, "clue": _riddle(word), "is_name": False}
+                    for word in words
+                ]
+        return entries
+
+
+def _riddle(word: str) -> str:
+    return "Riddle " + " ".join(str(ord(letter)) for letter in word)
+
+
+def _solved(riddle: str) -> str:
+    return "".join(chr(int(code)) for code in riddle.split()[1:])
+
+
+def _solutions(prompt: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "number": int(number),
+            "answer": _solved(riddle),
+            "other_answers": [],
+            "is_supported": True,
+        }
+        for number, riddle in re.findall(r"^(\d+)\. .*: (Riddle.*)$", prompt, re.MULTILINE)
+    ]
+
+
+def _guesses(prompt: str) -> list[dict[str, Any]]:
+    clues = re.findall(r"^(\w+), \d+ letters, \w+: (Riddle.*)$", prompt, re.MULTILINE)
+    return [
+        {
+            "word": word_id,
+            "guess": _solved(riddle)
+            if _solved(riddle) in prompt or len(_solved(riddle)) % 2
+            else "WRONG",
+        }
+        for word_id, riddle in clues
+    ]
