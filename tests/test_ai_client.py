@@ -22,20 +22,21 @@ Reply = Callable[["Connection"], None]
     "text",
     [
         '{"guesses": ["MARS"]}',
-        '```json\n{"guesses": ["MARS"]}\n```',
+        '```json\n{"guesses": ["MARS"]}\n```\n',
         'Here you go:\n{"guesses": ["MARS"]}',
         'Solving [1A]: {"guesses": ["MARS"]}',
+        '[1A: 12" record] is LP. {"guesses": ["MARS"]}',
         '<think>use {braces} here</think>{"guesses": ["MARS"]}',
     ],
 )
 def test_the_reply_comes_back_as_a_dictionary(provider: "Provider", text: str) -> None:
     provider.replies = [answers(text)]
 
-    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert client_for(provider).ask("Solve 1A", "guesses") == ANSWER
 
 
 def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
-    client_for(provider).ask("Solve 1A")
+    client_for(provider).ask("Solve 1A", "guesses")
 
     assert provider.requests == [
         {"model": "some-model", "messages": [{"role": "user", "content": "Solve 1A"}]}
@@ -46,25 +47,26 @@ def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
     "text",
     [
         None,
+        [{"type": "text", "text": '{"guesses": ["MARS"]}'}],
         "I cannot help with that",
         '{"guesses": ["MARS"], "more": {}',
         '{"guesses": ["MARS"]}\nGood luck!',
         '<think>Maybe {"guesses": ["PLUTO"]}? No, wrong.</think> I cannot solve this.',
-        '{"a": 1, "more": {"x": 1}',
-        '{"a": "}", "more": {"x": 1}',
-        '[{"guesses": ["MARS"]}',
+        'The 12" record: {"guesses": [{"word": "LP"}, {"word": "MARS"}',
+        '{"guesses": {"1A": "MARS"}}, "sure": {"1A": 0.9}',
+        '{"draft": {"guesses": ["PLUTO"]}}',
         '[{"guesses": ["MARS"]}]',
         "{}",
         '{"a": ' + "[" * 100_000 + "]" * 100_000 + "}",
     ],
 )
 def test_an_unusable_reply_is_an_error_and_never_an_answer(
-    provider: "Provider", text: str | None
+    provider: "Provider", text: object
 ) -> None:
     provider.replies = [answers(text)]
 
     with pytest.raises(AIRequestError, match="tries made: 3"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 @pytest.mark.parametrize(
@@ -73,6 +75,7 @@ def test_an_unusable_reply_is_an_error_and_never_an_answer(
         ({"finish_reason": "length"}, {}),
         ({"finish_reason": "error"}, {}),
         ({"finish_reason": "content_filter"}, {}),
+        ({"finish_reason": None}, {}),
         ({"error": {"message": "died", "code": 502}}, {}),
         ({}, {"error": {"message": "died", "code": 502}}),
     ],
@@ -85,7 +88,7 @@ def test_an_unfinished_reply_is_never_an_answer(
     provider.replies = [answers(json.dumps(ANSWER), None, in_the_choice, beside_the_choices)]
 
     with pytest.raises(AIRequestError, match="tries made: 3.*not finished"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 @pytest.mark.parametrize(
@@ -102,14 +105,14 @@ def test_a_response_without_a_reply_is_an_error(
     provider.replies = [sends(200, body)]
 
     with pytest.raises(AIRequestError, match=f"tries made: 3.*{reason}"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 def test_a_connection_closed_halfway_is_an_error(provider: "Provider") -> None:
     provider.replies = [hangs_up_halfway()]
 
     with pytest.raises(AIRequestError, match="tries made: 3.*connection failed"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 def test_a_silent_provider_is_dropped_at_the_time_limit(
@@ -132,7 +135,7 @@ def test_a_trickling_reply_is_dropped_at_the_time_limit(
 def test_a_busy_provider_is_asked_again(provider: "Provider", status: int) -> None:
     provider.replies = [sends(status, {}), answers(json.dumps(ANSWER))]
 
-    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert client_for(provider).ask("Solve 1A", "guesses") == ANSWER
     assert len(provider.requests) == 2
 
 
@@ -143,7 +146,7 @@ def test_a_refusal_that_will_not_change_fails_at_once(
     provider.replies = [sends(status, {}, {"location": "/v1/elsewhere"})]
 
     with pytest.raises(AIRequestError, match="tries made: 1"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
     assert (len(provider.requests), waits) == (1, [])
 
@@ -151,7 +154,7 @@ def test_a_refusal_that_will_not_change_fails_at_once(
 def test_an_unusable_reply_is_asked_for_again(provider: "Provider") -> None:
     provider.replies = [answers(None), answers(json.dumps(ANSWER))]
 
-    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert client_for(provider).ask("Solve 1A", "guesses") == ANSWER
 
 
 def test_it_gives_up_after_three_tries_with_longer_waits(
@@ -160,7 +163,7 @@ def test_it_gives_up_after_three_tries_with_longer_waits(
     provider.replies = [sends(429, {})]
 
     with pytest.raises(AIRequestError, match="tries made: 3"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
     assert (len(provider.requests), waits) == (3, [2, 4])
 
@@ -174,7 +177,7 @@ def test_a_short_wait_that_the_provider_asks_for_is_taken(
         answers(json.dumps(ANSWER)),
     ]
 
-    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert client_for(provider).ask("Solve 1A", "guesses") == ANSWER
     assert waits == [seconds]
 
 
@@ -185,7 +188,7 @@ def test_a_long_wait_stops_with_a_clear_message(
     provider.replies = [sends(429, {}, {"retry-after": seconds})]
 
     with pytest.raises(AIRequestError, match=f"wait of {seconds} seconds.*run again later"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
     assert (len(provider.requests), waits) == (1, [])
 
@@ -196,7 +199,7 @@ def test_a_wait_that_makes_no_sense_is_ignored(
 ) -> None:
     provider.replies = [sends(429, {}, {"retry-after": header}), answers(json.dumps(ANSWER))]
 
-    client_for(provider).ask("Solve 1A")
+    client_for(provider).ask("Solve 1A", "guesses")
 
     assert waits == [2]
 
@@ -208,17 +211,17 @@ def test_every_try_counts_towards_the_request_limit(
     client = client_for(provider, request_limit=2)
 
     with pytest.raises(AIRequestError, match="tries made: 2.*request limit of 2"):
-        client.ask("Solve 1A")
+        client.ask("Solve 1A", "guesses")
 
     assert (client.requests_made, len(provider.requests), waits) == (2, 2, [2])
 
 
 def test_no_request_is_sent_once_the_limit_is_used_up(provider: "Provider") -> None:
     client = client_for(provider, request_limit=1)
-    client.ask("Solve 1A")
+    client.ask("Solve 1A", "guesses")
 
     with pytest.raises(AIRequestError, match="tries made: 0.*request limit of 1"):
-        client.ask("Solve 2D")
+        client.ask("Solve 2D", "guesses")
 
     assert len(provider.requests) == 1
 
@@ -227,7 +230,7 @@ def test_an_error_says_what_failed_and_which_model(provider: "Provider") -> None
     provider.replies = [sends(401, {"error": {"message": "wrong key"}})]
 
     with pytest.raises(AIRequestError, match="some-model.*tries made: 1.*401.*wrong key"):
-        client_for(provider).ask("Solve 1A")
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 @pytest.mark.parametrize("status", [200, 401])
@@ -236,7 +239,7 @@ def test_the_key_is_never_shown(provider: "Provider", status: int) -> None:
     client = client_for(provider)
 
     with pytest.raises(AIRequestError) as raised:
-        client.ask("Solve 1A")
+        client.ask("Solve 1A", "guesses")
 
     assert KEY not in everything_shown_by(raised.value, client)
 
@@ -250,7 +253,7 @@ def test_text_that_cannot_be_sent_fails_at_once_without_showing_the_key(
     client = AIClient(provider.url, key, "some-model", request_limit=10)
 
     with pytest.raises(AIRequestError, match="tries made: 1.*cannot be sent") as raised:
-        client.ask(prompt)
+        client.ask(prompt, "guesses")
 
     assert key not in everything_shown_by(raised.value, client)
     assert (raised.value.__context__, raised.value.__cause__) == (None, None)
@@ -266,8 +269,8 @@ def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None
     provider.replies = [answers(None, usage), answers(json.dumps(ANSWER), usage)]
     client = client_for(provider)
 
-    client.ask("Solve 1A")
-    client.ask("Solve 2D")
+    client.ask("Solve 1A", "guesses")
+    client.ask("Solve 2D", "guesses")
 
     assert (client.tokens_used, client.cached_tokens_used) == (360, 240)
 
@@ -283,7 +286,7 @@ def everything_shown_by(error: AIRequestError, client: AIClient) -> str:
 def assert_dropped_at_the_time_limit(client: AIClient) -> None:
     started = time.monotonic()
     with pytest.raises(AIRequestError, match="tries made: 3.*no reply within"):
-        client.ask("Solve 1A")
+        client.ask("Solve 1A", "guesses")
     assert time.monotonic() - started < GENEROUS_SECONDS
 
 
@@ -347,7 +350,7 @@ def sends(status: int, body: object, headers: dict[str, str] | None = None) -> R
 
 
 def answers(
-    text: str | None,
+    text: object,
     usage: dict[str, Any] | None = None,
     in_the_choice: dict[str, Any] | None = None,
     beside_the_choices: dict[str, Any] | None = None,
