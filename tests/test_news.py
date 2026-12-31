@@ -9,7 +9,7 @@ import pytest
 from crossword import news
 from crossword.data_classes import DailyNews, Topic
 from crossword.news import NewsError, load_daily_news
-from tests import test_ai_client as local_server
+from tests import local_server
 from tests.examples import NEWS_DATE
 
 KEY = "news-fake-secret-key"
