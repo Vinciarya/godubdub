@@ -1,3 +1,4 @@
+import random
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 
@@ -7,12 +8,22 @@ from check_puzzle import LIMIT, check
 from crossword.creator import grid
 from crossword.creator.grid import GridNotFoundError, build_grid, distance_from_target
 from crossword.creator.scoreboard import Scoreboard
-from crossword.data_classes import Clue, PlacedWord, Play, Puzzle, PuzzleResult, Topic
+from crossword.data_classes import (
+    Clue,
+    PlacedWord,
+    Play,
+    PredictedScore,
+    Puzzle,
+    PuzzleResult,
+    Topic,
+)
 from crossword.settings import PERSONAS
 from tests.examples import NEWS_DATE, a_clue, a_play
 
 SAMPLE_ANSWERS = "TRAILER WICKET ALBUM BUDGET MEDAL MERGER ACTOR SINGER"
 MORE_ANSWERS = "CAT CATTLE ELECTION STADIUM FILM MARKET COACH SENATE CONCERT GOAL TAX ORBIT"
+LONG_RING = "NUVWO NXYZP ORSTQ PEIAQ"
+SHORT_CHAIN = "BDF FGH HJK KLM"
 NO_PLAYS = Scoreboard.from_rounds([])
 
 
@@ -62,30 +73,43 @@ def test_with_no_plays_the_grid_with_the_most_crossings_wins(
 ) -> None:
     monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 4)
     monkeypatch.setattr(grid, "TRIES", 100)
+    words = build_grid(some_clues(f"{LONG_RING} {SHORT_CHAIN}"), NO_PLAYS, seed=1)
 
-    ring, chain = "CAT COW TEN WIN", "BDF FGH HJK KLM"
-
-    words = build_grid(some_clues(f"{ring} {chain}"), NO_PLAYS, seed=1)
-
-    assert filled_squares(words) == 8
+    assert sorted(word.clue.answer for word in words) == sorted(LONG_RING.split())
 
 
-def test_the_grid_whose_predicted_scores_are_nearest_the_target_wins(
+def test_a_grid_nearer_the_target_beats_one_with_more_crossings(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(grid, "TRIES", 200)
-    solvable = some_clues(SAMPLE_ANSWERS, is_headline_word=True)
-    hopeless = some_clues("STADIUM FILM MARKET COACH SENATE CONCERT ELECTION ORBIT")
-    results = "solve " * 10, "miss " * 10
-    plays = [
-        a_play(persona, clue, result)
-        for persona in PERSONAS
-        for clue, result in zip((solvable[0], hopeless[0]), results, strict=True)
-    ]
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 4)
+    monkeypatch.setattr(grid, "TRIES", 100)
+    predict_these_scores(monkeypatch, {SHORT_CHAIN: (5, 5, 5)}, otherwise=(4, 4, 4))
 
-    words = build_grid([*solvable, *hopeless], a_scoreboard(plays), seed=1)
+    words = build_grid(some_clues(f"{LONG_RING} {SHORT_CHAIN}"), NO_PLAYS, seed=1)
 
-    assert sum(word.clue.is_headline_word for word in words) == 6
+    assert sorted(word.clue.answer for word in words) == SHORT_CHAIN.split()
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_the_grid_nearest_the_target_for_all_three_personas_wins(
+    seed: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 2)
+    monkeypatch.setattr(grid, "TRIES", 100)
+    predict_these_scores(
+        monkeypatch,
+        {
+            "CAT COW": (4, 4, 4),
+            "CAT CUP": (5, 5, 0),
+            "CAB CAT": (0, 5, 5),
+            "CAN CAT": (8, 8, 0),
+        },
+        otherwise=(0, 0, 0),
+    )
+
+    words = build_grid(some_clues("CAT COW CUP CAB CAN"), NO_PLAYS, seed)
+
+    assert sorted(word.clue.answer for word in words) == ["CAT", "COW"]
 
 
 def test_grids_with_the_same_words_are_compared_by_their_crossings(
@@ -115,6 +139,26 @@ def test_grids_with_the_same_words_are_compared_by_their_crossings(
 
 
 @pytest.mark.parametrize(
+    ("ring_scores", "chain_scores"),
+    [((6, 6, 6), (5, 5, 5)), ((5, 5, 5), (6, 6, 6)), ((5, 6, 5), (5.5, 5.5, 5.5))],
+)
+def test_inside_the_band_only_the_crossings_decide(
+    ring_scores: tuple[float, float, float],
+    chain_scores: tuple[float, float, float],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 4)
+    monkeypatch.setattr(grid, "TRIES", 100)
+    predict_these_scores(
+        monkeypatch, {LONG_RING: ring_scores, SHORT_CHAIN: chain_scores}, otherwise=(0, 0, 0)
+    )
+
+    words = build_grid(some_clues(f"{LONG_RING} {SHORT_CHAIN}"), NO_PLAYS, seed=1)
+
+    assert sorted(word.clue.answer for word in words) == LONG_RING.split()
+
+
+@pytest.mark.parametrize(
     ("score", "distance"), [(0, 5), (4, 1), (5, 0), (5.5, 0), (6, 0), (7, 1), (8, 2)]
 )
 def test_the_distance_from_the_target_is_the_gap_to_five_or_six(
@@ -123,32 +167,30 @@ def test_the_distance_from_the_target_is_the_gap_to_five_or_six(
     assert distance_from_target(score) == distance
 
 
-def test_four_names_are_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_an_ordinary_word_can_follow_the_fourth_name(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 5)
+    monkeypatch.setattr(random.Random, "sample", lambda self, clues, count: list(clues))
 
     words = build_grid(five_clues_with_names(4), NO_PLAYS, seed=1)
 
-    assert sum(word.clue.is_name for word in words) == 4
-
-
-def test_a_fifth_name_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", 5)
-
-    with pytest.raises(GridNotFoundError):
-        build_grid(five_clues_with_names(5), NO_PLAYS, seed=1)
+    assert [word.clue.is_name for word in words].count(True) == 4
+    assert "IMP" in [word.clue.answer for word in words]
 
 
 @pytest.mark.parametrize(
-    "clues",
+    ("clues", "words_per_puzzle"),
     [
-        pytest.param(lambda: some_clues(SAMPLE_ANSWERS)[:7], id="only seven clues"),
-        pytest.param(lambda: some_clues(SAMPLE_ANSWERS)[:7] * 2, id="an answer twice"),
-        pytest.param(lambda: [], id="no clues"),
+        pytest.param(lambda: five_clues_with_names(5), 5, id="a fifth name"),
+        pytest.param(lambda: two_clues_with_one_answer(), 2, id="one answer in two clues"),
+        pytest.param(lambda: some_clues(SAMPLE_ANSWERS)[:7], 8, id="only seven clues"),
+        pytest.param(lambda: [], 8, id="no clues"),
     ],
 )
 def test_no_grid_is_found_when_only_a_broken_rule_would_fill_it(
-    clues: Callable[[], list[Clue]],
+    clues: Callable[[], list[Clue]], words_per_puzzle: int, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.setattr(grid, "WORDS_PER_PUZZLE", words_per_puzzle)
+
     with pytest.raises(GridNotFoundError):
         build_grid(clues(), NO_PLAYS, seed=1)
 
@@ -181,8 +223,29 @@ def some_clues(answers: str, is_headline_word: bool = False) -> list[Clue]:
 
 
 def five_clues_with_names(names: int) -> list[Clue]:
-    clues = some_clues("TRAILER WICKET ALBUM BUDGET MEDAL")
+    clues = some_clues("CAT COW TEN WIN IMP")
     return [replace(clue, is_name=True) for clue in clues[:names]] + clues[names:]
+
+
+def two_clues_with_one_answer() -> list[Clue]:
+    [park] = some_clues("PARK")
+    return [park, replace(park, text="Green space")]
+
+
+def predict_these_scores(
+    monkeypatch: pytest.MonkeyPatch,
+    scores_by_answers: dict[str, tuple[float, float, float]],
+    otherwise: tuple[float, float, float],
+) -> None:
+    def predict(scoreboard: Scoreboard, clues: Sequence[Clue]) -> tuple[PredictedScore, ...]:
+        answers = " ".join(sorted(clue.answer for clue in clues))
+        scores = scores_by_answers.get(answers, otherwise)
+        return tuple(
+            PredictedScore(persona_name=persona.name, score=score)
+            for persona, score in zip(PERSONAS, scores, strict=True)
+        )
+
+    monkeypatch.setattr(Scoreboard, "predict_scores", predict)
 
 
 def checker_errors(words: Sequence[PlacedWord]) -> list[str]:
