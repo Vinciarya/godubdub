@@ -6,6 +6,7 @@ import pytest
 
 from crossword.creator.scoreboard import Scoreboard
 from crossword.data_classes import (
+    Attempt,
     PersonaName,
     PlacedWord,
     Play,
@@ -94,24 +95,38 @@ def test_a_predicted_score_uses_the_topic_and_kind_of_each_clue() -> None:
     )
 
 
-def test_a_word_nobody_tried_changes_nothing() -> None:
-    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), "solve")
-    untried = a_word(a_clue(Topic.OTHER, ARTICLE_ONLY))
-
-    with_untried = Scoreboard.from_rounds([a_round(play, words=[untried])])
-
-    assert with_untried == Scoreboard.from_rounds([a_round(play)])
-
-
 @pytest.mark.parametrize("order", [1, -1], ids=["oldest first", "newest first"])
-def test_every_round_counts_in_any_order(order: int) -> None:
-    solved = a_round(a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), "solve"))
-    missed = a_round(a_play(ENTERTAINMENT_FAN, a_clue(Topic.SPORTS, HEADLINE), "wrong"))
+def test_three_rounds_of_the_sports_fan_give_these_rates(order: int) -> None:
+    goal = a_word(a_clue(Topic.SPORTS, HEADLINE, answer="GOAL"), number=1)
+    nadal = a_word(a_clue(Topic.OTHER, ARTICLE_ONLY, answer="NADAL", is_name=True), number=2)
+    film = a_word(a_clue(Topic.ENTERTAINMENT, HEADLINE, answer="FILM"), number=3)
+    tax = a_word(a_clue(Topic.OTHER, ARTICLE_ONLY, answer="TAX"), number=4)
+    vote = a_word(a_clue(Topic.CURRENT_AFFAIRS, ARTICLE_ONLY, answer="VOTE"), number=5)
+    match = a_word(a_clue(Topic.SPORTS, HEADLINE, answer="MATCH"), number=1)
+    coach = a_word(a_clue(Topic.SPORTS, HEADLINE, answer="COACH"), number=2)
+    medal = a_word(a_clue(Topic.SPORTS, HEADLINE, answer="MEDAL"), number=1)
+    gives_up = (
+        Attempt(word=goal, guess="GOAL"),
+        Attempt(word=nadal, guess=""),
+        Attempt(word=film, guess="SONG"),
+        Attempt(word=tax, guess=""),
+    )
+    one_of_two = (Attempt(word=match, guess="MATCH"), Attempt(word=coach, guess="REFEREE"))
+    one_of_one = (Attempt(word=medal, guess="MEDAL"),)
+    rounds = [
+        a_round(Play(persona=SPORTS_FAN, attempts=gives_up), words=[goal, nadal, film, tax, vote]),
+        a_round(Play(persona=SPORTS_FAN, attempts=one_of_two), words=[match, coach]),
+        a_round(Play(persona=SPORTS_FAN, attempts=one_of_one), words=[medal]),
+    ]
 
-    scoreboard = Scoreboard.from_rounds([solved, missed][::order])
+    scoreboard = Scoreboard.from_rounds(rounds[::order])
 
-    assert scoreboard.solve_rate(SPORTS, Topic.SPORTS, HEADLINE) == pytest.approx(2 / 3)
-    assert scoreboard.solve_rate(ENTERTAINMENT, Topic.SPORTS, HEADLINE) == pytest.approx(1 / 3)
+    assert [
+        scoreboard.solve_rate(SPORTS, Topic.SPORTS, HEADLINE),
+        scoreboard.solve_rate(SPORTS, Topic.ENTERTAINMENT, HEADLINE),
+        scoreboard.solve_rate(SPORTS, Topic.OTHER, ARTICLE_ONLY),
+        scoreboard.solve_rate(SPORTS, Topic.CURRENT_AFFAIRS, ARTICLE_ONLY),
+    ] == pytest.approx([29 / 42, 8 / 21, 1 / 8, 1 / 4])
 
 
 def test_a_scoreboard_cannot_be_changed() -> None:

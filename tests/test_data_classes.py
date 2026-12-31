@@ -88,6 +88,8 @@ def test_words_that_share_a_number_count_as_two() -> None:
     down = a_word(a_clue(answer="POLL"), Direction.DOWN)
     attempts = (Attempt(word=across, guess="PARK"), Attempt(word=down, guess="POLL"))
 
+    assert (across.id, down.id) == ("1A", "1D")
+
     assert Play(persona=SPORTS_FAN, attempts=attempts).words_solved == 2
 
 

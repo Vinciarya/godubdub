@@ -18,7 +18,10 @@ NEWS_DATE: Final = date(2026, 12, 30)
 
 
 def a_clue(
-    topic: Topic = Topic.SPORTS, is_headline_word: bool = False, answer: str = "PARK"
+    topic: Topic = Topic.SPORTS,
+    is_headline_word: bool = False,
+    answer: str = "PARK",
+    is_name: bool = False,
 ) -> Clue:
     article = Article(
         title="Town opens a park",
@@ -32,13 +35,13 @@ def a_clue(
         answer=answer,
         text="Green space",
         supporting_sentence="",
-        is_name=False,
+        is_name=is_name,
         is_headline_word=is_headline_word,
     )
 
 
-def a_word(clue: Clue, direction: Direction = Direction.ACROSS) -> PlacedWord:
-    return PlacedWord(clue=clue, number=1, direction=direction, row=1, column=1)
+def a_word(clue: Clue, direction: Direction = Direction.ACROSS, number: int = 1) -> PlacedWord:
+    return PlacedWord(clue=clue, number=number, direction=direction, row=1, column=1)
 
 
 def a_play(persona: Persona, clue: Clue, results: str) -> Play:
