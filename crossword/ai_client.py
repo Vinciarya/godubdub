@@ -12,7 +12,7 @@ MAX_TRIES = 3
 LONGEST_WAIT_SECONDS = 60
 FIRST_WAIT_SECONDS = 2
 _BUSY_STATUSES = (408, 409, 429)
-_QUOTED_TEXT = re.compile(r'"(?:\\.|[^"\\])*"')
+_QUOTED_TEXT = re.compile(r'"(?:\\.|[^"\\])*"?')
 
 
 class AIRequestError(Exception):
