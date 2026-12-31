@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from dataclasses import fields
+from dataclasses import FrozenInstanceError, fields
 from datetime import date
 from itertools import product
 
@@ -100,9 +100,12 @@ def test_a_predicted_score_uses_the_topic_and_kind_of_each_clue() -> None:
 
 
 def test_a_word_nobody_tried_changes_nothing() -> None:
-    result = a_round(words=[a_word(a_clue(Topic.SPORTS, HEADLINE))])
+    play = a_play(SPORTS_FAN, a_clue(Topic.SPORTS, HEADLINE), [True])
+    untried = a_word(a_clue(Topic.OTHER, ARTICLE_ONLY))
 
-    assert Scoreboard.from_rounds([result]) == Scoreboard.from_rounds([])
+    with_untried = Scoreboard.from_rounds([a_round(play, words=[untried])])
+
+    assert with_untried == Scoreboard.from_rounds([a_round(play)])
 
 
 @pytest.mark.parametrize("order", [1, -1], ids=["oldest first", "newest first"])
@@ -118,10 +121,12 @@ def test_every_round_counts_in_any_order(order: int) -> None:
 
 def test_a_scoreboard_cannot_be_changed() -> None:
     scoreboard = Scoreboard.from_rounds([])
-    [rates] = [getattr(scoreboard, part.name) for part in fields(scoreboard)]
+    [part] = fields(scoreboard)
 
     with pytest.raises(TypeError):
-        rates[SPORTS, Topic.SPORTS, HEADLINE] = 1.0
+        getattr(scoreboard, part.name)[SPORTS, Topic.SPORTS, HEADLINE] = 1.0
+    with pytest.raises(FrozenInstanceError):
+        setattr(scoreboard, part.name, {})
 
 
 def a_hard_round() -> PuzzleResult:
