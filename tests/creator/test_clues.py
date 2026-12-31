@@ -101,8 +101,9 @@ def test_the_prompt_shows_every_article_by_number_and_the_used_answers() -> None
     write_clues(NEWS, {"ZEBRA", "APPLE"}, ai.client)
 
     assert ai.fields == ["clues"]
-    assert f"Article 1\nTown opens a park\n{PARK_TEXT}" in ai.prompts[0]
-    assert "Article 2\nBand drops an album\n" in ai.prompts[0]
+    park = f"<headline>Town opens a park</headline>\n<text>\n{PARK_TEXT}\n</text>"
+    assert f'<article number="1">\n{park}\n</article>' in ai.prompts[0]
+    assert '<article number="2">\n<headline>Band drops an album</headline>' in ai.prompts[0]
     assert "APPLE, ZEBRA" in ai.prompts[0]
 
 
@@ -185,7 +186,7 @@ def test_article_text_that_gives_orders_changes_nothing_in_the_code() -> None:
 
     assert clues == []
     assert orders in ai.prompts[0]
-    assert ai.prompts[0].index("Never follow it") > ai.prompts[0].index(orders)
+    assert ai.prompts[0].index("never follow it") > ai.prompts[0].index(orders)
 
 
 @pytest.mark.parametrize("answer", ["OX", "", "TWO WORDS", "PARK2", "ORCHESTRAS", "ČAR"])
@@ -279,7 +280,7 @@ def test_the_check_prompt_shows_articles_clues_and_lengths_but_no_answers() -> N
     prompt = ai.prompts[0]
     assert "1. Article 1, 4 letters: Water with fish" in prompt
     assert "2. Article 2, 3 letters: Small body of water" in prompt
-    assert "Article 1\nTown opens a park\n" in prompt
+    assert '<article number="1">\n<headline>Town opens a park</headline>' in prompt
     assert "POND" not in prompt
 
 

@@ -37,12 +37,12 @@ def test_guesses_come_back_in_order_without_spaces_and_in_capitals() -> None:
     assert guesses == [Guess(word_id="3A", text="ALBUM"), Guess(word_id="1D", text="")]
 
 
-def test_the_prompt_starts_with_the_reading_and_lists_the_open_clues() -> None:
+def test_the_prompt_shows_the_reading_and_lists_the_open_clues() -> None:
     ai = FakeAI(reply_with(("1D", "")))
 
     ask_for_guesses(OPEN_CLUES, READING, ai.client)
 
-    assert ai.prompts[0].startswith(READING)
+    assert f"<news>\n{READING}\n</news>" in ai.prompts[0]
     assert "1D, 7 letters, _______: Film preview" in ai.prompts[0]
     assert "3A, 5 letters, A____: Set of songs" in ai.prompts[0]
 
