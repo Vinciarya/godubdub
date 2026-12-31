@@ -13,7 +13,8 @@ Write 10 clues, at most 2 for each article:
 An answer must:
 - be one word of 3 to 9 letters, A to Z only
 - appear in its article exactly as a whole word
-- belong to this story: a name, place, animal, food, object, sport or title that a reader would enjoy finding. If the word could turn up in almost any news story, choose another
+- be an ordinary word that a reader enjoys filling in: a thing, place, animal, food, sport, job or title from the story
+- not be a dull word that fits any story, such as SIZE, PLAN, MODEL or UPDATE
 - not be a day, a month, or one word taken from the name of an event or organisation
 - differ from your other answers
 - not be any of these: $used_answers
@@ -28,7 +29,7 @@ A clue must:
 - not contain any of your other answers
 - say only what the article says
 
-At most 8 answers are names of people or places.
+At most 2 answers are names of people, places or companies, and only names that most readers around the world know.
 
 Reply with only this JSON:
 {"clues": [{"article": 1, "answer": "WORD", "clue": "...", "sentence": "...", "is_name": false}]}
