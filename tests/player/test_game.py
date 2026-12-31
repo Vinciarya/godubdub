@@ -150,7 +150,9 @@ def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it(miss: 
 
 
 def test_a_blank_guess_after_a_correct_one_is_asked_again_and_a_blank_first_is_a_miss() -> None:
-    ai = FakeAI(script(reply_with(("1D", "TRAILER"), ("3A", "")), reply_with(("3A", ""))))
+    ai = FakeAI(
+        script(reply_with(("1D", "TRAILER"), ("3A", ""), ("2D", "WICKET")), reply_with(("3A", "")))
+    )
 
     play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
 

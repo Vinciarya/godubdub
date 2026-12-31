@@ -37,7 +37,12 @@ def test_the_reply_comes_back_as_a_dictionary(provider: "Provider", text: str) -
 
 @pytest.mark.parametrize(
     ("reasoning_effort", "also_sent"),
-    [(None, {}), ("", {}), ("low", {"reasoning_effort": "low"})],
+    [
+        (None, {}),
+        ("", {}),
+        ("low", {"reasoning_effort": "low"}),
+        ("high", {"reasoning_effort": "high"}),
+    ],
 )
 def test_the_provider_gets_the_prompt_the_model_and_any_reasoning_effort(
     provider: "Provider", reasoning_effort: str | None, also_sent: dict[str, str]
