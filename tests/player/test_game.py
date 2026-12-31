@@ -7,10 +7,17 @@ import pytest
 
 from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
-from crossword.data_classes import DailyNews, Persona, Play, Puzzle
+from crossword.data_classes import DailyNews, Persona, Play, Puzzle, Topic
 from crossword.player.game import Guess, OpenClue, ask_for_guesses, play_puzzle
 from crossword.settings import ENTERTAINMENT_FAN, PERSONAS, SPORTS_FAN
-from tests.examples import SAMPLE, news_on_every_topic, sample_plays, sample_puzzle
+from tests.examples import (
+    SAMPLE,
+    body_of,
+    headline_of,
+    news_on_every_topic,
+    sample_plays,
+    sample_puzzle,
+)
 
 OPEN_CLUES = [
     OpenClue(word_id="1D", text="Film preview", letters="_______"),
@@ -67,8 +74,7 @@ def test_a_bad_reply_is_asked_for_three_times_and_then_is_an_error(
 
 
 def test_a_good_reply_after_a_bad_one_is_used() -> None:
-    replies = iter([{}, {"guesses": [{"word": "1D", "guess": "TRAILER"}]}])
-    ai = FakeAI(lambda prompt: next(replies))
+    ai = FakeAI(script(reply_with(), reply_with(("1D", "TRAILER"))))
 
     assert ask_for_guesses(OPEN_CLUES, READING, ai.client) == [Guess(word_id="1D", text="TRAILER")]
 
@@ -126,10 +132,11 @@ def test_the_first_guess_of_a_reply_is_played_even_if_it_does_not_fit() -> None:
     assert attempted(play)[:2] == [("1D", "TRAILER"), ("3A", "OLIVE")]
 
 
-def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it() -> None:
+@pytest.mark.parametrize("miss", ["TRAINER", ""], ids=["wrong", "blank"])
+def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it(miss: str) -> None:
     ai = FakeAI(
         script(
-            reply_with(("1D", "TRAINER")),
+            reply_with(("1D", miss)),
             reply_with(("3A", "ALBUM")),
             reply_with(("2D", "")),
         )
@@ -140,6 +147,22 @@ def test_only_a_correct_word_shows_its_letters_in_the_words_that_cross_it() -> N
     assert "3A, 5 letters, _____:" in ai.prompts[1]
     assert "4D, 6 letters, ______:" in ai.prompts[1]
     assert "4D, 6 letters, B_____:" in ai.prompts[2]
+
+
+def test_a_blank_guess_after_a_correct_one_is_asked_again_and_a_blank_first_is_a_miss() -> None:
+    ai = FakeAI(script(reply_with(("1D", "TRAILER"), ("3A", "")), reply_with(("3A", ""))))
+
+    play = play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
+
+    assert "3A, 5 letters, A____:" in ai.prompts[1]
+    assert attempted(play)[:2] == [("1D", "TRAILER"), ("3A", "")]
+
+
+@pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
+def test_every_prompt_of_a_play_holds_what_the_persona_reads(persona: Persona) -> None:
+    for prompt in prompts_for(sample_puzzle(), persona, news_on_every_topic()):
+        assert [topic for topic in Topic if headline_of(topic) not in prompt] == []
+        assert body_of(persona.topic) in prompt
 
 
 @pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
@@ -217,7 +240,13 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
             word,
             clue=replace(
                 word.clue,
-                article=replace(word.clue.article, title="Plimsor", text="Plimsor"),
+                article=replace(
+                    word.clue.article,
+                    title="Plimsor",
+                    url="https://example.com/plimsor",
+                    topic=Topic.OTHER,
+                    text="Plimsor",
+                ),
                 supporting_sentence="Plimsor",
                 is_name=True,
                 is_headline_word=True,
