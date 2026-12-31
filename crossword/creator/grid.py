@@ -1,6 +1,8 @@
 import random
+import re
 from collections.abc import Sequence
 from dataclasses import replace
+from functools import cache
 from itertools import pairwise, product
 from typing import Final
 
@@ -78,7 +80,22 @@ def _choose_next_word(
 def _is_allowed(clue: Clue, words: Sequence[PlacedWord]) -> bool:
     is_repeat = any(word.clue.answer == clue.answer for word in words)
     names = sum(word.clue.is_name for word in words)
-    return not is_repeat and not (clue.is_name and names == MAX_NAMES_PER_PUZZLE)
+    is_one_name_too_many = clue.is_name and names == MAX_NAMES_PER_PUZZLE
+    gives_away = any(
+        _prints_answer(clue.text, word.clue.answer) or _prints_answer(word.clue.text, clue.answer)
+        for word in words
+    )
+    return not (is_repeat or is_one_name_too_many or gives_away)
+
+
+@cache
+def _prints_answer(text: str, answer: str) -> bool:
+    answer = answer.lower()
+    forms = (answer, f"{answer}s", f"{answer}es")
+    return any(
+        printed in forms or answer in (f"{printed}s", f"{printed}es")
+        for printed in re.findall("[a-z]+", text.lower())
+    )
 
 
 def _find_places(clue: Clue, letters: _Letters) -> list[PlacedWord]:

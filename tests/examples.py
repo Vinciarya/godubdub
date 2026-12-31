@@ -1,5 +1,6 @@
 import json
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Final
@@ -62,7 +63,6 @@ def a_clue(
         article=an_article(topic),
         answer=answer,
         text="Green space",
-        supporting_sentence="",
         is_name=is_name,
         is_headline_word=is_headline_word,
     )
@@ -108,8 +108,16 @@ def sample_puzzle() -> Puzzle:
 
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
+    source = entry["source"]
+    clue = a_clue(Topic(entry["topic"]), is_headline_word=True, answer=entry["answer"])
+    article = replace(
+        clue.article,
+        title=source["title"],
+        url=source["url"],
+        published_date=date.fromisoformat(source["published_date"]),
+    )
     return PlacedWord(
-        clue=a_clue(Topic(entry["topic"]), is_headline_word=True, answer=entry["answer"]),
+        clue=replace(clue, text=entry["clue"], article=article),
         number=int(entry["id"][:-1]),
         direction=Direction(entry["direction"]),
         row=entry["row"],
