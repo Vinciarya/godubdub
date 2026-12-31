@@ -260,7 +260,6 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
                     topic=Topic.OTHER,
                     text="Plimsor",
                 ),
-                supporting_sentence="Plimsor",
                 is_name=True,
                 is_headline_word=True,
             ),

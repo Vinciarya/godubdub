@@ -1,14 +1,14 @@
 from dataclasses import dataclass, replace
-from pathlib import Path
 from string import Template
 from typing import Any
 
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.data_classes import Attempt, DailyNews, Persona, PlacedWord, Play, Puzzle
 from crossword.player.reading import select_reading
+from crossword.settings import PROMPTS_FOLDER
 
 REPLY_TRIES = 3
-_PROMPT_FILE = Path(__file__).parents[2] / "prompts" / "answer_clues.txt"
+_PROMPT_FILE = PROMPTS_FOLDER / "answer_clues.txt"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

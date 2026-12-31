@@ -61,7 +61,6 @@ def a_clue(
         article=an_article(topic),
         answer=answer,
         text="Green space",
-        supporting_sentence="",
         is_name=is_name,
         is_headline_word=is_headline_word,
     )
