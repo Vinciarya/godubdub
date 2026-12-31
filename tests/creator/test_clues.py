@@ -208,9 +208,14 @@ def test_a_supporting_sentence_that_is_not_in_the_article_is_a_problem(sentence:
         "The band played a' surprise set, and it's \"just the start\".",
         "surprise  set,\nand",
         "Band drops an album",
+        "it's 'just the start'.",
+        "Surprise set, and",
+        "THE BAND PLAYED",
     ],
 )
-def test_quote_style_and_spacing_do_not_matter_in_the_supporting_sentence(sentence: str) -> None:
+def test_quote_marks_capitals_and_spacing_do_not_matter_in_the_supporting_sentence(
+    sentence: str,
+) -> None:
     clue = a_good_clue(article=BAND, answer="BAND", supporting_sentence=sentence)
 
     assert find_clue_problems(clue) == []

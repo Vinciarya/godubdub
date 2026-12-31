@@ -9,7 +9,7 @@ from crossword.data_classes import Article, Clue, DailyNews
 from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH, PROMPTS_FOLDER
 
 REPLY_TRIES = 3
-_PLAIN_QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
+_ONE_QUOTE_MARK = str.maketrans(dict.fromkeys('\u2018\u2019\u201c\u201d"', "'"))
 _Read = TypeVar("_Read")
 
 
@@ -173,4 +173,4 @@ def _has_word(text: str, word: str) -> bool:
 
 
 def _flatten(text: str) -> str:
-    return " ".join(text.translate(_PLAIN_QUOTES).split())
+    return " ".join(text.translate(_ONE_QUOTE_MARK).split()).casefold()
