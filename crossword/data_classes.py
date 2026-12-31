@@ -19,6 +19,10 @@ class PersonaName(StrEnum):
     ENTERTAINMENT_FAN = "entertainment_fan"
     CURRENT_AFFAIRS_FAN = "current_affairs_fan"
 
+    @property
+    def label(self) -> str:
+        return self.replace("_", " ")
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Persona:

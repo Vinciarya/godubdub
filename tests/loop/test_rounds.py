@@ -81,7 +81,7 @@ def test_saved_rounds_load_in_date_order_and_answers_are_not_repeated(tmp_path: 
 def test_a_damaged_saved_round_is_named(tmp_path: Path) -> None:
     (tmp_path / "2026-12-26.pickle").write_bytes(b"half")
 
-    with pytest.raises(RoundsError, match="2026-12-26.pickle"):
+    with pytest.raises(RoundsError, match="2026-12-26.pickle.*later day"):
         load_results(tmp_path)
 
 
@@ -95,3 +95,30 @@ def test_a_saved_file_that_holds_no_round_is_named(tmp_path: Path) -> None:
 
     with pytest.raises(RoundsError, match="holds no saved round"):
         load_results(tmp_path)
+
+
+def test_a_stop_during_play_keeps_the_puzzle_and_the_finished_plays(tmp_path: Path) -> None:
+    unbroken = AnsweringAI()
+    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "whole", unbroken))
+    with pytest.raises(KeyboardInterrupt):
+        stopped = AnsweringAI(stop_after=len(unbroken.fields) - 1)
+        run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", stopped))
+    assert load_results(tmp_path / "broken" / "data" / "rounds") == []
+    resumed = AnsweringAI()
+
+    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", resumed))
+
+    assert set(resumed.fields) == {"guesses"}
+    assert len(resumed.fields) < unbroken.fields.count("guesses")
+    assert files_in(tmp_path / "broken") == files_in(tmp_path / "whole")
+
+
+def test_a_round_made_again_learns_only_from_earlier_days(tmp_path: Path) -> None:
+    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI()))
+    folder = tmp_path / "data" / "rounds"
+    (folder / "2026-12-26.pickle").unlink()
+
+    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI()))
+
+    first = load_results(folder)[0]
+    assert [score.score for score in first.predicted_scores] == [4.0, 4.0, 4.0]

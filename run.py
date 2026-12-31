@@ -44,9 +44,17 @@ def main(arguments: Sequence[str], environment: Mapping[str, str], project: Path
         InvalidPuzzleError,
         RoundsError,
     ) as error:
-        print(" ".join(str(error).split()), file=sys.stderr)
-        return 1
+        return _end_with(str(error), code=1)
+    except OSError as error:
+        return _end_with(f"{error}. Close the file if it is open, then run again", code=1)
+    except KeyboardInterrupt:
+        return _end_with("Stopped. Progress is saved. The same command continues", code=130)
     return 0
+
+
+def _end_with(message: str, code: int) -> int:
+    print(" ".join(message.split()), file=sys.stderr)
+    return code
 
 
 def _run_command(command: Command, run: Run) -> None:

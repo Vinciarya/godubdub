@@ -1,5 +1,6 @@
 import re
 from collections.abc import Callable, Collection, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from string import Template
 from typing import Any, TypeVar
@@ -12,6 +13,10 @@ REPLY_TRIES = 3
 _Read = TypeVar("_Read")
 
 
+class _UnusableRepliesError(AIRequestError):
+    pass
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class _Solution:
     number: int
@@ -20,13 +25,19 @@ class _Solution:
     is_supported: bool
 
 
-def write_clues(news: DailyNews, used_answers: Collection[str], ai: AIClient) -> list[Clue]:
+def write_clues(
+    news: DailyNews, used_answers: Collection[str], ai: AIClient, can_skip_topics: bool = False
+) -> list[Clue]:
     clues: dict[str, Clue] = {}
+    skipped = (_UnusableRepliesError,) if can_skip_topics else ()
     for topic in (topic for topic in Topic if topic is not Topic.OTHER):
         articles = [article for article in news.articles if article.topic == topic]
         if not articles:
             continue
-        for clue in _ask_for_clues(articles, news, used_answers, ai):
+        asked: list[Clue] = []
+        with suppress(*skipped):
+            asked = _ask_for_clues(articles, news, used_answers, ai)
+        for clue in asked:
             if clue.answer not in used_answers and not find_clue_problems(clue):
                 clues.setdefault(clue.answer, clue)
     return list(clues.values())
@@ -83,7 +94,7 @@ def _ask_until_usable(
         found = read(ai.ask(prompt, field))
         if found:
             return found
-    raise AIRequestError(f"No usable {field} in {REPLY_TRIES} replies")
+    raise _UnusableRepliesError(f"No usable {field} in {REPLY_TRIES} replies")
 
 
 def _fill_prompt(file_name: str, **parts: str) -> str:

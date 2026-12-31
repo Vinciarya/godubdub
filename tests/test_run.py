@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+import run
 from run import main
 
 SETTINGS = {
@@ -30,3 +31,33 @@ def test_one_of_our_errors_is_one_line(tmp_path: Path, capsys: pytest.CaptureFix
 
     assert code == 1
     assert capsys.readouterr().err == "Finish the learning rounds first: run.py learn\n"
+
+
+def test_a_stop_by_the_user_is_one_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    make_learning_fail(monkeypatch, KeyboardInterrupt())
+
+    assert main(["learn"], SETTINGS, tmp_path) == 130
+
+    shown = capsys.readouterr().err
+    assert shown == "Stopped. Progress is saved. The same command continues\n"
+
+
+def test_a_locked_file_is_one_line_that_names_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    make_learning_fail(monkeypatch, PermissionError(13, "Access is denied", "improvement_log.md"))
+
+    assert main(["learn"], SETTINGS, tmp_path) == 1
+
+    shown = capsys.readouterr().err
+    assert "improvement_log.md" in shown
+    assert shown.count("\n") == 1
+
+
+def make_learning_fail(monkeypatch: pytest.MonkeyPatch, error: BaseException) -> None:
+    def fail(*arguments: object) -> None:
+        raise error
+
+    monkeypatch.setattr(run, "run_learning_rounds", fail)

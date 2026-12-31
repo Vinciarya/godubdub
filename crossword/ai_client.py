@@ -11,6 +11,7 @@ TIME_LIMIT_SECONDS = 120.0
 MAX_TRIES = 3
 LONGEST_WAIT_SECONDS = 60
 FIRST_WAIT_SECONDS = 2
+QUOTE_LENGTH = 20
 _BUSY_STATUSES = (408, 409, 429)
 
 
@@ -43,13 +44,18 @@ class AIClient:
         self._service = service
         self._request_limit = request_limit
         self._limit_used_up = f"the request limit of {request_limit} is used up"
-        self._provider = openai.OpenAI(
-            base_url=service.url,
-            api_key=service.api_key,
-            max_retries=0,
-            timeout=TIME_LIMIT_SECONDS,
-            http_client=openai.DefaultHttpx2Client(follow_redirects=False),
-        )
+        try:
+            self._provider = openai.OpenAI(
+                base_url=service.url,
+                api_key=service.api_key,
+                max_retries=0,
+                timeout=TIME_LIMIT_SECONDS,
+                http_client=openai.DefaultHttpx2Client(follow_redirects=False),
+            )
+        except httpx2.InvalidURL as error:
+            raise AIRequestError(
+                f"The address for {service.model} is not a valid URL: {error}"
+            ) from error
 
     def ask(self, prompt: str, field: str) -> dict[str, Any]:
         if self._is_request_limit_reached():
@@ -86,7 +92,7 @@ class AIClient:
         try:
             body = self._send(prompt)
         except openai.APIStatusError as error:
-            return _refusal(error)
+            return _refusal(error, prompt)
         except (openai.APITimeoutError, httpx2.TimeoutException):
             return _Failure(f"no reply within {TIME_LIMIT_SECONDS:g} seconds")
         except (openai.APIConnectionError, httpx2.RequestError):
@@ -95,7 +101,7 @@ class AIClient:
             return _Failure("the key or the prompt cannot be sent", can_retry=False)
         completion = _json_object(body) or {}
         self._count_tokens(completion)
-        return _reply_in(completion, field)
+        return _reply_in(completion, field, prompt)
 
     def _send(self, prompt: str) -> bytes:
         deadline = time.monotonic() + TIME_LIMIT_SECONDS
@@ -123,10 +129,10 @@ class AIClient:
         return AIRequestError(message.replace(self._service.api_key, "[key]"))
 
 
-def _refusal(error: openai.APIStatusError) -> _Failure:
+def _refusal(error: openai.APIStatusError, prompt: str) -> _Failure:
     status = error.status_code
     return _Failure(
-        f"HTTP {status}{_detail_from(error.body)}",
+        f"HTTP {status}{_detail_from(error.body, prompt)}",
         can_retry=status in _BUSY_STATUSES or status >= 500,
         asked_wait_seconds=_seconds_in(error.response.headers.get("retry-after")),
     )
@@ -146,17 +152,18 @@ def _wait_after(failure: _Failure, tries_made: int) -> float:
     return float(FIRST_WAIT_SECONDS * 2 ** (tries_made - 1))
 
 
-def _reply_in(completion: dict[str, Any], field: str) -> dict[str, Any] | _Failure:
+def _reply_in(completion: dict[str, Any], field: str, prompt: str) -> dict[str, Any] | _Failure:
     try:
         choice = completion["choices"][0]
         text = choice["message"]["content"]
     except (KeyError, IndexError, TypeError):
-        return _Failure(f"the response had no reply{_detail_from(completion.get('error'))}")
+        detail = _detail_from(completion.get("error"), prompt)
+        return _Failure(f"the response had no reply{detail}")
     error = completion.get("error") or choice.get("error")
     if error or choice.get("finish_reason") != "stop":
         return _Failure(
             f"the reply was not finished, finish_reason {choice.get('finish_reason')}"
-            f"{_detail_from(error)}"
+            f"{_detail_from(error, prompt)}"
         )
     if not isinstance(text, str):
         return _Failure("the reply had no text")
@@ -183,9 +190,21 @@ def _json_object(text: str | bytes) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
-def _detail_from(error: object) -> str:
+def _detail_from(error: object, prompt: str) -> str:
     message = error.get("message") if isinstance(error, dict) else None
-    return f": {message}" if isinstance(message, str) else ""
+    if not isinstance(message, str) or _quotes(message, prompt):
+        return ""
+    return f": {message}"
+
+
+def _quotes(message: str, prompt: str) -> bool:
+    words, asked = _on_one_line(message), _on_one_line(prompt)
+    starts = range(len(words) - QUOTE_LENGTH + 1)
+    return any(words[start : start + QUOTE_LENGTH] in asked for start in starts)
+
+
+def _on_one_line(text: str) -> str:
+    return " ".join(text.replace("\\n", " ").split())
 
 
 def _count_at(value: object, *keys: str) -> int:

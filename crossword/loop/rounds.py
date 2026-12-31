@@ -2,6 +2,7 @@ import pickle
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
+from functools import partial
 from pathlib import Path
 
 from crossword.ai_client import AIClient
@@ -30,24 +31,36 @@ class Run:
     results_folder: Path
 
 
-def play_round(
-    news: DailyNews, memory: CreatorMemory, creator_ai: AIClient, player_ai: AIClient
-) -> PuzzleResult:
+def create_round(news: DailyNews, memory: CreatorMemory, creator_ai: AIClient) -> PuzzleResult:
     puzzle = create_puzzle(news, memory, creator_ai)
     predicted_scores = memory.scoreboard.predict_scores([word.clue for word in puzzle.words])
-    plays = tuple(play_puzzle(puzzle, persona, news, player_ai) for persona in PERSONAS)
-    return PuzzleResult(puzzle=puzzle, predicted_scores=predicted_scores, plays=plays)
+    return PuzzleResult(puzzle=puzzle, predicted_scores=predicted_scores, plays=())
+
+
+def finish_plays(
+    result: PuzzleResult,
+    news: DailyNews,
+    player_ai: AIClient,
+    save: Callable[[PuzzleResult], None] = lambda _: None,
+) -> PuzzleResult:
+    played = {play.persona.name for play in result.plays}
+    for persona in PERSONAS:
+        if persona.name not in played:
+            play = play_puzzle(result.puzzle, persona, news, player_ai)
+            result = replace(result, plays=(*result.plays, play))
+            save(result)
+    return result
 
 
 def load_results(folder: Path) -> list[PuzzleResult]:
-    return [_load_result(file) for file in sorted(folder.glob("*.pickle"))]
+    saved = [_load_result(file) for file in sorted(folder.glob("*.pickle"))]
+    return [result for result in saved if _is_finished(result)]
 
 
 def run_learning_rounds(dates: Sequence[date], run: Run) -> None:
     folder = run.data_folder / LEARNING_FOLDER
     for news_date in dates:
-        if not _result_file(folder, news_date).exists():
-            _play_and_save(news_date, improve_creator(load_results(folder)), folder, run)
+        _finish_round(news_date, _memory_before(news_date, folder), folder, run)
         _write_results(run)
 
 
@@ -55,22 +68,44 @@ def run_final_puzzles(
     learning_dates: Sequence[date], final_dates: Sequence[date], today: date, run: Run
 ) -> list[date]:
     learning_folder = run.data_folder / LEARNING_FOLDER
-    if not all(_result_file(learning_folder, day).exists() for day in learning_dates):
+    learning_rounds = load_results(learning_folder)
+    if not set(learning_dates) <= {result.puzzle.news_date for result in learning_rounds}:
         raise RoundsError("Finish the learning rounds first: run.py learn")
-    memory = improve_creator(load_results(learning_folder))
+    memory = improve_creator(learning_rounds)
     folder = run.data_folder / FINAL_FOLDER
     for news_date in final_dates:
-        if news_date < today and not _result_file(folder, news_date).exists():
-            used_in_finals = improve_creator(load_results(folder)).used_answers
+        if news_date < today:
+            used_in_finals = _memory_before(news_date, folder).used_answers
             fresh = replace(memory, used_answers=memory.used_answers | used_in_finals)
-            _play_and_save(news_date, fresh, folder, run)
+            _finish_round(news_date, fresh, folder, run)
         _write_results(run)
     return [news_date for news_date in final_dates if news_date >= today]
 
 
-def _play_and_save(news_date: date, memory: CreatorMemory, folder: Path, run: Run) -> None:
-    result = play_round(run.load_news(news_date), memory, run.creator_ai, run.player_ai)
-    write_whole_file(_result_file(folder, news_date), pickle.dumps(result))
+def _memory_before(news_date: date, folder: Path) -> CreatorMemory:
+    earlier = [result for result in load_results(folder) if result.puzzle.news_date < news_date]
+    return improve_creator(earlier)
+
+
+def _finish_round(news_date: date, memory: CreatorMemory, folder: Path, run: Run) -> None:
+    file = _result_file(folder, news_date)
+    result = _load_result(file) if file.exists() else None
+    if result is not None and _is_finished(result):
+        return
+    news = run.load_news(news_date)
+    save = partial(_save_result, file)
+    if result is None:
+        result = create_round(news, memory, run.creator_ai)
+        save(result)
+    finish_plays(result, news, run.player_ai, save)
+
+
+def _is_finished(result: PuzzleResult) -> bool:
+    return len(result.plays) == len(PERSONAS)
+
+
+def _save_result(file: Path, result: PuzzleResult) -> None:
+    write_whole_file(file, pickle.dumps(result))
 
 
 def _write_results(run: Run) -> None:
@@ -87,12 +122,11 @@ def _result_file(folder: Path, news_date: date) -> Path:
 
 
 def _load_result(file: Path) -> PuzzleResult:
+    repair = "Delete it and every saved round and final puzzle of a later day, then run again"
     try:
         result = pickle.loads(file.read_bytes())
     except Exception as error:
-        raise RoundsError(
-            f"The saved round in {file} is broken. Delete it and run again"
-        ) from error
+        raise RoundsError(f"The saved round in {file} is broken. {repair}") from error
     if not isinstance(result, PuzzleResult):
-        raise RoundsError(f"{file} holds no saved round. Delete it and run again")
+        raise RoundsError(f"{file} holds no saved round. {repair}")
     return result

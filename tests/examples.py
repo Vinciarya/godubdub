@@ -148,11 +148,19 @@ def news_of(news_date: date, words: str) -> DailyNews:
 
 
 class AnsweringAI:
-    def __init__(self, first_batch: int = 9, stop_after: int | None = None) -> None:
+    def __init__(
+        self,
+        first_batch: int = 9,
+        stop_after: int | None = None,
+        stop_with: BaseException | None = None,
+        silent_on_retry: Topic | None = None,
+    ) -> None:
         self.prompts: list[str] = []
         self.fields: list[str] = []
         self.first_batch = first_batch
         self.stop_after = stop_after
+        self.stop_with = stop_with or KeyboardInterrupt()
+        self.silent_on_retry = silent_on_retry
 
     @property
     def client(self) -> AIClient:
@@ -160,7 +168,7 @@ class AnsweringAI:
 
     def ask(self, prompt: str, field: str) -> dict[str, Any]:
         if len(self.prompts) == self.stop_after:
-            raise KeyboardInterrupt
+            raise self.stop_with
         self.prompts.append(prompt)
         self.fields.append(field)
         match field:
@@ -177,8 +185,10 @@ class AnsweringAI:
         for line in prompt.splitlines():
             words = line.split()
             if words and set(words) <= known:
-                if not re.search(rf"\b{words[0]}, ", prompt):
+                if not re.search(rf"\b{words[0]},|, {words[0]}\b", prompt):
                     words = words[: self.first_batch]
+                elif f"News {self.silent_on_retry}" in prompt:
+                    return []
                 entries += [
                     {"article": 1, "answer": word, "clue": _riddle(word), "is_name": False}
                     for word in words

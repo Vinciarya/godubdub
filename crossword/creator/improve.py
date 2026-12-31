@@ -31,7 +31,7 @@ def describe_change(old_memory: CreatorMemory, new_memory: CreatorMemory) -> str
             kind = "headline" if is_headline_word else "article-only"
             news = "the other topics" if topic == Topic.OTHER else f"{topic.replace('_', ' ')} news"
             sentence = (
-                f"the {persona_name.replace('_', ' ')} on {kind} words "
+                f"the {persona_name.label} on {kind} words "
                 f"from {news} "
                 f"{'rose' if after > before else 'fell'} from {before:.0%} to {after:.0%}"
             )

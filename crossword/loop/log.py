@@ -32,7 +32,7 @@ def _describe_scores(title: str, result: PuzzleResult) -> str:
         "|---|---|---|---|",
     ]
     for predicted, play in zip(result.predicted_scores, result.plays, strict=True):
-        persona = play.persona.name.replace("_", " ")
         gave_up = "yes" if play.gave_up else "no"
+        persona = play.persona.name.label
         lines.append(f"| {persona} | {predicted.score:.1f} | {play.words_solved} | {gave_up} |")
     return "\n".join(lines)
