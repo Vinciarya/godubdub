@@ -204,7 +204,7 @@ def test_nothing_is_remembered_between_plays() -> None:
 
 
 def test_letters_of_unsolved_words_never_change_what_the_player_sees() -> None:
-    other_letters = with_answers(sample_puzzle(), {"4D": "BONNET", "6D": "PARKER"})
+    other_letters = with_answers(sample_puzzle(), {"4D": "BONNET", "6D": "AARAAR"})
 
     assert prompts_for(other_letters) == prompts_for(sample_puzzle())
 
