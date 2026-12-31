@@ -12,7 +12,7 @@ MAX_TRIES = 3
 LONGEST_WAIT_SECONDS = 60
 FIRST_WAIT_SECONDS = 2
 _BUSY_STATUSES = (408, 409, 429)
-_OUTERMOST_JSON = re.compile(r"[\[{].*[\]}]", re.DOTALL)
+_FIRST_TO_LAST_BRACKET = re.compile(r"[\[{].*[\]}]", re.DOTALL)
 
 
 class AIRequestError(Exception):
@@ -112,7 +112,7 @@ class AIClient:
 def _refusal(error: openai.APIStatusError) -> _Failure:
     status = error.status_code
     return _Failure(
-        f"HTTP {status} {_provider_message(error.body)}",
+        f"HTTP {status}{_detail_from(error.body)}",
         can_retry=status in _BUSY_STATUSES or status >= 500,
         asked_wait_seconds=_seconds_in(error.response.headers.get("retry-after")),
     )
@@ -136,10 +136,10 @@ def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | _Failure:
     try:
         text = completion["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
-        return _Failure(f"the response had no reply {_provider_message(completion.get('error'))}")
+        return _Failure(f"the response had no reply{_detail_from(completion.get('error'))}")
     if not isinstance(text, str):
         return _Failure("the reply had no text")
-    found = _OUTERMOST_JSON.search(text)
+    found = _FIRST_TO_LAST_BRACKET.search(text)
     reply = _json_object(found.group()) if found else None
     return reply or _Failure("the reply was not a JSON object with content")
 
@@ -152,9 +152,9 @@ def _json_object(text: str | bytes) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
-def _provider_message(error: object) -> str:
+def _detail_from(error: object) -> str:
     message = error.get("message") if isinstance(error, dict) else None
-    return message if isinstance(message, str) else ""
+    return f": {message}" if isinstance(message, str) else ""
 
 
 def _count_at(value: object, *keys: str) -> int:
