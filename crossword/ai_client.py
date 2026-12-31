@@ -1,17 +1,29 @@
 import json
 import re
 import time
+from dataclasses import dataclass
 from typing import Any
 
 import httpx2
 import openai
 
 TIME_LIMIT_SECONDS = 120.0
+MAX_TRIES = 3
+LONGEST_WAIT_SECONDS = 60
+FIRST_WAIT_SECONDS = 2
+_BUSY_STATUSES = (408, 409, 429)
 _OUTERMOST_JSON = re.compile(r"[\[{].*[\]}]", re.DOTALL)
 
 
 class AIRequestError(Exception):
     pass
+
+
+@dataclass(frozen=True, slots=True)
+class _Failure:
+    reason: str
+    can_retry: bool = True
+    asked_wait_seconds: float | None = None
 
 
 class AIClient:
@@ -29,21 +41,47 @@ class AIClient:
         )
 
     def ask(self, prompt: str) -> dict[str, Any]:
-        self.requests_made += 1
-        outcome = self._try_once(prompt)
-        if isinstance(outcome, str):
-            raise self._error(outcome, tries_made=1)
-        return outcome
+        if self.requests_made >= self._request_limit:
+            raise self._error(
+                f"the request limit of {self._request_limit} is used up", tries_made=0
+            )
+        tries_made = 0
+        while True:
+            self.requests_made += 1
+            tries_made += 1
+            outcome = self._try_once(prompt)
+            if not isinstance(outcome, _Failure):
+                return outcome
+            self._stop_if_another_try_is_pointless(outcome, tries_made)
+            time.sleep(_wait_after(outcome, tries_made))
 
-    def _try_once(self, prompt: str) -> dict[str, Any] | str:
+    def _stop_if_another_try_is_pointless(self, failure: _Failure, tries_made: int) -> None:
+        wait = _wait_after(failure, tries_made)
+        if not failure.can_retry:
+            raise self._error(failure.reason, tries_made)
+        if wait > LONGEST_WAIT_SECONDS:
+            raise self._error(
+                f"{failure.reason}. The provider asks for a wait of {wait:g} seconds, "
+                f"over our {LONGEST_WAIT_SECONDS}. Save progress and run again later",
+                tries_made,
+            )
+        if tries_made == MAX_TRIES:
+            raise self._error(failure.reason, tries_made)
+        if self.requests_made >= self._request_limit:
+            raise self._error(
+                f"{failure.reason}. The request limit of {self._request_limit} is used up",
+                tries_made,
+            )
+
+    def _try_once(self, prompt: str) -> dict[str, Any] | _Failure:
         try:
             body = self._send(prompt)
         except openai.APIStatusError as error:
-            return f"HTTP {error.status_code} {_provider_message(error.body)}"
+            return _refusal(error)
         except (openai.APITimeoutError, httpx2.TimeoutException):
-            return f"no reply within {TIME_LIMIT_SECONDS:g} seconds"
+            return _Failure(f"no reply within {TIME_LIMIT_SECONDS:g} seconds")
         except (openai.APIConnectionError, httpx2.RequestError):
-            return "the connection failed"
+            return _Failure("the connection failed")
         completion = _json_object(body) or {}
         self._count_tokens(completion)
         return _reply_in(completion)
@@ -71,16 +109,39 @@ class AIClient:
         return AIRequestError(message.replace(self._api_key, "[key]"))
 
 
-def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | str:
+def _refusal(error: openai.APIStatusError) -> _Failure:
+    status = error.status_code
+    return _Failure(
+        f"HTTP {status} {_provider_message(error.body)}",
+        can_retry=status in _BUSY_STATUSES or status >= 500,
+        asked_wait_seconds=_seconds_in(error.response.headers.get("retry-after")),
+    )
+
+
+def _seconds_in(retry_after: str | None) -> float | None:
+    try:
+        seconds = float(retry_after or "")
+    except ValueError:
+        return None
+    return seconds if seconds >= 0 else None
+
+
+def _wait_after(failure: _Failure, tries_made: int) -> float:
+    if failure.asked_wait_seconds is not None:
+        return failure.asked_wait_seconds
+    return float(FIRST_WAIT_SECONDS * 2 ** (tries_made - 1))
+
+
+def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | _Failure:
     try:
         text = completion["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
-        return f"the response had no reply {_provider_message(completion.get('error'))}"
+        return _Failure(f"the response had no reply {_provider_message(completion.get('error'))}")
     if not isinstance(text, str):
-        return "the reply had no text"
+        return _Failure("the reply had no text")
     found = _OUTERMOST_JSON.search(text)
     reply = _json_object(found.group()) if found else None
-    return reply or "the reply was not a JSON object with content"
+    return reply or _Failure("the reply was not a JSON object with content")
 
 
 def _json_object(text: str | bytes) -> dict[str, Any] | None:

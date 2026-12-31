@@ -106,6 +106,101 @@ def test_a_trickling_reply_is_dropped_at_the_time_limit(
     assert_dropped_at_the_time_limit(client_for(provider))
 
 
+@pytest.mark.parametrize("status", [408, 409, 429, 500, 503])
+def test_a_busy_provider_is_asked_again(provider: "Provider", status: int) -> None:
+    provider.replies = [sends(status, {}), answers(json.dumps(ANSWER))]
+
+    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert len(provider.requests) == 2
+
+
+@pytest.mark.parametrize("status", [400, 401, 402, 403, 404, 422])
+def test_a_refusal_that_will_not_change_fails_at_once(
+    provider: "Provider", waits: list[float], status: int
+) -> None:
+    provider.replies = [sends(status, {})]
+
+    with pytest.raises(AIRequestError, match="tries made: 1"):
+        client_for(provider).ask("Solve 1A")
+
+    assert (len(provider.requests), waits) == (1, [])
+
+
+def test_an_unusable_reply_is_asked_for_again(provider: "Provider") -> None:
+    provider.replies = [answers(None), answers(json.dumps(ANSWER))]
+
+    assert client_for(provider).ask("Solve 1A") == ANSWER
+
+
+def test_it_gives_up_after_three_tries_with_longer_waits(
+    provider: "Provider", waits: list[float]
+) -> None:
+    provider.replies = [sends(429, {})]
+
+    with pytest.raises(AIRequestError, match="tries made: 3"):
+        client_for(provider).ask("Solve 1A")
+
+    assert (len(provider.requests), waits) == (3, [2, 4])
+
+
+@pytest.mark.parametrize("seconds", [0, 59, 60])
+def test_a_short_wait_that_the_provider_asks_for_is_taken(
+    provider: "Provider", waits: list[float], seconds: int
+) -> None:
+    provider.replies = [
+        sends(429, {}, {"retry-after": str(seconds)}),
+        answers(json.dumps(ANSWER)),
+    ]
+
+    assert client_for(provider).ask("Solve 1A") == ANSWER
+    assert waits == [seconds]
+
+
+@pytest.mark.parametrize("seconds", ["61", "864", "inf"])
+def test_a_long_wait_stops_with_a_clear_message(
+    provider: "Provider", waits: list[float], seconds: str
+) -> None:
+    provider.replies = [sends(429, {}, {"retry-after": seconds})]
+
+    with pytest.raises(AIRequestError, match=f"wait of {seconds} seconds.*run again later"):
+        client_for(provider).ask("Solve 1A")
+
+    assert (len(provider.requests), waits) == (1, [])
+
+
+@pytest.mark.parametrize("header", ["soon", "-5", "nan"])
+def test_a_wait_that_makes_no_sense_is_ignored(
+    provider: "Provider", waits: list[float], header: str
+) -> None:
+    provider.replies = [sends(429, {}, {"retry-after": header}), answers(json.dumps(ANSWER))]
+
+    client_for(provider).ask("Solve 1A")
+
+    assert waits == [2]
+
+
+def test_every_try_counts_towards_the_request_limit(
+    provider: "Provider", waits: list[float]
+) -> None:
+    provider.replies = [sends(429, {})]
+    client = client_for(provider, request_limit=2)
+
+    with pytest.raises(AIRequestError, match="tries made: 2.*request limit of 2"):
+        client.ask("Solve 1A")
+
+    assert (client.requests_made, len(provider.requests), waits) == (2, 2, [2])
+
+
+def test_no_request_is_sent_once_the_limit_is_used_up(provider: "Provider") -> None:
+    client = client_for(provider, request_limit=1)
+    client.ask("Solve 1A")
+
+    with pytest.raises(AIRequestError, match="tries made: 0.*request limit of 1"):
+        client.ask("Solve 2D")
+
+    assert len(provider.requests) == 1
+
+
 def test_an_error_says_what_failed_and_which_model(provider: "Provider") -> None:
     provider.replies = [sends(401, {"error": {"message": "wrong key"}})]
 
@@ -145,6 +240,13 @@ def assert_dropped_at_the_time_limit(client: AIClient) -> None:
     with pytest.raises(AIRequestError, match="no reply within"):
         client.ask("Solve 1A")
     assert time.monotonic() - started < 6 * SHORT_TIME_LIMIT
+
+
+@pytest.fixture(autouse=True)
+def waits(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    asked: list[float] = []
+    monkeypatch.setattr(time, "sleep", asked.append)
+    return asked
 
 
 @pytest.fixture
@@ -231,7 +333,7 @@ def hangs_up_halfway() -> Reply:
 @pytest.fixture
 def provider() -> Iterator[Provider]:
     server = Provider()
-    threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True).start()
+    threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
     yield server
     server.closing.set()
     server.shutdown()
