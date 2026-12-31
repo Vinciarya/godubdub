@@ -178,7 +178,7 @@ def _send(query: dict[str, Any], category: str, api_key: str) -> httpx2.Response
     while True:
         tries_made += 1
         try:
-            response = _post(query)
+            response = httpx2.post(NEWS_URL, json=query, timeout=TIME_LIMIT_SECONDS)
         except httpx2.RequestError as error:
             timed_out = isinstance(error, httpx2.TimeoutException)
             silence = f"no reply within {TIME_LIMIT_SECONDS:g} seconds"
@@ -193,17 +193,6 @@ def _send(query: dict[str, Any], category: str, api_key: str) -> httpx2.Response
         if not can_retry or tries_made == MAX_TRIES:
             raise _request_error(category, f"tries made: {tries_made}. {reason}", reply, api_key)
         time.sleep(RETRY_WAIT_SECONDS)
-
-
-def _post(query: dict[str, Any]) -> httpx2.Response:
-    deadline = time.monotonic() + TIME_LIMIT_SECONDS
-    body = bytearray()
-    with httpx2.stream("POST", NEWS_URL, json=query, timeout=TIME_LIMIT_SECONDS) as response:
-        for chunk in response.iter_bytes():
-            body += chunk
-            if time.monotonic() > deadline:
-                raise httpx2.ReadTimeout("The reply was still arriving at the time limit")
-    return httpx2.Response(response.status_code, content=bytes(body))
 
 
 def _json_in(response: httpx2.Response) -> object:
