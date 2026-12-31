@@ -164,6 +164,7 @@ def test_an_article_has_100_to_500_words(
         ("2026-12-30T09:15:00", False),
         ("2018-12-30T09:15:00Z", False),
         ("yesterday", False),
+        ("0001-01-01T00:00:00+05:00", False),
     ],
 )
 def test_an_article_was_published_on_the_utc_day_asked_for(

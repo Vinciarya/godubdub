@@ -100,13 +100,20 @@ def _read_story(result: Any) -> _Story | None:
             url=result["url"],
             outlet=result["source"]["uri"],
             language=result["lang"],
-            published=datetime.fromisoformat(result["dateTimePub"]),
+            published=_utc_time(result["dateTimePub"]),
             text=result["body"],
         )
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):
         return None
     texts = (story.title, story.url, story.outlet, story.language, story.text)
     return story if all(isinstance(text, str) for text in texts) else None
+
+
+def _utc_time(written: str) -> datetime:
+    moment = datetime.fromisoformat(written)
+    if moment.utcoffset() is None:
+        raise ValueError(f"No time zone in {written}")
+    return moment.astimezone(UTC)
 
 
 def _is_suitable(story: _Story, news_date: date) -> bool:
@@ -114,15 +121,10 @@ def _is_suitable(story: _Story, news_date: date) -> bool:
         story.language == "eng"
         and story.url.startswith("http")
         and _headline_key(story.title) != ""
-        and _is_published_on(story, news_date)
+        and story.published.date() == news_date
         and MIN_ARTICLE_WORDS <= len(story.text.split()) <= MAX_ARTICLE_WORDS
         and not _is_sad(story)
     )
-
-
-def _is_published_on(story: _Story, news_date: date) -> bool:
-    has_time_zone = story.published.utcoffset() is not None
-    return has_time_zone and story.published.astimezone(UTC).date() == news_date
 
 
 def _is_sad(story: _Story) -> bool:
