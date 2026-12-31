@@ -11,7 +11,9 @@ from tests.local_server import (
     ANSWER,
     GENEROUS_SECONDS,
     SHORT_TIME_LIMIT,
+    Connection,
     Provider,
+    Reply,
     answers,
     hangs_up_halfway,
     sends,
@@ -128,8 +130,18 @@ def test_a_response_without_a_reply_is_an_error(
         client_for(provider).ask("Solve 1A", "guesses")
 
 
-def test_a_connection_closed_halfway_is_an_error(provider: "Provider") -> None:
-    provider.replies = [hangs_up_halfway()]
+@pytest.mark.parametrize(
+    "broken_reply",
+    [
+        hangs_up_halfway(),
+        sends(200, "not zipped", {"content-encoding": "gzip"}),
+        lambda connection: None,
+    ],
+)
+def test_a_broken_response_is_a_connection_failure(
+    provider: "Provider", broken_reply: Reply
+) -> None:
+    provider.replies = [broken_reply]
 
     with pytest.raises(AIRequestError, match="tries made: 3.*connection failed"):
         client_for(provider).ask("Solve 1A", "guesses")
@@ -149,6 +161,26 @@ def test_a_trickling_reply_is_dropped_at_the_time_limit(
     provider.replies = [sends_one_space_at_a_time()]
 
     assert_dropped_at_the_time_limit(client_for(provider))
+
+
+@pytest.mark.parametrize("seconds", [119, 120])
+def test_each_reply_that_finishes_within_two_minutes_is_kept(
+    provider: "Provider", clock: list[float], seconds: int
+) -> None:
+    provider.replies = [answers_later(clock, seconds)]
+    client = client_for(provider)
+
+    assert client.ask("Solve 1A", "guesses") == ANSWER
+    assert client.ask("Solve 2D", "guesses") == ANSWER
+
+
+def test_a_reply_that_finishes_after_two_minutes_is_dropped(
+    provider: "Provider", clock: list[float]
+) -> None:
+    provider.replies = [answers_later(clock, 121)]
+
+    with pytest.raises(AIRequestError, match="tries made: 3.*no reply within 120 seconds"):
+        client_for(provider).ask("Solve 1A", "guesses")
 
 
 @pytest.mark.parametrize("status", [408, 409, 429, 500, 502, 503, 504])
@@ -299,8 +331,20 @@ def test_tokens_are_added_up_including_cached_ones(provider: "Provider") -> None
     assert (client.tokens_used, client.cached_tokens_used) == (360, 240)
 
 
-def test_a_request_may_take_two_minutes() -> None:
-    assert ai_client.TIME_LIMIT_SECONDS == 120
+def test_the_provider_is_told_that_a_request_may_take_two_minutes(
+    provider: "Provider",
+) -> None:
+    told: list[str] = []
+
+    def reply(connection: Connection) -> None:
+        told.append(connection.headers["x-stainless-read-timeout"])
+        answers(json.dumps(ANSWER))(connection)
+
+    provider.replies = [reply]
+
+    client_for(provider).ask("Solve 1A", "guesses")
+
+    assert told == ["120.0"]
 
 
 def everything_shown_by(error: AIRequestError, client: AIClient) -> str:
@@ -317,6 +361,21 @@ def assert_dropped_at_the_time_limit(client: AIClient) -> None:
 @pytest.fixture
 def short_time_limit(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ai_client, "TIME_LIMIT_SECONDS", SHORT_TIME_LIMIT)
+
+
+@pytest.fixture
+def clock(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    seconds_passed = [0.0]
+    monkeypatch.setattr(time, "monotonic", lambda: seconds_passed[0])
+    return seconds_passed
+
+
+def answers_later(clock: list[float], seconds: int) -> Reply:
+    def reply(connection: Connection) -> None:
+        clock[0] += seconds
+        answers(json.dumps(ANSWER))(connection)
+
+    return reply
 
 
 def client_for(provider: "Provider", request_limit: int = 10) -> AIClient:
