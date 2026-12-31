@@ -10,13 +10,11 @@ import httpx2
 
 from crossword.data_classes import Article, DailyNews, Topic
 from crossword.settings import (
-    HARMLESS_PHRASES,
     MAX_ARTICLE_WORDS,
     MAX_ARTICLES_PER_OUTLET,
     MIN_ARTICLE_WORDS,
     NEWS_SECTIONS,
     SAD_CHECK_WORDS,
-    SAD_HEADLINE_WORDS,
     SAD_WORDS,
 )
 
@@ -128,14 +126,9 @@ def _is_suitable(story: _Story, news_date: date) -> bool:
 
 
 def _is_sad(story: _Story) -> bool:
-    first_words = " ".join(story.text.split()[:SAD_CHECK_WORDS])
-    in_the_headline = _mentions(story.title, f"{SAD_WORDS}|{SAD_HEADLINE_WORDS}")
-    return in_the_headline or _mentions(first_words, SAD_WORDS)
-
-
-def _mentions(text: str, sad_words: str) -> bool:
-    literal_text = re.sub(rf"\b({HARMLESS_PHRASES})\b", " ", text, flags=re.IGNORECASE)
-    return re.search(rf"\b({sad_words})\b", literal_text, flags=re.IGNORECASE) is not None
+    first_words = story.text.split()[:SAD_CHECK_WORDS]
+    checked_text = " ".join([story.title, *first_words])
+    return re.search(rf"\b({SAD_WORDS})\b", checked_text, flags=re.IGNORECASE) is not None
 
 
 def _is_crowded_out(story: _Story, chosen: list[_Story]) -> bool:

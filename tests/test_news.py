@@ -267,7 +267,11 @@ def test_a_story_is_used_only_once(
     [
         "Three dead after ferry capsizes",
         "Man ARRESTED over city centre row",
-        "Teenager shot near school gates",
+        "Teenager shot dead near school gates",
+        "War enters a second winter",
+        "Cyber attack hits the port",
+        "Hacker takes customer records",
+        "Tributes paid to youth coach",
         "Factory blast leaves dozens hurt",
         "Earthquake flattens villages",
         "Drummer passes away at 70",
@@ -286,17 +290,12 @@ def test_a_headline_about_death_crime_or_disaster_is_skipped(
     [
         "Arsenal shot down Chelsea in derby",
         "Killer goal seals the title",
-        "Sudden death penalty drama",
-        "Champions crash out in round one",
-        "Champions crashes out in round one",
-        "Dead heat in the sprint final",
-        "Death overs specialist signs new deal",
-        "Dead ball routine wins the match",
+        "Late shot wins the derby",
         "New deadline for the stadium",
         "Skill and courage win the day",
     ],
 )
-def test_a_harmless_headline_that_sounds_violent_is_kept(
+def test_a_headline_that_only_sounds_violent_is_kept(
     service: "local_server.Provider", tmp_path: Path, title: str
 ) -> None:
     assert is_chosen(service, tmp_path, an_article("probe", title=title))
@@ -309,10 +308,11 @@ def test_a_harmless_headline_that_sounds_violent_is_kept(
         ("word " * 50 + "stabbed " + "word " * 100, True),
         ("He was Killed. " + "word " * 100, False),
         ("The shot from range flew in. " + "word " * 100, True),
-        ("The sudden death round began. " + "word " * 100, True),
+        ("Police closed the road. " + "word " * 100, False),
+        ("The crash happened at dawn. " + "word " * 100, False),
     ],
 )
-def test_the_first_50_words_are_checked_for_stronger_words_only(
+def test_the_first_50_words_are_checked_too(
     service: "local_server.Provider", tmp_path: Path, body: str, kept: bool
 ) -> None:
     assert is_chosen(service, tmp_path, an_article("probe", body=body)) == kept

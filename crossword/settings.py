@@ -30,16 +30,15 @@ MAX_ARTICLES_PER_OUTLET: Final = 2
 
 SAD_CHECK_WORDS: Final = 50
 SAD_WORDS: Final = (
-    "abused|arrested|assault|assaulted|bomb|dead|died|dies|drowned|drowning|explosion|fatal|funeral|"
-    "gunman|hostage|jailed|killed|manslaughter|mourns|murder|murdered|police|raped|stabbed|stabbing|"
-    "suicide|victims|avalanche|cyclone|earthquake|hurricane|landslide|tornado|tsunami|typhoon|"
-    "wildfire|passed away|passes away|lost his life|lost her life|lost their life|loses life"
-)
-SAD_HEADLINE_WORDS: Final = (
-    "abuse|accused|blast|charged|convicted|crash|crashes|death|deaths|detained|flood|floods|fraud|"
-    "guilty|kidnapped|kills|laundering|missile|raid|rape|robbery|shooting|shot|theft|trafficking"
-)
-HARMLESS_PHRASES: Final = (
-    "sudden death|death overs|dead heat|dead ball|shot down|"
-    "crash out|crashes out|crashed out|crashing out"
+    "abuse|accident|accused|airstrike|airstrikes|arrest|arrested|assault|assaulted|attack|"
+    "attacks|avalanche|blast|bomb|bombed|break-in|burglary|charged|collision|condolences|"
+    "convicted|crash|crashes|crime|crimes|criminal|cyclone|dead|death|deaths|detained|died|"
+    "dies|drought|drowned|drowning|earthquake|explosion|fatal|fighting|flood|floods|fraud|"
+    "funeral|guilty|gunman|hacked|hacker|hit-and-run|hostage|hurricane|jailed|kidnapped|killed|"
+    "killing|kills|landslide|laundering|loses life|lost her life|lost his life|lost their life|"
+    "manslaughter|memorial|memoriam|military strike|military strikes|missile|mourns|murder|"
+    "murdered|obituary|passed away|passes away|police|raid|rape|raped|refugee|refugees|robbery|"
+    "shooting|smuggling|stabbed|stabbing|stolen|suicide|suspect|terrorism|terrorist|theft|"
+    "tornado|trafficking|tragedy|tragic|tribute|tributes|tsunami|typhoon|victim|victims|"
+    "violence|war|wildfire"
 )
