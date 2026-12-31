@@ -129,7 +129,7 @@ class Play:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class RoundResult:
+class PuzzleResult:
     puzzle: Puzzle
     predicted_scores: Mapping[PersonaName, float]
     plays: tuple[Play, ...]

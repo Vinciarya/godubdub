@@ -18,7 +18,7 @@ from crossword.data_classes import (
     PlacedWord,
     Play,
     Puzzle,
-    RoundResult,
+    PuzzleResult,
     Topic,
 )
 from crossword.settings import PERSONAS, SPORTS_FAN
@@ -126,7 +126,7 @@ def one_of_each_data_class() -> list[object]:
         play.persona,
         play.attempts[0],
         play,
-        RoundResult(puzzle=puzzle, predicted_scores={}, plays=(play,)),
+        PuzzleResult(puzzle=puzzle, predicted_scores={}, plays=(play,)),
     ]
 
 
