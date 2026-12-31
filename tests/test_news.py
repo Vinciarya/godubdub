@@ -1,10 +1,14 @@
 import gzip
 import json
+import socket
 import time
 from collections import Counter
+from itertools import count
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
+import httpx2
 import pytest
 
 from crossword import news
@@ -216,6 +220,16 @@ def test_a_result_that_is_not_an_article_is_skipped(
     assert len(load_daily_news(NEWS_DATE, KEY, tmp_path).articles) == 21
 
 
+def test_a_headline_inside_part_of_a_word_is_not_a_repeat(
+    service: "local_server.Provider", tmp_path: Path
+) -> None:
+    short = an_article("short", title="Town opens a park")
+    longer = an_article("longer", title="Town opens a parking garage")
+    serve(service, plenty_with(SPORTS, short, longer))
+
+    assert {"short", "longer"} <= names(load_daily_news(NEWS_DATE, KEY, tmp_path))
+
+
 def test_one_outlet_gives_at_most_two_articles_in_the_whole_day(
     service: "local_server.Provider", tmp_path: Path
 ) -> None:
@@ -245,6 +259,9 @@ def test_the_third_article_from_an_outlet_is_skipped_within_one_category(
     [
         {"url": "https://example.com/news/original", "title": "Other words"},
         {"title": "HEADLINE ORIGINAL!"},
+        {"title": "Newtown Inc.: Headline original"},
+        {"title": "Headline original - Two News"},
+        {"title": "Original"},
     ],
 )
 @pytest.mark.parametrize("category", [SPORTS, HEALTH])
@@ -463,7 +480,7 @@ def test_a_refusal_fails_at_once(
     assert (len(service.requests), waits) == (1, [])
 
 
-@pytest.mark.parametrize("status", [408, 429, 500, 503])
+@pytest.mark.parametrize("status", [408, 429, 500, 502, 503, 504])
 def test_a_busy_service_is_tried_three_times(
     service: "local_server.Provider", tmp_path: Path, waits: list[float], status: int
 ) -> None:
@@ -528,8 +545,54 @@ def test_a_connection_closed_halfway_is_tried_three_times(
     assert len(service.requests) == 3
 
 
-def test_a_request_may_take_one_minute() -> None:
-    assert news.TIME_LIMIT_SECONDS == 60
+def test_each_request_is_sent_with_a_time_limit_of_one_minute(
+    service: "local_server.Provider", tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    send = httpx2.HTTPTransport.handle_request
+    limits: list[object] = []
+
+    def note_the_limit(transport: httpx2.HTTPTransport, request: httpx2.Request) -> object:
+        limits.append(request.extensions["timeout"])
+        return send(transport, request)
+
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", note_the_limit)
+
+    load_daily_news(NEWS_DATE, KEY, tmp_path)
+
+    assert limits == [{"connect": 60, "read": 60, "write": 60, "pool": 60}] * 6
+
+
+def test_a_reply_read_inside_one_minute_is_accepted(
+    service: "local_server.Provider", tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    serve(service, {SPORTS: []})
+    pass_seconds_at_each_clock_reading(monkeypatch, 59)
+
+    assert_fails(tmp_path, "found 0 of 0")
+
+
+def test_a_reply_still_arriving_after_one_minute_is_dropped(
+    service: "local_server.Provider", tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    serve(service, {SPORTS: []})
+    pass_seconds_at_each_clock_reading(monkeypatch, 61)
+
+    assert_fails(tmp_path, "tries made: 3. no reply within 60 seconds")
+
+
+def test_a_refused_connection_is_tried_three_times(
+    service: "local_server.Provider",
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    waits: list[float],
+) -> None:
+    with socket.socket() as closed_door:
+        closed_door.bind(("127.0.0.1", 0))
+        monkeypatch.setattr(news, "NEWS_URL", f"http://127.0.0.1:{closed_door.getsockname()[1]}")
+
+        assert_fails(tmp_path, "tries made: 3. the connection failed")
+
+    assert waits == [2, 2]
 
 
 def test_an_empty_key_is_refused_before_any_request(
@@ -562,6 +625,12 @@ def test_an_error_does_not_carry_the_request_that_holds_the_key(
     error = assert_fails(tmp_path, "news/Sports")
 
     assert (error.__context__, error.__cause__) == (None, None)
+
+
+def pass_seconds_at_each_clock_reading(monkeypatch: pytest.MonkeyPatch, seconds: int) -> None:
+    readings = count(step=seconds)
+    clock = SimpleNamespace(monotonic=lambda: next(readings), sleep=time.sleep)
+    monkeypatch.setattr(news, "time", clock)
 
 
 def assert_fails(folder: Path, reason: str) -> NewsError:

@@ -134,13 +134,19 @@ def _is_sad(story: _Story) -> bool:
 def _is_crowded_out(story: _Story, chosen: list[_Story]) -> bool:
     from_same_outlet = sum(other.outlet == story.outlet for other in chosen)
     return from_same_outlet >= MAX_ARTICLES_PER_OUTLET or any(
-        other.url == story.url or _headline_key(other.title) == _headline_key(story.title)
-        for other in chosen
+        _is_repeat(story, other) for other in chosen
+    )
+
+
+def _is_repeat(story: _Story, other: _Story) -> bool:
+    key, other_key = _headline_key(story.title), _headline_key(other.title)
+    return (
+        story.url == other.url or f" {key} " in f" {other_key} " or f" {other_key} " in f" {key} "
     )
 
 
 def _headline_key(title: str) -> str:
-    return "".join(re.findall(r"\w+", title.casefold()))
+    return " ".join(re.findall(r"\w+", title.casefold()))
 
 
 def _request_results(news_date: date, category: str, api_key: str) -> list[Any]:
