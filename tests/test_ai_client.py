@@ -23,7 +23,9 @@ Reply = Callable[["Connection"], None]
     [
         '{"guesses": ["MARS"]}',
         '```json\n{"guesses": ["MARS"]}\n```',
-        'Here you go:\n{"guesses": ["MARS"]}\nGood luck!',
+        'Here you go:\n{"guesses": ["MARS"]}',
+        'Solving [1A]: {"guesses": ["MARS"]}',
+        '<think>use {braces} here</think>{"guesses": ["MARS"]}',
     ],
 )
 def test_the_reply_comes_back_as_a_dictionary(provider: "Provider", text: str) -> None:
@@ -46,7 +48,11 @@ def test_the_prompt_and_model_reach_the_provider(provider: "Provider") -> None:
         None,
         "I cannot help with that",
         '{"guesses": ["MARS"], "more": {}',
-        '{"guesses": []} or {"guesses": ["MARS"]}',
+        '{"guesses": ["MARS"]}\nGood luck!',
+        '<think>Maybe {"guesses": ["PLUTO"]}? No, wrong.</think> I cannot solve this.',
+        '{"a": 1, "more": {"x": 1}',
+        '{"a": "}", "more": {"x": 1}',
+        '[{"guesses": ["MARS"]}',
         '[{"guesses": ["MARS"]}]',
         "{}",
         "[" * 100_000 + "]" * 100_000,
@@ -58,6 +64,27 @@ def test_an_unusable_reply_is_an_error_and_never_an_answer(
     provider.replies = [answers(text)]
 
     with pytest.raises(AIRequestError, match="tries made: 3"):
+        client_for(provider).ask("Solve 1A")
+
+
+@pytest.mark.parametrize(
+    ("in_the_choice", "beside_the_choices"),
+    [
+        ({"finish_reason": "length"}, {}),
+        ({"finish_reason": "error"}, {}),
+        ({"finish_reason": "content_filter"}, {}),
+        ({"error": {"message": "died", "code": 502}}, {}),
+        ({}, {"error": {"message": "died", "code": 502}}),
+    ],
+)
+def test_an_unfinished_reply_is_never_an_answer(
+    provider: "Provider",
+    in_the_choice: dict[str, Any],
+    beside_the_choices: dict[str, Any],
+) -> None:
+    provider.replies = [answers(json.dumps(ANSWER), None, in_the_choice, beside_the_choices)]
+
+    with pytest.raises(AIRequestError, match="tries made: 3.*not finished"):
         client_for(provider).ask("Solve 1A")
 
 
@@ -317,9 +344,15 @@ def sends(status: int, body: object, headers: dict[str, str] | None = None) -> R
     return reply
 
 
-def answers(text: str | None, usage: dict[str, Any] | None = None) -> Reply:
-    choice = {"index": 0, "message": {"role": "assistant", "content": text}}
-    return sends(200, {"choices": [choice], "usage": usage})
+def answers(
+    text: str | None,
+    usage: dict[str, Any] | None = None,
+    in_the_choice: dict[str, Any] | None = None,
+    beside_the_choices: dict[str, Any] | None = None,
+) -> Reply:
+    message = {"role": "assistant", "content": text}
+    choice = {"index": 0, "message": message, "finish_reason": "stop", **(in_the_choice or {})}
+    return sends(200, {"choices": [choice], "usage": usage, **(beside_the_choices or {})})
 
 
 def stays_silent() -> Reply:

@@ -12,7 +12,7 @@ MAX_TRIES = 3
 LONGEST_WAIT_SECONDS = 60
 FIRST_WAIT_SECONDS = 2
 _BUSY_STATUSES = (408, 409, 429)
-_FIRST_TO_LAST_BRACKET = re.compile(r"[\[{].*[\]}]", re.DOTALL)
+_QUOTED_TEXT = re.compile(r'"(?:\\.|[^"\\])*"')
 
 
 class AIRequestError(Exception):
@@ -139,14 +139,31 @@ def _wait_after(failure: _Failure, tries_made: int) -> float:
 
 def _reply_in(completion: dict[str, Any]) -> dict[str, Any] | _Failure:
     try:
-        text = completion["choices"][0]["message"]["content"]
+        choice = completion["choices"][0]
+        text = choice["message"]["content"]
     except (KeyError, IndexError, TypeError):
         return _Failure(f"the response had no reply{_detail_from(completion.get('error'))}")
+    error = completion.get("error") or choice.get("error")
+    if error or choice.get("finish_reason") != "stop":
+        return _Failure(
+            f"the reply was not finished, finish_reason {choice.get('finish_reason')}"
+            f"{_detail_from(error)}"
+        )
     if not isinstance(text, str):
         return _Failure("the reply had no text")
-    found = _FIRST_TO_LAST_BRACKET.search(text)
-    reply = _json_object(found.group()) if found else None
-    return reply or _Failure("the reply was not a JSON object with content")
+    return _object_that_ends(text) or _Failure("the reply was not a JSON object with content")
+
+
+def _object_that_ends(text: str) -> dict[str, Any] | None:
+    text = text.rstrip().removesuffix("```")
+    for brace in re.finditer("{", text):
+        found = _json_object(text[brace.start() :])
+        if found is not None:
+            before = _QUOTED_TEXT.sub("", text[: brace.start()])
+            opened = before.count("{"), before.count("[")
+            closed = before.count("}"), before.count("]")
+            return found if opened == closed else None
+    return None
 
 
 def _json_object(text: str | bytes) -> dict[str, Any] | None:
