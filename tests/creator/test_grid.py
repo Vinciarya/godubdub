@@ -26,6 +26,8 @@ def test_dubdubs_checker_accepts_the_grid(seed: int) -> None:
     words = build_grid(some_clues(f"{SAMPLE_ANSWERS} {MORE_ANSWERS}"), NO_PLAYS, seed)
 
     assert checker_errors(words) == []
+    ids = [word.id for word in words]
+    assert ids == sorted(ids, key=lambda word_id: (int(word_id[:-1]), word_id[-1]))
 
 
 @pytest.mark.parametrize("answers", ["CAT CATTLE", "CATTLE CAT"])
