@@ -4,7 +4,21 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
-from crossword.data_classes import Article, Clue, Direction, PlacedWord, Puzzle, Topic
+import pytest
+
+from crossword.data_classes import (
+    Article,
+    Attempt,
+    Clue,
+    Direction,
+    Persona,
+    PersonaName,
+    PlacedWord,
+    Play,
+    Puzzle,
+    Topic,
+)
+from crossword.settings import PERSONAS, SPORTS_FAN
 
 PROJECT: Final = Path(__file__).parent.parent
 CHECKER: Final = runpy.run_path(str(PROJECT / "check_puzzle.py"))
@@ -31,6 +45,72 @@ def test_a_clue_has_the_topic_of_its_article() -> None:
     assert [word.clue.topic for word in sample_puzzle().words] == [
         word["topic"] for word in SAMPLE["words"]
     ]
+
+
+def test_the_sample_plays_solve_as_many_words_as_the_file_says() -> None:
+    assert [play.words_solved for play in sample_plays()] == [
+        play["words_solved"] for play in SAMPLE["plays"]
+    ]
+
+
+def test_the_sample_plays_give_up_when_the_file_says() -> None:
+    assert [play.gave_up for play in sample_plays()] == [
+        play["gave_up"] for play in SAMPLE["plays"]
+    ]
+
+
+@pytest.mark.parametrize("guess", ["", "MEDAL", "wicket"])
+def test_a_guess_that_is_not_exactly_the_answer_is_a_miss(guess: str) -> None:
+    assert not Attempt(word=the_word_wicket(), guess=guess).is_correct
+
+
+@pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
+def test_a_persona_gives_up_at_its_miss_limit(persona: Persona) -> None:
+    assert a_play(persona, "miss " * persona.miss_limit).gave_up
+
+
+@pytest.mark.parametrize("persona", PERSONAS, ids=lambda persona: persona.name)
+def test_a_persona_plays_on_one_miss_short_of_its_limit(persona: Persona) -> None:
+    assert not a_play(persona, "miss " * (persona.miss_limit - 1)).gave_up
+
+
+def test_a_persona_has_still_given_up_one_miss_past_its_limit() -> None:
+    assert a_play(SPORTS_FAN, "miss " * (SPORTS_FAN.miss_limit + 1)).gave_up
+
+
+def test_a_solved_word_starts_the_count_of_misses_again() -> None:
+    assert not a_play(SPORTS_FAN, "miss miss solve miss miss").gave_up
+
+
+def test_a_word_solved_twice_counts_once() -> None:
+    assert a_play(SPORTS_FAN, "solve solve").words_solved == 1
+
+
+def a_play(persona: Persona, results: str) -> Play:
+    guesses = {"solve": "WICKET", "miss": ""}
+    attempts = tuple(
+        Attempt(word=the_word_wicket(), guess=guesses[result]) for result in results.split()
+    )
+    return Play(persona=persona, attempts=attempts)
+
+
+def sample_plays() -> list[Play]:
+    words = {word.id: word for word in sample_puzzle().words}
+    personas = {persona.name: persona for persona in PERSONAS}
+    return [
+        Play(
+            persona=personas[PersonaName(play["persona"])],
+            attempts=tuple(
+                Attempt(word=words[attempt["word"]], guess=attempt["guess"])
+                for attempt in play["attempts"]
+            ),
+        )
+        for play in SAMPLE["plays"]
+    ]
+
+
+def the_word_wicket() -> PlacedWord:
+    return sample_puzzle().words[1]
 
 
 def sample_puzzle() -> Puzzle:

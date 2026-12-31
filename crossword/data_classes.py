@@ -98,3 +98,30 @@ class Puzzle:
         return tuple(
             "".join(letters.get((row, column), "#") for column in positions) for row in positions
         )
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Attempt:
+    word: PlacedWord
+    guess: str
+
+    @property
+    def is_correct(self) -> bool:
+        return self.guess == self.word.clue.answer
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Play:
+    persona: Persona
+    attempts: tuple[Attempt, ...]
+
+    @property
+    def words_solved(self) -> int:
+        return len({attempt.word for attempt in self.attempts if attempt.is_correct})
+
+    @property
+    def gave_up(self) -> bool:
+        latest = self.attempts[-self.persona.miss_limit :]
+        return len(latest) == self.persona.miss_limit and not any(
+            attempt.is_correct for attempt in latest
+        )
