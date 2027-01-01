@@ -1,3 +1,4 @@
+import calendar
 import re
 from collections.abc import Callable, Collection, Sequence
 from contextlib import suppress
@@ -10,6 +11,7 @@ from crossword.data_classes import Article, Clue, DailyNews, Topic
 from crossword.settings import MAX_ANSWER_LENGTH, MIN_ANSWER_LENGTH
 
 REPLY_TRIES = 3
+DAYS_AND_MONTHS: Final = (*calendar.day_name, *calendar.month_name[1:])
 _Read = TypeVar("_Read")
 
 WRITE_CLUES_PROMPT: Final = Template(
@@ -155,6 +157,7 @@ def find_clue_problems(clue: Clue) -> list[str]:
             "the answer is not 3 to 9 letters from A to Z",
         ),
         (_has_word(article, clue.answer), "the answer is not a word in its article"),
+        (clue.answer.title() not in DAYS_AND_MONTHS, "the answer is a day or a month"),
         (clue.text, "the clue is empty"),
         (clue.answer.lower() not in letters_of_the_text, "the clue contains the answer"),
     )

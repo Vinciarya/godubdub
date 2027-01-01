@@ -249,6 +249,13 @@ def test_replies_shaped_like_the_examples_in_the_prompts_are_accepted() -> None:
     assert [clue.answer for clue in check_clues(written, ai.client)] == ["WORD"]
 
 
+@pytest.mark.parametrize("answer", ["JULY", "SUNDAY"])
+def test_a_day_or_a_month_is_a_problem(answer: str) -> None:
+    clue = a_good_clue(article=an_article(text=f"It opens in {answer.title()}."), answer=answer)
+
+    assert find_clue_problems(clue) == ["the answer is a day or a month"]
+
+
 def test_an_empty_clue_is_a_problem() -> None:
     assert find_clue_problems(a_good_clue(text="")) == ["the clue is empty"]
 
