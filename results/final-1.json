@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-19",
+  "grid": [
+    "##WARNER#",
+    "###R###E#",
+    "#P#C#CAMP",
+    "#H#H#R#O#",
+    "#A#I#Y#V#",
+    "#S#T#S#A#",
+    "CEMENT#L#",
+    "#S#C#A###",
+    "###TOLEDO"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "WARNER",
+      "clue": "Jared Allen's pick to win the defensive award this season",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jared Allen names who he thinks should win the NFL Defensive Player of the Year",
+        "url": "https://www.hitc.com/jared-allen-names-who-he-thinks-should-win-the-nfl-defensive-player-of-the-year/",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ARCHITECT",
+      "clue": "David Vincent's profession in The Invaders series",
+      "topic": "entertainment",
+      "source": {
+        "title": "Gilligan's Island Actor Dawn Wells Guest-Starred On This Cult '60s Sci-Fi Series",
+        "url": "https://www.tvline.com/2346599/gilligans-island-actor-dawn-wells-cult-sci-fi-60s-series-the-invaders/",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "REMOVAL",
+      "clue": "Action that sparked widespread debate among local residents",
+      "topic": "entertainment",
+      "source": {
+        "title": "What's behind the removal of the Nefertiti statue from Minya? Officials explain",
+        "url": "https://www.egyptindependent.com/whats-behind-the-removal-of-the-nefertiti-statue-from-minya-officials-explain/",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "PHASES",
+      "clue": "Elections in Uttar Pradesh likely to be held in three to four of these",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UP Assembly elections likely to be held in three to four phases",
+        "url": "https://www.thestatesman.com/cities/lucknow/up-assembly-elections-likely-to-be-held-in-three-to-four-phases-1503676369.html",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "CAMP",
+      "clue": "Preparatory gathering in January for Test-bound players before Australia series",
+      "topic": "sports",
+      "source": {
+        "title": "Several India regulars may miss Zimbabwe ODIs t... | UNI India",
+        "url": "https://www.uniindia.com/sports/sports-cricket-odi-gill/283171",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "CRYSTAL",
+      "clue": "Vital alien object Eileen Brown carried thinking it was a rock",
+      "topic": "entertainment",
+      "source": {
+        "title": "Gilligan's Island Actor Dawn Wells Guest-Starred On This Cult '60s Sci-Fi Series",
+        "url": "https://www.tvline.com/2346599/gilligans-island-actor-dawn-wells-cult-sci-fi-60s-series-the-invaders/",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "CEMENT",
+      "clue": "Substance used with iron to anchor the bust from base to neck",
+      "topic": "entertainment",
+      "source": {
+        "title": "What's behind the removal of the Nefertiti statue from Minya? Officials explain",
+        "url": "https://www.egyptindependent.com/whats-behind-the-removal-of-the-nefertiti-statue-from-minya-officials-explain/",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "TOLEDO",
+      "clue": "Previous school where the coach spent 11 seasons without a losing record",
+      "topic": "sports",
+      "source": {
+        "title": "UConn Football: Jason Candle Stands Alongside Elite Coaches in Recent History",
+        "url": "https://sports.yahoo.com/college-football/articles/uconn-football-jason-candle-stands-163025437.html",
+        "published_date": "2026-12-19"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SACKER"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "REMOVAL"
+        },
+        {
+          "word": "4D",
+          "guess": "MONTHS"
+        },
+        {
+          "word": "5A",
+          "guess": "CAMP"
+        },
+        {
+          "word": "5D",
+          "guess": "C-3PO"
+        },
+        {
+          "word": "6A",
+          "guess": "CEMENT"
+        },
+        {
+          "word": "7A",
+          "guess": "TOLEDO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "ARCHITECTS"
+        },
+        {
+          "word": "3D",
+          "guess": "REMOVAL"
+        },
+        {
+          "word": "4D",
+          "guess": "PHASES"
+        },
+        {
+          "word": "5A",
+          "guess": "CAMP"
+        },
+        {
+          "word": "5D",
+          "guess": "CRYSTAL"
+        },
+        {
+          "word": "6A",
+          "guess": "CEMENT"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "WARNER"
+        },
+        {
+          "word": "4D",
+          "guess": "PHASES"
+        },
+        {
+          "word": "5A",
+          "guess": "CAMP"
+        },
+        {
+          "word": "2D",
+          "guess": "ASTRONAUT"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "CEREBR"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

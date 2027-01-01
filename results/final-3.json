@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-31",
+  "grid": [
+    "CFPB##O##",
+    "O###D#F#S",
+    "F###E#F#C",
+    "FOOTAGE#O",
+    "E###D#N#U",
+    "E###L#S#R",
+    "###BIKINI",
+    "####N#V#N",
+    "BOISE#E#G"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "CFPB",
+      "clue": "Federal bureau providing steps to closing for home buyers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Saving rent for your child's down payment - Chipkie",
+        "url": "https://chipkie.com/blog/2027/01/01/saving-rent-for-your-childs-down-payment/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "COFFEE",
+      "clue": "Free beverage offered by Gratify at the event",
+      "topic": "entertainment",
+      "source": {
+        "title": "Penticton SPCA hosting Cat Caf\u00e9 adoption event at public library",
+        "url": "https://www.castanetkamloops.net/news/Penticton/642571/Penticton-SPCA-hosting-Cat-Caf-adoption-event-at-public-library",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "OFFENSIVE",
+      "clue": "Line position group losing another player at Florida",
+      "topic": "sports",
+      "source": {
+        "title": "Florida Gators Offensive Tackle Plans to Enter Transfer Portal",
+        "url": "https://www.si.com/college/florida/football/florida-gators-offensive-tackle-plans-to-enter-transfer-portal",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "DEADLINE",
+      "clue": "Feb. 11 date when trades must be completed",
+      "topic": "sports",
+      "source": {
+        "title": "Lakers Receive Naz Reid Trade News From NBA Insider as Deadline Closes In",
+        "url": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-naz-reid-trade-insider-update/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "SCOURING",
+      "clue": "Process where wool is cleaned; UK plant investment affected market prices",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farmgate wool returns set to increase for sheep farmers in 2027",
+        "url": "https://www.agriland.ie/farming-news/farmgate-wool-returns-set-to-increase-for-sheep-farmers-in-2027/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "FOOTAGE",
+      "clue": "Missing film material that nearly derailed the production",
+      "topic": "entertainment",
+      "source": {
+        "title": "This local indie action film almost didn't make it to cinemas",
+        "url": "https://www.freemalaysiatoday.com/category/leisure/2026/12/31/this-local-indie-action-film-almost-didnt-make-it-to-cinemas",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "BIKINI",
+      "clue": "Poolside garment Cindy Prado modeled in taupe with gold trim",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cindy Prado's 'Dream Body' In Tiny Bikini Leaves Fans 'Gasping'",
+        "url": "https://theblast.com/908068/cindy-prados-dream-body-in-tiny-bikini-leaves-fans-gasping/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "BOISE",
+      "clue": "Idaho capital where state government decisions are made",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Opinion: Practice citizenship a little more intentionally in the New Year",
+        "url": "https://www.postregister.com/opinion/columnists/opinion-practice-citizenship-a-little-more-intentionally-in-the-new-year/article_bc10b12f-c40b-4e1c-8f99-c9544153f858.html",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "USDA"
+        },
+        {
+          "word": "1D",
+          "guess": "COFFEE"
+        },
+        {
+          "word": "2D",
+          "guess": "OFFENSIVE"
+        },
+        {
+          "word": "3D",
+          "guess": "FEBRUARY"
+        },
+        {
+          "word": "4D",
+          "guess": "SCOURING"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "BIKINI"
+        },
+        {
+          "word": "7A",
+          "guess": "BOISE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "USDA"
+        },
+        {
+          "word": "1D",
+          "guess": "DRINKS"
+        },
+        {
+          "word": "2D",
+          "guess": "OFFENSIVE"
+        },
+        {
+          "word": "3D",
+          "guess": "DEADLINE"
+        },
+        {
+          "word": "4D",
+          "guess": "SCOURING"
+        },
+        {
+          "word": "5A",
+          "guess": "FOOTAGE"
+        },
+        {
+          "word": "6A",
+          "guess": "BIKINI"
+        },
+        {
+          "word": "7A",
+          "guess": "BOISE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "USDA"
+        },
+        {
+          "word": "1D",
+          "guess": "WATER?"
+        },
+        {
+          "word": "2D",
+          "guess": "OFFENSIVE"
+        },
+        {
+          "word": "3D",
+          "guess": "DEADLINE"
+        },
+        {
+          "word": "4D",
+          "guess": "SCOURING"
+        },
+        {
+          "word": "5A",
+          "guess": "NEGATVE"
+        },
+        {
+          "word": "6A",
+          "guess": "BIKINI"
+        },
+        {
+          "word": "7A",
+          "guess": "BOISE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

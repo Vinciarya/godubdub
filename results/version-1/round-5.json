@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-30",
+  "grid": [
+    "######H##",
+    "##HORROR#",
+    "C##L##M##",
+    "ETHERNET#",
+    "S##D##V##",
+    "##T#TAILS",
+    "##O###E##",
+    "KEYSHAWN#",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "HOMEVIEW",
+      "clue": "Apple smart home display mounted on the wall",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Apple HomeView Gets a New Ethernet Wall Mount on January 15",
+        "url": "https://www.analyticsinsight.net/news/apple-homeview-gets-a-new-ethernet-wall-mount-on-january-15",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "HORROR",
+      "clue": "Genre that took over cinema in 2026",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
+        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "OLED",
+      "clue": "Display technology TCL may finally use for TVs",
+      "topic": "current_affairs",
+      "source": {
+        "title": "'Please look forward to it': TCL display engineers say the company is finally planning to launch OLED TVs -- but it may not be soon",
+        "url": "https://www.techradar.com/televisions/please-look-forward-to-it-tcl-display-engineers-say-the-company-is-finally-planning-to-launch-oled-tvs-but-it-may-not-be-soon",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "CES",
+      "clue": "Tech show where TCL will announce 2027 plans",
+      "topic": "current_affairs",
+      "source": {
+        "title": "'Please look forward to it': TCL display engineers say the company is finally planning to launch OLED TVs -- but it may not be soon",
+        "url": "https://www.techradar.com/televisions/please-look-forward-to-it-tcl-display-engineers-say-the-company-is-finally-planning-to-launch-oled-tvs-but-it-may-not-be-soon",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "ETHERNET",
+      "clue": "Cable type carrying power and data to the mount",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Apple HomeView Gets a New Ethernet Wall Mount on January 15",
+        "url": "https://www.analyticsinsight.net/news/apple-homeview-gets-a-new-ethernet-wall-mount-on-january-15",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "TOY",
+      "clue": "Novelty item used to make a supernatural wish",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
+        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "TAILS",
+      "clue": "Holiday reading program with shelter pets",
+      "topic": "entertainment",
+      "source": {
+        "title": "Tails of Christmas: readers, Santa and five adoptions",
+        "url": "https://www.covnews.com/news/tails-of-christmas-readers-santa-and-five-adoptions/article_17e12b83-cb08-4b7a-962c-d7a752ede68e.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "KEYSHAWN",
+      "clue": "First name of St. John's forward who won Big East weekly honor",
+      "topic": "sports",
+      "source": {
+        "title": "Keyshawn Hall Was No-Brainer Pick for Big East Weekly Award",
+        "url": "https://www.si.com/college/st-johns/basketball/keyshawn-hall-was-no-brainer-pick-for-big-east-weekly-award",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HOMEPOD"
+        },
+        {
+          "word": "2A",
+          "guess": "HORROR"
+        },
+        {
+          "word": "3D",
+          "guess": "OLED"
+        },
+        {
+          "word": "4D",
+          "guess": "CES"
+        },
+        {
+          "word": "8A",
+          "guess": "KEYSHAWN"
+        },
+        {
+          "word": "5A",
+          "guess": "ETHERNET"
+        },
+        {
+          "word": "6D",
+          "guess": "TOY"
+        },
+        {
+          "word": "7A",
+          "guess": "BOOKS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HOMEVIEW"
+        },
+        {
+          "word": "2A",
+          "guess": "HORROR"
+        },
+        {
+          "word": "3D",
+          "guess": "OLED"
+        },
+        {
+          "word": "4D",
+          "guess": "CES"
+        },
+        {
+          "word": "5A",
+          "guess": "ETHERNET"
+        },
+        {
+          "word": "6D",
+          "guess": "TOY"
+        },
+        {
+          "word": "7A",
+          "guess": "TAILS"
+        },
+        {
+          "word": "8A",
+          "guess": "KEYSHAWN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HOMEVIEW"
+        },
+        {
+          "word": "2A",
+          "guess": "HORROR"
+        },
+        {
+          "word": "3D",
+          "guess": "OLED"
+        },
+        {
+          "word": "4D",
+          "guess": "CES"
+        },
+        {
+          "word": "5A",
+          "guess": "ETHERNET"
+        },
+        {
+          "word": "6D",
+          "guess": "PIN"
+        },
+        {
+          "word": "7A",
+          "guess": "PUPPI"
+        },
+        {
+          "word": "8A",
+          "guess": "KEYSHAWN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

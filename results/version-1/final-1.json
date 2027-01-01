@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-31",
+  "grid": [
+    "SILAT####",
+    "C######S#",
+    "REACTX#H#",
+    "I##A###E#",
+    "MORTGAGE#",
+    "M#E####P#",
+    "A#N######",
+    "GATORS###",
+    "E########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SILAT",
+      "clue": "Traditional Malay martial art woven into the movie's action",
+      "topic": "entertainment",
+      "source": {
+        "title": "This local indie action film almost didn't make it to cinemas",
+        "url": "https://www.freemalaysiatoday.com/category/leisure/2026/12/31/this-local-indie-action-film-almost-didnt-make-it-to-cinemas",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "SCRIMMAGE",
+      "clue": "Hubbard totaled 1,832 yards from this combined category",
+      "topic": "sports",
+      "source": {
+        "title": "Panthers' Jonathon Brooks is appalled at Bryce Young, Chuba Hubbard's Pro Bowl snubs",
+        "url": "https://clutchpoints.com/nfl/carolina-panthers/panthers-news-jonathon-brooks-appalled-bryce-young-chuba-hubbard-pro-bowl-snubs",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "SHEEP",
+      "clue": "Animal whose numbers are declining",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farmgate wool returns set to increase for sheep farmers in 2027",
+        "url": "https://www.agriland.ie/farming-news/farmgate-wool-returns-set-to-increase-for-sheep-farmers-in-2027/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "REACTX",
+      "clue": "New foam technology in the Jordan Luka 6 midsole cushioning",
+      "topic": "entertainment",
+      "source": {
+        "title": "Jordan Luka 6 \"Carbon\" Gets Official Images Ahead Of 2027 Release",
+        "url": "https://www.hotnewhiphop.com/1019152-jordan-luka-6-carbon-sneaker-news",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "CAT",
+      "clue": "Furry animal available for adoption at the library event",
+      "topic": "entertainment",
+      "source": {
+        "title": "Penticton SPCA hosting Cat Caf\u00e9 adoption event at public library",
+        "url": "https://www.castanetkamloops.net/news/Penticton/642571/Penticton-SPCA-hosting-Cat-Caf-adoption-event-at-public-library",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "MORTGAGE",
+      "clue": "Loan for purchasing a home",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Saving rent for your child's down payment - Chipkie",
+        "url": "https://chipkie.com/blog/2027/01/01/saving-rent-for-your-childs-down-payment/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "RENT",
+      "clue": "Regular payment made by tenant",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Saving rent for your child's down payment - Chipkie",
+        "url": "https://chipkie.com/blog/2027/01/01/saving-rent-for-your-childs-down-payment/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "GATORS",
+      "clue": "Florida team losing offensive lineman to transfer portal",
+      "topic": "sports",
+      "source": {
+        "title": "Florida Gators Offensive Tackle Plans to Enter Transfer Portal",
+        "url": "https://www.si.com/college/florida/football/florida-gators-offensive-tackle-plans-to-enter-transfer-portal",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SILAT"
+        },
+        {
+          "word": "1D",
+          "guess": "SCRIMMAGE"
+        },
+        {
+          "word": "2D",
+          "guess": "RHINO"
+        },
+        {
+          "word": "3A",
+          "guess": "RAYONS"
+        },
+        {
+          "word": "4D",
+          "guess": "CAT"
+        },
+        {
+          "word": "5A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "6D",
+          "guess": "RENT"
+        },
+        {
+          "word": "7A",
+          "guess": "GATORS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SILAT"
+        },
+        {
+          "word": "1D",
+          "guess": "SCRIMMAGE"
+        },
+        {
+          "word": "2D",
+          "guess": "RHINO"
+        },
+        {
+          "word": "3A",
+          "guess": "REACTX"
+        },
+        {
+          "word": "4D",
+          "guess": "CAT"
+        },
+        {
+          "word": "5A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "6D",
+          "guess": "RENT"
+        },
+        {
+          "word": "7A",
+          "guess": "GATORS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SILAT"
+        },
+        {
+          "word": "1D",
+          "guess": "SENIORSE"
+        },
+        {
+          "word": "2D",
+          "guess": "SHEEP"
+        },
+        {
+          "word": "3A",
+          "guess": "CARBON"
+        },
+        {
+          "word": "4D",
+          "guess": "CAT"
+        },
+        {
+          "word": "5A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "6D",
+          "guess": "RENT"
+        },
+        {
+          "word": "7A",
+          "guess": "GATORS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

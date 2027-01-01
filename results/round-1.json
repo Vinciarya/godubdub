@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#########",
+    "####A####",
+    "AZTECS###",
+    "##H#H####",
+    "F#U#I###S",
+    "E#N#L###E",
+    "MEDAL#KEV",
+    "A#E#E###E",
+    "#FRESHMAN"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "ACHILLES",
+      "clue": "Tendon DiVincenzo tore in the postseason",
+      "topic": "sports",
+      "source": {
+        "title": "Live: Wolves get Donte DiVincenzo back for first-ever Christmas Day home game",
+        "url": "https://www.startribune.com/minnesota-timberwolves-thunder-score-today-nba-christmas-day-results-donte-divincenzo-injury-return/601946208",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "AZTECS",
+      "clue": "Ancient people who named the plant cuetlaxochitl",
+      "topic": "entertainment",
+      "source": {
+        "title": "Why Do We Have Poinsettias, Candy Canes and Mistletoe at Christmas?",
+        "url": "https://www.clarksvilleonline.com/2026/12/25/why-do-we-have-poinsettias-candy-canes-and-mistletoe-at-christmas/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "THUNDER",
+      "clue": "Oklahoma City opponent visiting Target Center Christmas",
+      "topic": "sports",
+      "source": {
+        "title": "Live: Wolves get Donte DiVincenzo back for first-ever Christmas Day home game",
+        "url": "https://www.startribune.com/minnesota-timberwolves-thunder-score-today-nba-christmas-day-results-donte-divincenzo-injury-return/601946208",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "FEMA",
+      "clue": "Act whose guidelines banks must follow for foreign funders",
+      "topic": "current_affairs",
+      "source": {
+        "title": "RBI opens door for foreign litigation funders in banks' overseas debt recovery",
+        "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbi-opens-door-for-foreign-litigation-funders-in-banks-overseas-debt-recovery/articleshow/137048248.cms",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "SEVEN",
+      "clue": "Number of Deadly Sins in upcoming action-packed story week",
+      "topic": "entertainment",
+      "source": {
+        "title": "Emmerdale officially confirms Cain Dingle's fate after Christmas cliffhanger",
+        "url": "https://www.digitalspy.com/soaps/emmerdale/a74788792/emmerdale-spoilers-cain-fate-christmas-cliffhanger/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "MEDAL",
+      "clue": "Award Oldfield earned finishing 24th at state meet",
+      "topic": "sports",
+      "source": {
+        "title": "Daily Item Cross-Country All-Stars: Danville young stars named top runners",
+        "url": "https://www.cnhinews.com/pennsylvania/sports/article_73fd8310-ef4b-5758-8ab4-940e6309c30f.html",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "KEV",
+      "clue": "Man who joins Nicola for dinner alongside his son Lewis",
+      "topic": "entertainment",
+      "source": {
+        "title": "Emmerdale lines up devastating Christmas twist for Nicola and Kev",
+        "url": "https://www.digitalspy.com/soaps/emmerdale/a74789448/emmerdale-spoilers-nicola-kev-devastating-twist/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "FRESHMAN",
+      "clue": "Grade of Danville runner Isabella Gabrielsen",
+      "topic": "sports",
+      "source": {
+        "title": "Daily Item Cross-Country All-Stars: Danville young stars named top runners",
+        "url": "https://www.cnhinews.com/pennsylvania/sports/article_73fd8310-ef4b-5758-8ab4-940e6309c30f.html",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "ACHILLES"
+        },
+        {
+          "word": "2A",
+          "guess": "AZTECS"
+        },
+        {
+          "word": "3D",
+          "guess": "THUNDER"
+        },
+        {
+          "word": "4D",
+          "guess": "FCPA"
+        },
+        {
+          "word": "5D",
+          "guess": "SEVEN"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "KEV"
+        },
+        {
+          "word": "8A",
+          "guess": "FRESHMAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": "AZTECS"
+        },
+        {
+          "word": "3D",
+          "guess": "TIGERS?"
+        },
+        {
+          "word": "4D",
+          "guess": "FEMA"
+        },
+        {
+          "word": "5D",
+          "guess": "SEVEN"
+        },
+        {
+          "word": "6A",
+          "guess": "MASON"
+        },
+        {
+          "word": "7A",
+          "guess": "KEV"
+        },
+        {
+          "word": "8A",
+          "guess": "EIGHTH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "ACHILLES"
+        },
+        {
+          "word": "2A",
+          "guess": "AZTECS"
+        },
+        {
+          "word": "3D",
+          "guess": "THUNDER"
+        },
+        {
+          "word": "4D",
+          "guess": "FEMA"
+        },
+        {
+          "word": "5D",
+          "guess": "SEVEN"
+        },
+        {
+          "word": "6A",
+          "guess": "MEDAL"
+        },
+        {
+          "word": "7A",
+          "guess": "DAV"
+        },
+        {
+          "word": "8A",
+          "guess": "FRESHMAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}
