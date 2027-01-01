@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "#######I#",
+    "###RAVENS",
+    "B##O###D#",
+    "A##V###O#",
+    "N#DESCENT",
+    "G##R###E#",
+    "KEYS#P#S#",
+    "O####D#I#",
+    "K###GALA#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "INDONESIA",
+      "clue": "Country denying reports of acquiring S-400 systems from Turkiye",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jakarta denies S-400 deal",
+        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/27/jakarta-denies-s-400-deal",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "RAVENS",
+      "clue": "Baltimore team Cleveland must beat to stay in playoff hunt",
+      "topic": "sports",
+      "source": {
+        "title": "\"Josh Allen would never,\" \"Full of himself\": NFL fans react to Shedeur Sanders' \"embarrassing\" pre-game outfit for crucial game vs. Ravens",
+        "url": "https://www.sportskeeda.com/nfl/news-josh-allen-never-full-himself-nfl-fans-react-shedeur-sanders-embarrassing-pre-game-outfit-crucial-game-vs-ravens",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "ROVERS",
+      "clue": "Doncaster team that earned a 2-0 Boxing Day victory",
+      "topic": "sports",
+      "source": {
+        "title": "Can you spot a Rovers fan you know from the 2-0 victory vs Wigan",
+        "url": "https://www.doncasterfreepress.co.uk/sport/football/doncaster-rovers/can-you-spot-a-rovers-fan-you-know-from-the-2-0-victory-vs-wigan-9528354",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "BANGKOK",
+      "clue": "Thai city where school received international Iconik Award",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Gelioya Sri Sumedha Buddhist Vidyalaya wins national productivity award",
+        "url": "http://island.lk/gelioya-sri-sumedha-buddhist-vidyalaya-wins-national-productivity-award/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "DESCENT",
+      "clue": "Ball's 90-foot journey at midnight",
+      "topic": "entertainment",
+      "source": {
+        "title": "New crystals, same tradition: What to know about the Times Square ball drop for 2027",
+        "url": "https://www.firstcoastnews.com/article/news/nation-world/new-crystals-same-tradition-what-to-know-times-square-ball-drop-2027/507-3bb2b33d-de6c-4f12-be1b-376bd3c4fbfa",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "KEYS",
+      "clue": "Leader of The 946 who stole the World Heavyweight Championship",
+      "topic": "sports",
+      "source": {
+        "title": "\"Legitimate\" Adam Pearce calls out Royce Keys ahead of WWE RAW",
+        "url": "https://www.sportskeeda.com/wwe/news-legitimate-adam-pearce-calls-royce-keys-ahead-wwe-raw",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "PDA",
+      "clue": "What Brooklyn and Nicola packed on at Christmas",
+      "topic": "entertainment",
+      "source": {
+        "title": "Brooklyn Beckham packs on PDA with wife Nicola as he misses family Christmas",
+        "url": "https://www.mirror.co.uk/3am/celebrity-news/brooklyn-beckham-packs-pda-nicola-38016041",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "GALA",
+      "clue": "Event Common will headline for Crowley",
+      "topic": "entertainment",
+      "source": {
+        "title": "Crowley announces Common as Inaugural Gala Headliner",
+        "url": "https://eu.jsonline.com/story/entertainment/music/2026/12/27/crowley-announces-common-as-inaugural-gala-headliner/93387508007/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDONESIA"
+        },
+        {
+          "word": "2A",
+          "guess": "RAVENS"
+        },
+        {
+          "word": "2D",
+          "guess": "ROVERS"
+        },
+        {
+          "word": "3D",
+          "guess": "BANGKOK"
+        },
+        {
+          "word": "4A",
+          "guess": "REBOUND"
+        },
+        {
+          "word": "5A",
+          "guess": "KEYS"
+        },
+        {
+          "word": "6D",
+          "guess": "PDA"
+        },
+        {
+          "word": "7A",
+          "guess": "GALA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDONESIA"
+        },
+        {
+          "word": "2A",
+          "guess": "RAVENS"
+        },
+        {
+          "word": "2D",
+          "guess": "ROVERS"
+        },
+        {
+          "word": "3D",
+          "guess": "BANGKOK"
+        },
+        {
+          "word": "4A",
+          "guess": "DESCENT"
+        },
+        {
+          "word": "5A",
+          "guess": "KRIS"
+        },
+        {
+          "word": "6D",
+          "guess": "PDA"
+        },
+        {
+          "word": "7A",
+          "guess": "GALA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDONESIA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "ROVERS"
+        },
+        {
+          "word": "3D",
+          "guess": "BANGKOK"
+        },
+        {
+          "word": "4A",
+          "guess": "DESCENT"
+        },
+        {
+          "word": "5A",
+          "guess": "KEYS"
+        },
+        {
+          "word": "6D",
+          "guess": "PDA"
+        },
+        {
+          "word": "7A",
+          "guess": "GALA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "D#S##W#R#",
+    "EQUALISER",
+    "C#B##N#F#",
+    "A#M##G#U#",
+    "D#A#D##N#",
+    "E#ROOF#D#",
+    "S#I#G##S#",
+    "##N######",
+    "EXEMPTION"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "DECADES",
+      "clue": "Time Varangkana spent with the airline before promotion",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Thai Airways appoints first female chief executive",
+        "url": "https://www.thestar.com.my/business/business-news/2026/12/28/thai-airways-appoints-first-female-chief-executive",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "SUBMARINE",
+      "clue": "Nuclear-powered vessel South Korea has begun building",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Seoul begins work on nuclear-powered submarine",
+        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/28/seoul-begins-work-on-nuclear-powered-submarine",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "WING",
+      "clue": "Position The Athletic says Philadelphia needs defensively",
+      "topic": "sports",
+      "source": {
+        "title": "The Athletic Lists the Philadelphia 76ers Number One NBA Trade Deadline Need",
+        "url": "https://heavy.com/sports/nba/philadelphia-76ers/the-athletic-lists-the-philadelphia-76ers-number-one-nba-trade-deadline-need/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "REFUNDS",
+      "clue": "Tax repayments CII wants released automatically",
+      "topic": "current_affairs",
+      "source": {
+        "title": "CII seeks time-bound tax appeals, rule-based refunds, two TDS rates in budget",
+        "url": "https://www.livemint.com/news/cii-seeks-time-bound-tax-appeals-rule-based-refunds-two-tds-rates-in-budget-11798362130057.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "EQUALISER",
+      "clue": "Goal Carlisle pushed for but could not find",
+      "topic": "sports",
+      "source": {
+        "title": "Carlisle's winning run ended by Hartlepool",
+        "url": "https://www.shropshirestar.com/uk-sports/carlisles-winning-run-ended-by-hartlepool-9529445",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "DOG",
+      "clue": "Pet that rolls on its back in the grass",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sport, swimming and watching his dog roll in the grass: Broden Kelly's summer pastimes",
+        "url": "https://www.brisbanetimes.com.au/lifestyle/life-and-relationships/sport-swimming-and-watching-his-dog-roll-in-the-grass-broden-kelly-s-summer-pastimes-20261228-p61nj9.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "ROOF",
+      "clue": "Fire hall part being replaced for $37.5k",
+      "topic": "entertainment",
+      "source": {
+        "title": "Contract awarded for Red Rock fire hall roof replacement",
+        "url": "https://www.princegeorgecitizen.com/regional/contract-awarded-for-red-rock-fire-hall-roof-replacement-13123437",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "EXEMPTION",
+      "clue": "Special request AIFF sent to Home Affairs and External Affairs",
+      "topic": "sports",
+      "source": {
+        "title": "No OCI, PIO Players for the Indian Football Team as Government Retains Citizens-Only Policy",
+        "url": "https://technosports.co.in/oci-pio-players-policy-indian-football-team/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PREFLIGHT"
+        },
+        {
+          "word": "2D",
+          "guess": "SUBMARINE"
+        },
+        {
+          "word": "3D",
+          "guess": "WING"
+        },
+        {
+          "word": "4D",
+          "guess": "DIRECTLY"
+        },
+        {
+          "word": "5A",
+          "guess": "EQUALISER"
+        },
+        {
+          "word": "6D",
+          "guess": "CAT"
+        },
+        {
+          "word": "7A",
+          "guess": "ROOF"
+        },
+        {
+          "word": "8A",
+          "guess": "EXEMPTION"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SAIYAIR"
+        },
+        {
+          "word": "2D",
+          "guess": "SEJONGTHEG"
+        },
+        {
+          "word": "3D",
+          "guess": "ZONE"
+        },
+        {
+          "word": "4D",
+          "guess": "REFUNDS"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "DOG"
+        },
+        {
+          "word": "7A",
+          "guess": "ROOF"
+        },
+        {
+          "word": "8A",
+          "guess": "VISAWAFER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "SUBMARINE"
+        },
+        {
+          "word": "3D",
+          "guess": "BACK"
+        },
+        {
+          "word": "4D",
+          "guess": "REFUNDS"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "CAT"
+        },
+        {
+          "word": "7A",
+          "guess": "ROOF"
+        },
+        {
+          "word": "8A",
+          "guess": "PRECEDENT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

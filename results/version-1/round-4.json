@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-29",
+  "grid": [
+    "IRVING###",
+    "####O####",
+    "DEBATE###",
+    "##U#R####",
+    "#ENSEMBLE",
+    "##T####U#",
+    "#WINSTON#",
+    "##N####A#",
+    "#EGGS####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "IRVING",
+      "clue": "Buccaneers running back with 1,170 rushing yards this season",
+      "topic": "sports",
+      "source": {
+        "title": "Bucky Irving warns anyone standing in his way amid Buccaneers fallout",
+        "url": "https://www.thebiglead.com/bucky-irving-warns-anyone-buccaneers-fallout/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "NOTRE",
+      "clue": "Dame \u2014 Fighting Irish team playing Iowa on New Year's Day",
+      "topic": "sports",
+      "source": {
+        "title": "Cotton Bowl is most expensive CFP quarterfinal: Latest prices for Iowa vs. Notre Dame",
+        "url": "https://www.kcci.com/article/iowa-notre-dame-cotton-bowl-tickets-seatgeek-college-fooball-playoffs/74811230",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DEBATE",
+      "clue": "Cooldown arguments ranging from hydration to hot dogs",
+      "topic": "entertainment",
+      "source": {
+        "title": "Race Ventura sets January 2027 launch for 18-episode season",
+        "url": "https://www.affinitygrouppublishing.com/agp-article/965492067-race-ventura-sets-january-2027-launch-for-18-episode-season",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "BUNTING",
+      "clue": "Nicknamed The Bullet, he beat Van Barneveld 4-1",
+      "topic": "sports",
+      "source": {
+        "title": "Bunting sends Barney packing as Chisnall wins again",
+        "url": "https://ca.sports.yahoo.com/news/bunting-sends-barney-packing-chisnall-170400789.html",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "ENSEMBLE",
+      "clue": "20-person cast centered on the run club",
+      "topic": "entertainment",
+      "source": {
+        "title": "Race Ventura sets January 2027 launch for 18-episode season",
+        "url": "https://www.affinitygrouppublishing.com/agp-article/965492067-race-ventura-sets-january-2027-launch-for-18-episode-season",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "LUNA",
+      "clue": "8-year-old Maine coon up for adoption",
+      "topic": "entertainment",
+      "source": {
+        "title": "Pet of the Week: December 29",
+        "url": "https://www.rrdailyherald.com/news/local/pet-of-the-week-december-29/article_845ec956-88a0-5e89-8201-2922353bb9c2.html",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "WINSTON",
+      "clue": "Backup quarterback taking over for injured McCarthy",
+      "topic": "sports",
+      "source": {
+        "title": "J.J. McCarthy Injury Update: Giants QB Has Fractured Thumb, Will Miss Week 17 and 'Likely Beyond'",
+        "url": "https://www.si.com/nfl/jj-mccarthy-injury-update-giants-qb-has-fractured-thumb",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "EGGS",
+      "clue": "What the actress froze at age 37",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Best Christmas gift ever': Hilary Swank gives birth to third child",
+        "url": "https://www.boston25news.com/news/trending/best-christmas-gift-ever-hilary-swank-gives-birth-third-child/33XHHZZ4OZHK7N3BZDMOS4QQZA/",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "IRVING"
+        },
+        {
+          "word": "2D",
+          "guess": "NOTRE"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "BUNTING"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "MILO"
+        },
+        {
+          "word": "7A",
+          "guess": "WINSTON"
+        },
+        {
+          "word": "8A",
+          "guess": "EGGS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "IRVING"
+        },
+        {
+          "word": "2D",
+          "guess": "NOTRE"
+        },
+        {
+          "word": "3A",
+          "guess": "DEBATE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "RACEVENT"
+        },
+        {
+          "word": "6D",
+          "guess": "LUNA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "EGGS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

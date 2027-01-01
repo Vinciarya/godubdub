@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "#####T#G#",
+    "C#U##R#I#",
+    "E#N#GALA#",
+    "L#I##D#N#",
+    "L#FOREST#",
+    "I#O##M#S#",
+    "SARAWAK##",
+    "T####R###",
+    "##TURKIYE"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "TRADEMARK",
+      "clue": "Ownership of name legally transferred to each son",
+      "topic": "entertainment",
+      "source": {
+        "title": "Brooklyn Beckham packs on PDA with wife Nicola as he misses family Christmas",
+        "url": "https://www.mirror.co.uk/3am/celebrity-news/brooklyn-beckham-packs-pda-nicola-38016041",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "GIANTS",
+      "clue": "New York team that beat Cleveland last week",
+      "topic": "sports",
+      "source": {
+        "title": "\"Josh Allen would never,\" \"Full of himself\": NFL fans react to Shedeur Sanders' \"embarrassing\" pre-game outfit for crucial game vs. Ravens",
+        "url": "https://www.sportskeeda.com/nfl/news-josh-allen-never-full-himself-nfl-fans-react-shedeur-sanders-embarrassing-pre-game-outfit-crucial-game-vs-ravens",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "CELLIST",
+      "clue": "Gifted musician Pedro Pascal plays in comedy-drama Behemoth!",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Andor' Creator's Team-Up With a Star Wars Icon Officially Leaves 2,000 Theaters",
+        "url": "https://collider.com/pedro-pascal-behemoth-removed-from-2000-theaters-box-office/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "UNIFOR",
+      "clue": "Unit for Other Religions receiving annual allocation over RM100 million",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Premier: Sarawak's unity in diversity a viable model for other states | Borneo Post Online",
+        "url": "https://www.theborneopost.com/2026/12/27/premier-sarawaks-unity-in-diversity-a-viable-model-for-other-states/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "GALA",
+      "clue": "Inaugural celebration headlined by artist Common in Milwaukee",
+      "topic": "entertainment",
+      "source": {
+        "title": "Crowley announces Common as Inaugural Gala Headliner",
+        "url": "https://eu.jsonline.com/story/entertainment/music/2026/12/27/crowley-announces-common-as-inaugural-gala-headliner/93387508007/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "FOREST",
+      "clue": "Opponents United face at Old Trafford today",
+      "topic": "sports",
+      "source": {
+        "title": "Gary Neville delivers brutal Manchester United verdict after Mauricio Pochettino decision",
+        "url": "https://onefootball.com/en/news/gary-neville-delivers-brutal-manchester-united-verdict-after-mauricio-pochettino-decision-44031764",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "SARAWAK",
+      "clue": "State where diversity regarded as strength shaping society identity",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Premier: Sarawak's unity in diversity a viable model for other states | Borneo Post Online",
+        "url": "https://www.theborneopost.com/2026/12/27/premier-sarawaks-unity-in-diversity-a-viable-model-for-other-states/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "TURKIYE",
+      "clue": "Nato ally removed from F-35 programme over S-400 purchase",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jakarta denies S-400 deal",
+        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/27/jakarta-denies-s-400-deal",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TRADEMARK"
+        },
+        {
+          "word": "2D",
+          "guess": "KNICKS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "FOREST"
+        },
+        {
+          "word": "7A",
+          "guess": "SARAWAK"
+        },
+        {
+          "word": "4D",
+          "guess": "KAFORS"
+        },
+        {
+          "word": "5A",
+          "guess": "MILE"
+        },
+        {
+          "word": "8A",
+          "guess": "POLAND"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TRADEMARK"
+        },
+        {
+          "word": "2D",
+          "guess": "KNICKS"
+        },
+        {
+          "word": "3D",
+          "guess": "CELLIST"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "GALA"
+        },
+        {
+          "word": "6A",
+          "guess": "CHELSEA"
+        },
+        {
+          "word": "7A",
+          "guess": "SARAWAK"
+        },
+        {
+          "word": "8A",
+          "guess": "TURKISH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TRADEMARK"
+        },
+        {
+          "word": "2D",
+          "guess": "KNICKS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "UNIFOR"
+        },
+        {
+          "word": "5A",
+          "guess": "TBD"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "SARAWAK"
+        },
+        {
+          "word": "8A",
+          "guess": "TURKEY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}
