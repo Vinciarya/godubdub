@@ -214,6 +214,13 @@ def test_an_ai_failure_stops_the_play(replies_before_the_failure: list[tuple[str
     assert len(ai.prompts) == len(good) + 1
 
 
+def test_a_player_with_news_may_not_answer_with_no_guesses() -> None:
+    ai = FakeAI(reply_with())
+
+    with pytest.raises(AIRequestError, match="No usable guesses"):
+        play_puzzle(sample_puzzle(), SPORTS_FAN, news_on_every_topic(), ai.client)
+
+
 def test_nothing_is_remembered_between_plays() -> None:
     first, second = FakeAI(guesses_nothing), FakeAI(guesses_nothing)
 
@@ -261,7 +268,7 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
                     text="Plimsor",
                 ),
                 is_name=True,
-                is_headline_word=True,
+                is_solved_from_headlines=True,
             ),
         )
         for word in puzzle.words

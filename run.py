@@ -10,6 +10,7 @@ from typing import assert_never
 
 from crossword.ai_client import AIClient, AIRequestError, AIService
 from crossword.creator.grid import GridNotFoundError
+from crossword.loop.evaluation import evaluate_learning
 from crossword.loop.rounds import RoundsError, Run, run_final_puzzles, run_learning_rounds
 from crossword.news import NewsError, load_daily_news
 from crossword.puzzle_file import InvalidPuzzleError
@@ -18,12 +19,14 @@ from crossword.settings import (
     FINAL_DATES,
     LEARNING_DATES,
     PLAYER_REQUEST_LIMIT,
+    TEST_DATES,
 )
 
 
 class Command(StrEnum):
     LEARN = "learn"
     FINAL = "final"
+    EVALUATE = "evaluate"
 
 
 class SettingsError(Exception):
@@ -65,6 +68,8 @@ def _run_command(command: Command, run: Run) -> None:
             today = datetime.now(UTC).date()
             for news_date in run_final_puzzles(LEARNING_DATES, FINAL_DATES, today, run):
                 print(f"{news_date} is not over yet. Run final again later to make its puzzle")
+        case Command.EVALUATE:
+            evaluate_learning(LEARNING_DATES, TEST_DATES, run)
         case _:
             assert_never(command)
 

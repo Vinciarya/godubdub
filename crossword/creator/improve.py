@@ -1,18 +1,17 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
-from itertools import product
-from typing import Final
 
-from crossword.creator.scoreboard import Scoreboard
-from crossword.data_classes import PersonaName, PuzzleResult, Topic
-
-_RATES_TO_NAME: Final = 3
+from crossword.creator.scoreboard import ClueKind, Scoreboard
+from crossword.data_classes import PredictedScore, Puzzle, PuzzleResult
 
 
 @dataclass(frozen=True, slots=True)
 class CreatorMemory:
     scoreboard: Scoreboard
     used_answers: frozenset[str]
+
+    def predict_scores(self, puzzle: Puzzle) -> tuple[PredictedScore, ...]:
+        return self.scoreboard.predict_scores([word.clue for word in puzzle.words])
 
 
 def improve_creator(past_rounds: Sequence[PuzzleResult]) -> CreatorMemory:
@@ -23,21 +22,9 @@ def improve_creator(past_rounds: Sequence[PuzzleResult]) -> CreatorMemory:
 
 
 def describe_change(old_memory: CreatorMemory, new_memory: CreatorMemory) -> str:
-    changes: list[tuple[float, str]] = []
-    for persona_name, topic, is_headline_word in product(PersonaName, Topic, (True, False)):
-        before = old_memory.scoreboard.solve_rate(persona_name, topic, is_headline_word)
-        after = new_memory.scoreboard.solve_rate(persona_name, topic, is_headline_word)
-        if f"{before:.0%}" != f"{after:.0%}":
-            kind = "headline" if is_headline_word else "article-only"
-            news = "the other topics" if topic == Topic.OTHER else f"{topic.replace('_', ' ')} news"
-            sentence = (
-                f"the {persona_name.label} on {kind} words "
-                f"from {news} "
-                f"{'rose' if after > before else 'fell'} from {before:.0%} to {after:.0%}"
-            )
-            changes.append((abs(after - before), sentence))
-    if not changes:
-        return "No estimated solve rate changed, to the nearest percent."
-    largest = sorted(changes, key=lambda change: change[0], reverse=True)[:_RATES_TO_NAME]
-    named = "; ".join(sentence for _, sentence in largest)
-    return f"Among the estimated solve rates that changed most: {named}."
+    old_rates = old_memory.scoreboard.solve_rates
+    new_rates = new_memory.scoreboard.solve_rates
+    changes = [
+        f"{kind} went from {old_rates[kind]:.0%} to {new_rates[kind]:.0%}" for kind in ClueKind
+    ]
+    return f"Estimated solve rates: {'; '.join(changes)}."

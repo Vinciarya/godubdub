@@ -33,7 +33,7 @@ class Run:
 
 def create_round(news: DailyNews, memory: CreatorMemory, creator_ai: AIClient) -> PuzzleResult:
     puzzle = create_puzzle(news, memory, creator_ai)
-    predicted_scores = memory.scoreboard.predict_scores([word.clue for word in puzzle.words])
+    predicted_scores = memory.predict_scores(puzzle)
     return PuzzleResult(puzzle=puzzle, predicted_scores=predicted_scores, plays=())
 
 
@@ -67,11 +67,7 @@ def run_learning_rounds(dates: Sequence[date], run: Run) -> None:
 def run_final_puzzles(
     learning_dates: Sequence[date], final_dates: Sequence[date], today: date, run: Run
 ) -> list[date]:
-    learning_folder = run.data_folder / LEARNING_FOLDER
-    learning_rounds = load_results(learning_folder)
-    if not set(learning_dates) <= {result.puzzle.news_date for result in learning_rounds}:
-        raise RoundsError("Finish the learning rounds first: run.py learn")
-    memory = improve_creator(learning_rounds)
+    memory = improve_creator(load_learning_rounds(learning_dates, run))
     folder = run.data_folder / FINAL_FOLDER
     for news_date in final_dates:
         if news_date < today:
@@ -80,6 +76,13 @@ def run_final_puzzles(
             _finish_round(news_date, fresh, folder, run)
         _write_results(run)
     return [news_date for news_date in final_dates if news_date >= today]
+
+
+def load_learning_rounds(dates: Sequence[date], run: Run) -> list[PuzzleResult]:
+    learning_rounds = load_results(run.data_folder / LEARNING_FOLDER)
+    if not set(dates) <= {result.puzzle.news_date for result in learning_rounds}:
+        raise RoundsError("Finish the learning rounds first: run.py learn")
+    return learning_rounds
 
 
 def _memory_before(news_date: date, folder: Path) -> CreatorMemory:

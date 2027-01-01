@@ -121,7 +121,9 @@ def test_grids_with_the_same_words_are_compared_by_their_crossings(
     answers = "TRAILER WICKET ALBUM BUDGET MEDAL MERGER"
     topics = [*Topic, *Topic][:6]
     clues = [
-        replace(clue, article=replace(clue.article, topic=topic), is_headline_word=number < 3)
+        replace(
+            clue, article=replace(clue.article, topic=topic), is_solved_from_headlines=number < 3
+        )
         for number, (clue, topic) in enumerate(zip(some_clues(answers), topics, strict=True))
     ]
     results = ["wrong wrong wrong solve", "solve wrong", "solve solve wrong"]
@@ -257,9 +259,9 @@ def filled_squares(words: Sequence[PlacedWord]) -> int:
     return sum(square != "#" for row in rows for square in row)
 
 
-def some_clues(answers: str, is_headline_word: bool = False) -> list[Clue]:
+def some_clues(answers: str, is_solved_from_headlines: bool = False) -> list[Clue]:
     return [
-        replace(a_clue(Topic.SPORTS, is_headline_word, answer), text="-")
+        replace(a_clue(Topic.SPORTS, is_solved_from_headlines, answer), text="-")
         for answer in answers.split()
     ]
 
