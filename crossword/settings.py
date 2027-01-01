@@ -1,9 +1,7 @@
-from pathlib import Path
+from datetime import date
 from typing import Final
 
 from crossword.data_classes import GRID_SIZE, Persona, PersonaName, Topic
-
-PROMPTS_FOLDER: Final = Path(__file__).parents[1] / "prompts"
 
 SPORTS_FAN: Final = Persona(name=PersonaName.SPORTS_FAN, topic=Topic.SPORTS, miss_limit=3)
 ENTERTAINMENT_FAN: Final = Persona(
@@ -19,6 +17,12 @@ MIN_ANSWER_LENGTH: Final = 3
 MAX_ANSWER_LENGTH: Final = GRID_SIZE
 MAX_NAMES_PER_PUZZLE: Final = 4
 TARGET_SCORES: Final = (5, 6)
+
+LEARNING_DATES: Final = tuple(date(2026, 12, day) for day in range(26, 31))
+FINAL_DATES: Final = (date(2026, 12, 31), date(2027, 1, 1), date(2027, 1, 2))
+
+CREATOR_REQUEST_LIMIT: Final = 50
+PLAYER_REQUEST_LIMIT: Final = 200
 
 NEWS_SECTIONS: Final = (
     (Topic.SPORTS, "news/Sports", 6),

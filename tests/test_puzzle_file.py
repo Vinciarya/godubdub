@@ -34,11 +34,11 @@ def a_later_result(news_date: date, first_headline: str) -> PuzzleResult:
 def crash_while_writing(monkeypatch: pytest.MonkeyPatch) -> None:
     write_bytes = Path.write_bytes
 
-    def write_half_then_crash(path: Path, text: str, encoding: str) -> None:
-        write_bytes(path, text.encode(encoding)[: len(text) // 2])
+    def write_half_then_crash(path: Path, content: bytes) -> None:
+        write_bytes(path, content[: len(content) // 2])
         raise OSError("the disk is full")
 
-    monkeypatch.setattr(Path, "write_text", write_half_then_crash)
+    monkeypatch.setattr(Path, "write_bytes", write_half_then_crash)
 
 
 def crash_while_replacing(monkeypatch: pytest.MonkeyPatch) -> None:

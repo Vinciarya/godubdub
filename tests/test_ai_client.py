@@ -313,6 +313,24 @@ def test_the_key_is_never_shown(provider: "Provider", status: int) -> None:
     assert KEY not in everything_shown_by(raised.value, client)
 
 
+def test_a_provider_that_repeats_the_prompt_is_not_quoted(provider: "Provider") -> None:
+    article = "The town opened a new park on Monday and its pond holds orange fish."
+    echo = f"Bad input: {article[9:50]}"
+    provider.replies = [sends(400, {"error": {"message": echo}})]
+
+    with pytest.raises(AIRequestError) as raised:
+        client_for(provider).ask(f"Write clues.\n{article}", "clues")
+
+    assert "HTTP 400" in str(raised.value)
+    assert "new park" not in str(raised.value)
+
+
+@pytest.mark.parametrize("url", ["http://localhost:80a/v1", "http://[::1/v1"])
+def test_a_mistyped_address_is_an_error_that_names_the_model(url: str) -> None:
+    with pytest.raises(AIRequestError, match="address for some-model"):
+        AIClient(AIService(url, KEY, "some-model"), request_limit=1)
+
+
 def test_printing_a_service_does_not_show_its_key() -> None:
     assert KEY not in repr(AIService("https://example.com/v1", KEY, "some-model"))
 
