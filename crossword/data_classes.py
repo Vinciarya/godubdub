@@ -57,7 +57,7 @@ class Clue:
     answer: str
     text: str
     is_name: bool
-    is_headline_word: bool
+    is_solved_from_headlines: bool = False
 
     @property
     def topic(self) -> Topic:

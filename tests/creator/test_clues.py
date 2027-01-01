@@ -10,9 +10,11 @@ from check_puzzle import check
 from crossword.ai_client import AIClient, AIRequestError
 from crossword.creator.clues import (
     CHECK_CLUES_PROMPT,
+    TRY_CLUES_PROMPT,
     WRITE_CLUES_PROMPT,
     check_clues,
     find_clue_problems,
+    try_clues,
     write_clues,
 )
 from crossword.data_classes import Article, Clue, DailyNews, Topic
@@ -28,7 +30,7 @@ NEWS = DailyNews(news_date=NEWS_DATE, articles=(PARK, BAND))
 WITHOUT_A_NAME_MARK = {"article": 1, "answer": "POND", "clue": "Water"}
 
 
-def test_a_reply_becomes_clues_with_their_article_and_headline_mark() -> None:
+def test_a_reply_becomes_clues_with_their_article() -> None:
     ai = FakeAI(
         written(
             entry(answer=" pond ", clue=" Where the fish swim "),
@@ -43,18 +45,8 @@ def test_a_reply_becomes_clues_with_their_article_and_headline_mark() -> None:
         answer="POND",
         text="Where the fish swim",
         is_name=False,
-        is_headline_word=False,
     )
-    assert (park.is_headline_word, park.is_name) == (True, True)
-
-
-def test_a_word_in_another_articles_headline_is_a_headline_word() -> None:
-    ai = FakeAI(written(entry(article=1, answer="FISH"), entry(article=2, answer="BAND")))
-    news = DailyNews(news_date=NEWS_DATE, articles=(PARK, BAND, an_article(title="Fish return")))
-
-    fish, band = write_clues(news, set(), ai.client)
-
-    assert (fish.is_headline_word, band.is_headline_word, band.article) == (True, True, BAND)
+    assert park.is_name
 
 
 def test_each_topic_gets_its_own_request_and_other_news_none() -> None:
@@ -84,15 +76,6 @@ def test_the_clue_writer_is_not_told_who_reads_which_topic() -> None:
     code_and_prompts = (PROJECT / "crossword" / "creator" / "clues.py").read_text("utf-8")
 
     assert "persona" not in code_and_prompts.lower()
-
-
-def test_a_headline_of_another_topic_still_makes_a_headline_word() -> None:
-    fish = an_article(Topic.ENTERTAINMENT, title="Fish film opens", text="A film.")
-    ai = FakeAI(written(entry(answer="FISH")), written(entry(answer="FILM")))
-
-    clues = write_clues(DailyNews(news_date=NEWS_DATE, articles=(PARK, fish)), set(), ai.client)
-
-    assert [clue.is_headline_word for clue in clues] == [True, True]
 
 
 def test_the_prompt_shows_every_article_by_number_and_the_used_answers() -> None:
@@ -242,11 +225,13 @@ def test_an_answer_only_in_the_headline_is_fine() -> None:
 
 def test_replies_shaped_like_the_examples_in_the_prompts_are_accepted() -> None:
     news = DailyNews(news_date=NEWS_DATE, articles=(an_article(text="A word to the wise."),))
-    ai = FakeAI(example_reply_in(WRITE_CLUES_PROMPT), example_reply_in(CHECK_CLUES_PROMPT))
+    prompts = (WRITE_CLUES_PROMPT, CHECK_CLUES_PROMPT, TRY_CLUES_PROMPT)
+    ai = FakeAI(*(example_reply_in(prompt) for prompt in prompts))
 
-    written = write_clues(news, set(), ai.client)
+    checked = check_clues(write_clues(news, set(), ai.client), ai.client)
+    [clue] = try_clues(checked, news, ai.client)
 
-    assert [clue.answer for clue in check_clues(written, ai.client)] == ["WORD"]
+    assert (clue.answer, clue.is_solved_from_headlines) == ("WORD", True)
 
 
 @pytest.mark.parametrize("answer", ["JULY", "SUNDAY"])
@@ -336,7 +321,40 @@ def test_no_clues_need_no_request() -> None:
     ai = FakeAI()
 
     assert check_clues([], ai.client) == []
+    assert try_clues([], NEWS, ai.client) == []
     assert ai.prompts == []
+
+
+def test_the_tester_marks_the_clues_it_solves_from_the_headlines_alone() -> None:
+    clues = [a_good_clue(text="Water with fish"), a_good_clue(article=BAND, answer="SET")]
+    ai = FakeAI({"guesses": [{"number": 2, "answer": ""}, {"number": 1, "answer": " pond "}]})
+
+    tried = try_clues(clues, NEWS, ai.client)
+
+    assert [clue.is_solved_from_headlines for clue in tried] == [True, False]
+    [prompt] = ai.prompts
+    assert "- Town opens a park\n- Band drops an album" in prompt
+    assert "1. 4 letters: Water with fish" in prompt
+    assert PARK_TEXT not in prompt
+    assert "POND" not in prompt
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        {"guesses": []},
+        {"guesses": "POND"},
+        {"guesses": ["POND"]},
+        {"guesses": [{"number": 2, "answer": "POND"}]},
+    ],
+)
+def test_an_unusable_try_is_asked_for_three_times_and_then_is_an_error(
+    reply: dict[str, Any],
+) -> None:
+    ai = FakeAI(reply, reply, reply)
+
+    with pytest.raises(AIRequestError, match="guesses.*3 replies"):
+        try_clues([a_good_clue()], NEWS, ai.client)
 
 
 def entry(**changes: Any) -> dict[str, Any]:
@@ -378,7 +396,6 @@ def a_good_clue(article: Article = PARK, **changes: Any) -> Clue:
         answer="POND",
         text="Small body of water",
         is_name=False,
-        is_headline_word=False,
     )
     return replace(clue, **changes)
 

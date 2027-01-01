@@ -1,6 +1,6 @@
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -21,6 +21,7 @@ from crossword.data_classes import (
     PuzzleResult,
     Topic,
 )
+from crossword.loop.rounds import Run
 from crossword.settings import PERSONAS
 
 PROJECT: Final = Path(__file__).parent.parent
@@ -57,7 +58,7 @@ def news_on_every_topic() -> DailyNews:
 
 def a_clue(
     topic: Topic = Topic.SPORTS,
-    is_headline_word: bool = False,
+    is_solved_from_headlines: bool = False,
     answer: str = "PARK",
     is_name: bool = False,
 ) -> Clue:
@@ -66,7 +67,7 @@ def a_clue(
         answer=answer,
         text="Green space",
         is_name=is_name,
-        is_headline_word=is_headline_word,
+        is_solved_from_headlines=is_solved_from_headlines,
     )
 
 
@@ -111,7 +112,7 @@ def sample_puzzle() -> Puzzle:
 
 def sample_word(entry: dict[str, Any]) -> PlacedWord:
     source = entry["source"]
-    clue = a_clue(Topic(entry["topic"]), is_headline_word=True, answer=entry["answer"])
+    clue = a_clue(Topic(entry["topic"]), is_solved_from_headlines=True, answer=entry["answer"])
     article = replace(
         clue.article,
         title=source["title"],
@@ -147,6 +148,16 @@ def news_of(news_date: date, words: str) -> DailyNews:
     )
 
 
+def a_run(folder: Path, ai: "AnsweringAI", words: Mapping[date, str]) -> Run:
+    return Run(
+        load_news=lambda news_date: news_of(news_date, words[news_date]),
+        creator_ai=ai.client,
+        player_ai=ai.client,
+        data_folder=folder / "data",
+        results_folder=folder / "results",
+    )
+
+
 class AnsweringAI:
     def __init__(
         self,
@@ -176,6 +187,8 @@ class AnsweringAI:
                 return {"clues": self._clues(prompt)}
             case "solutions":
                 return {"solutions": _solutions(prompt)}
+            case _ if "<headlines>" in prompt:
+                return {"guesses": _headline_guesses(prompt)}
             case _:
                 return {"guesses": _guesses(prompt)}
 
@@ -214,6 +227,11 @@ def _solutions(prompt: str) -> list[dict[str, Any]]:
         }
         for number, riddle in re.findall(r"^(\d+)\. .*: (Riddle.*)$", prompt, re.MULTILINE)
     ]
+
+
+def _headline_guesses(prompt: str) -> list[dict[str, Any]]:
+    numbers = re.findall(r"^(\d+)\. .*: Riddle", prompt, re.MULTILINE)
+    return [{"number": int(number), "answer": ""} for number in numbers]
 
 
 def _guesses(prompt: str) -> list[dict[str, Any]]:

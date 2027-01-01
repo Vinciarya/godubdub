@@ -18,6 +18,9 @@ def test_each_entry_shows_scores_predictions_giving_up_and_what_changed(tmp_path
     round_entry, final_entry = log_file.read_text(encoding="utf-8").split("## Final puzzle 1")
     assert "## Round 1, news of 2026-12-30" in round_entry
     assert "| sports fan | 4.0 | 1 | yes |" in round_entry
-    assert "What changed: Among the estimated solve rates" in round_entry
+    assert (
+        "What changed: Estimated solve rates: clues from the fan's own topic went from 50% to 42%"
+        in round_entry
+    )
     assert "| sports fan | 4.0 | 1 | yes |" in final_entry
     assert "What changed" not in final_entry

@@ -37,6 +37,14 @@ def test_one_of_our_errors_is_one_line(tmp_path: Path, capsys: pytest.CaptureFix
     assert capsys.readouterr().err == "Finish the learning rounds first: run.py learn\n"
 
 
+def test_evaluate_needs_the_learning_rounds(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["evaluate"], SETTINGS, tmp_path) == 1
+
+    assert capsys.readouterr().err == "Finish the learning rounds first: run.py learn\n"
+
+
 def test_final_names_each_day_that_is_not_over(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -52,7 +60,7 @@ def test_final_names_each_day_that_is_not_over(
     assert main(["final"], SETTINGS, tmp_path) == 0
 
     shown = capsys.readouterr().out
-    assert shown == "2027-01-02 is not over yet. Run final again later to make its puzzle\n"
+    assert shown == "2026-12-31 is not over yet. Run final again later to make its puzzle\n"
 
 
 def test_a_stop_by_the_user_is_one_line(

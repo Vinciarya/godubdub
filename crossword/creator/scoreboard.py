@@ -1,67 +1,57 @@
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from itertools import product
+from enum import StrEnum
 from types import MappingProxyType
 from typing import Final, Self
 
-from crossword.data_classes import Clue, PersonaName, PredictedScore, PuzzleResult, Topic
+from crossword.data_classes import Clue, Persona, PredictedScore, PuzzleResult
 from crossword.settings import PERSONAS
 
-IMAGINED_SOLVES_IN_AVERAGE: Final = 1
-IMAGINED_TRIES_IN_AVERAGE: Final = 2
-IMAGINED_TRIES_IN_SOLVE_RATE: Final = 2
+STARTING_RATE: Final = 0.5
+IMAGINED_TRIES: Final = 8
 
-_Group = tuple[PersonaName, Topic, bool]
+
+class ClueKind(StrEnum):
+    OWN_TOPIC = "clues from the fan's own topic"
+    TESTER_SOLVED = "other clues that the headline tester solved"
+    TESTER_MISSED = "other clues that the headline tester missed"
 
 
 @dataclass(frozen=True, slots=True)
 class Scoreboard:
-    _solve_rates: Mapping[_Group, float]
+    solve_rates: Mapping[ClueKind, float]
 
     @classmethod
     def from_rounds(cls, past_rounds: Iterable[PuzzleResult]) -> Self:
-        solved, tried = _count_words(past_rounds)
-        return cls(MappingProxyType(_calculate_solve_rates(solved, tried)))
+        solved: Counter[ClueKind] = Counter()
+        tried: Counter[ClueKind] = Counter()
+        for result in past_rounds:
+            for play in result.plays:
+                for attempt in play.attempts:
+                    kind = _kind_of(attempt.word.clue, play.persona)
+                    solved[kind] += attempt.is_correct
+                    tried[kind] += 1
+        rates = {
+            kind: (solved[kind] + IMAGINED_TRIES * STARTING_RATE) / (tried[kind] + IMAGINED_TRIES)
+            for kind in ClueKind
+        }
+        return cls(MappingProxyType(rates))
 
-    def solve_rate(self, persona_name: PersonaName, topic: Topic, is_headline_word: bool) -> float:
-        return self._solve_rates[persona_name, topic, is_headline_word]
+    def solve_rate(self, clue: Clue, persona: Persona) -> float:
+        return self.solve_rates[_kind_of(clue, persona)]
 
     def predict_scores(self, clues: Sequence[Clue]) -> tuple[PredictedScore, ...]:
         return tuple(
             PredictedScore(
                 persona_name=persona.name,
-                score=sum(
-                    self.solve_rate(persona.name, clue.topic, clue.is_headline_word)
-                    for clue in clues
-                ),
+                score=sum(self.solve_rate(clue, persona) for clue in clues),
             )
             for persona in PERSONAS
         )
 
 
-def _count_words(past_rounds: Iterable[PuzzleResult]) -> tuple[Counter[_Group], Counter[_Group]]:
-    solved: Counter[_Group] = Counter()
-    tried: Counter[_Group] = Counter()
-    for result in past_rounds:
-        for play in result.plays:
-            for attempt in play.attempts:
-                clue = attempt.word.clue
-                group = (play.persona.name, clue.topic, clue.is_headline_word)
-                solved[group] += attempt.is_correct
-                tried[group] += 1
-    return solved, tried
-
-
-def _calculate_solve_rates(solved: Counter[_Group], tried: Counter[_Group]) -> dict[_Group, float]:
-    solve_rates: dict[_Group, float] = {}
-    for is_headline_word in (True, False):
-        groups = list(product(PersonaName, Topic, (is_headline_word,)))
-        average = (sum(solved[group] for group in groups) + IMAGINED_SOLVES_IN_AVERAGE) / (
-            sum(tried[group] for group in groups) + IMAGINED_TRIES_IN_AVERAGE
-        )
-        for group in groups:
-            solve_rates[group] = (solved[group] + IMAGINED_TRIES_IN_SOLVE_RATE * average) / (
-                tried[group] + IMAGINED_TRIES_IN_SOLVE_RATE
-            )
-    return solve_rates
+def _kind_of(clue: Clue, persona: Persona) -> ClueKind:
+    if clue.topic == persona.topic:
+        return ClueKind.OWN_TOPIC
+    return ClueKind.TESTER_SOLVED if clue.is_solved_from_headlines else ClueKind.TESTER_MISSED

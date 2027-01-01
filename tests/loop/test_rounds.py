@@ -9,12 +9,11 @@ from check_puzzle import check
 from crossword.loop import rounds
 from crossword.loop.rounds import (
     RoundsError,
-    Run,
     load_results,
     run_final_puzzles,
     run_learning_rounds,
 )
-from tests.examples import DAY_WORDS, AnsweringAI, news_of
+from tests.examples import DAY_WORDS, AnsweringAI, a_run
 
 LEARNING = (date(2026, 12, 26), date(2026, 12, 27))
 FINAL = (date(2026, 12, 31), date(2027, 1, 1))
@@ -22,19 +21,9 @@ WORDS = dict(zip((*LEARNING, FINAL[0]), DAY_WORDS, strict=True))
 TODAY = date(2027, 1, 1)
 
 
-def a_run(folder: Path, ai: AnsweringAI) -> Run:
-    return Run(
-        load_news=lambda news_date: news_of(news_date, WORDS[news_date]),
-        creator_ai=ai.client,
-        player_ai=ai.client,
-        data_folder=folder / "data",
-        results_folder=folder / "results",
-    )
-
-
 def run_everything(folder: Path, ai: AnsweringAI) -> list[date]:
-    run_learning_rounds(LEARNING, a_run(folder, ai))
-    return run_final_puzzles(LEARNING, FINAL, TODAY, a_run(folder, ai))
+    run_learning_rounds(LEARNING, a_run(folder, ai, WORDS))
+    return run_final_puzzles(LEARNING, FINAL, TODAY, a_run(folder, ai, WORDS))
 
 
 def files_in(folder: Path) -> dict[str, bytes]:
@@ -87,7 +76,7 @@ def test_a_damaged_saved_round_is_named(tmp_path: Path) -> None:
 
 def test_final_puzzles_need_every_learning_round(tmp_path: Path) -> None:
     with pytest.raises(RoundsError, match="learn"):
-        run_final_puzzles(LEARNING, FINAL, TODAY, a_run(tmp_path, AnsweringAI()))
+        run_final_puzzles(LEARNING, FINAL, TODAY, a_run(tmp_path, AnsweringAI(), WORDS))
 
 
 def test_a_saved_file_that_holds_no_round_is_named(tmp_path: Path) -> None:
@@ -99,14 +88,14 @@ def test_a_saved_file_that_holds_no_round_is_named(tmp_path: Path) -> None:
 
 def test_a_stop_during_play_keeps_the_puzzle_and_the_finished_plays(tmp_path: Path) -> None:
     unbroken = AnsweringAI()
-    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "whole", unbroken))
+    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "whole", unbroken, WORDS))
     with pytest.raises(KeyboardInterrupt):
         stopped = AnsweringAI(stop_after=len(unbroken.fields) - 1)
-        run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", stopped))
+        run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", stopped, WORDS))
     assert load_results(tmp_path / "broken" / "data" / "rounds") == []
     resumed = AnsweringAI()
 
-    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", resumed))
+    run_learning_rounds(LEARNING[:1], a_run(tmp_path / "broken", resumed, WORDS))
 
     assert set(resumed.fields) == {"guesses"}
     assert len(resumed.fields) < unbroken.fields.count("guesses")
@@ -114,11 +103,11 @@ def test_a_stop_during_play_keeps_the_puzzle_and_the_finished_plays(tmp_path: Pa
 
 
 def test_a_round_made_again_learns_only_from_earlier_days(tmp_path: Path) -> None:
-    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI()))
+    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI(), WORDS))
     folder = tmp_path / "data" / "rounds"
     (folder / "2026-12-26.pickle").unlink()
 
-    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI()))
+    run_learning_rounds(LEARNING, a_run(tmp_path, AnsweringAI(), WORDS))
 
     first = load_results(folder)[0]
     assert [score.score for score in first.predicted_scores] == [4.0, 4.0, 4.0]
