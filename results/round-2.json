@@ -2,24 +2,40 @@
   "puzzle_id": "round-2",
   "news_date": "2026-12-27",
   "grid": [
-    "#######I#",
-    "###RAVENS",
-    "B##O###D#",
-    "A##V###O#",
-    "N#DESCENT",
-    "G##R###E#",
-    "KEYS#P#S#",
-    "O####D#I#",
-    "K###GALA#"
+    "#S#######",
+    "SANCTION#",
+    "#V#E####P",
+    "#A#L##L#L",
+    "UNITY#A#A",
+    "#N#I##U#Y",
+    "MARCHENKO",
+    "#H#S##C#F",
+    "#####CHEF"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "INDONESIA",
-      "clue": "Country denying reports of acquiring S-400 systems from Turkiye",
+      "col": 2,
+      "answer": "SAVANNAH",
+      "clue": "High school love and wife of the basketball star LeBron James",
+      "hint": "A woman's first name; also a grassy plain",
+      "topic": "entertainment",
+      "source": {
+        "title": "LeBron and Savannah James called 'modern day Cosby Show' by Paul Pierce",
+        "url": "https://www.hitc.com/paul-pierce-compares-lebron-and-savannah-james-relationship-to-1984-sitcom-the-cosby-show/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "SANCTION",
+      "clue": "Penalty US imposed on Turkey for buying Russian defences",
+      "hint": "Official punishment for breaking international rules",
       "topic": "current_affairs",
       "source": {
         "title": "Jakarta denies S-400 deal",
@@ -28,12 +44,28 @@
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
+      "id": "3D",
+      "direction": "down",
       "row": 2,
       "col": 4,
-      "answer": "RAVENS",
-      "clue": "Baltimore team Cleveland must beat to stay in playoff hunt",
+      "answer": "CELTICS",
+      "clue": "Boston basketball team where legend Paul Pierce played",
+      "hint": "A professional NBA team from Boston",
+      "topic": "entertainment",
+      "source": {
+        "title": "LeBron and Savannah James called 'modern day Cosby Show' by Paul Pierce",
+        "url": "https://www.hitc.com/paul-pierce-compares-lebron-and-savannah-james-relationship-to-1984-sitcom-the-cosby-show/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "PLAYOFF",
+      "clue": "Postseason race Browns need a win to stay in",
+      "hint": "Tournament to decide league champion",
       "topic": "sports",
       "source": {
         "title": "\"Josh Allen would never,\" \"Full of himself\": NFL fans react to Shedeur Sanders' \"embarrassing\" pre-game outfit for crucial game vs. Ravens",
@@ -42,86 +74,62 @@
       }
     },
     {
-      "id": "2D",
+      "id": "5D",
       "direction": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "ROVERS",
-      "clue": "Doncaster team that earned a 2-0 Boxing Day victory",
-      "topic": "sports",
-      "source": {
-        "title": "Can you spot a Rovers fan you know from the 2-0 victory vs Wigan",
-        "url": "https://www.doncasterfreepress.co.uk/sport/football/doncaster-rovers/can-you-spot-a-rovers-fan-you-know-from-the-2-0-victory-vs-wigan-9528354",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "BANGKOK",
-      "clue": "Thai city where school received international Iconik Award",
+      "row": 4,
+      "col": 7,
+      "answer": "LAUNCH",
+      "clue": "Action announced Friday for inaugural pro bono awards",
+      "hint": "Start or set something in motion",
       "topic": "current_affairs",
       "source": {
-        "title": "Gelioya Sri Sumedha Buddhist Vidyalaya wins national productivity award",
-        "url": "http://island.lk/gelioya-sri-sumedha-buddhist-vidyalaya-wins-national-productivity-award/",
+        "title": "BASL and iProbono launch inaugural Pro Bono Awards 2027",
+        "url": "http://island.lk/basl-and-iprobono-launch-inaugural-pro-bono-awards-2027/",
         "published_date": "2026-12-27"
       }
     },
     {
-      "id": "4A",
+      "id": "6A",
       "direction": "across",
       "row": 5,
-      "col": 3,
-      "answer": "DESCENT",
-      "clue": "Ball's 90-foot journey at midnight",
-      "topic": "entertainment",
-      "source": {
-        "title": "New crystals, same tradition: What to know about the Times Square ball drop for 2027",
-        "url": "https://www.firstcoastnews.com/article/news/nation-world/new-crystals-same-tradition-what-to-know-times-square-ball-drop-2027/507-3bb2b33d-de6c-4f12-be1b-376bd3c4fbfa",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 7,
       "col": 1,
-      "answer": "KEYS",
-      "clue": "Leader of The 946 who stole the World Heavyweight Championship",
-      "topic": "sports",
+      "answer": "UNITY",
+      "clue": "Sarawak's model of harmony amid diversity praised by Premier",
+      "hint": "State of being joined together as one",
+      "topic": "current_affairs",
       "source": {
-        "title": "\"Legitimate\" Adam Pearce calls out Royce Keys ahead of WWE RAW",
-        "url": "https://www.sportskeeda.com/wwe/news-legitimate-adam-pearce-calls-royce-keys-ahead-wwe-raw",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 7,
-      "col": 6,
-      "answer": "PDA",
-      "clue": "What Brooklyn and Nicola packed on at Christmas",
-      "topic": "entertainment",
-      "source": {
-        "title": "Brooklyn Beckham packs on PDA with wife Nicola as he misses family Christmas",
-        "url": "https://www.mirror.co.uk/3am/celebrity-news/brooklyn-beckham-packs-pda-nicola-38016041",
+        "title": "Premier: Sarawak's unity in diversity a viable model for other states | Borneo Post Online",
+        "url": "https://www.theborneopost.com/2026/12/27/premier-sarawaks-unity-in-diversity-a-viable-model-for-other-states/",
         "published_date": "2026-12-27"
       }
     },
     {
       "id": "7A",
       "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "MARCHENKO",
+      "clue": "Player demoted to make room for Nylander on the first line",
+      "hint": "Surname of a hockey player moved down the lineup",
+      "topic": "sports",
+      "source": {
+        "title": "Auston Matthews Thrilled to Play With William Nylander Again",
+        "url": "https://heavy.com/sports/nhl/toronto-maple-leafs/auston-matthews-thrilled-play-william-nylander/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
       "row": 9,
-      "col": 5,
-      "answer": "GALA",
-      "clue": "Event Common will headline for Crowley",
+      "col": 6,
+      "answer": "CHEF",
+      "clue": "Brooklyn's aspiring profession mentioned in the article",
+      "hint": "A professional cook",
       "topic": "entertainment",
       "source": {
-        "title": "Crowley announces Common as Inaugural Gala Headliner",
-        "url": "https://eu.jsonline.com/story/entertainment/music/2026/12/27/crowley-announces-common-as-inaugural-gala-headliner/93387508007/",
+        "title": "Brooklyn Beckham packs on PDA with wife Nicola as he misses family Christmas",
+        "url": "https://www.mirror.co.uk/3am/celebrity-news/brooklyn-beckham-packs-pda-nicola-38016041",
         "published_date": "2026-12-27"
       }
     }
@@ -132,113 +140,113 @@
       "attempts": [
         {
           "word": "1D",
-          "guess": "INDONESIA"
+          "guess": ""
         },
         {
           "word": "2A",
-          "guess": "RAVENS"
-        },
-        {
-          "word": "2D",
-          "guess": "ROVERS"
+          "guess": "SANCTIONS"
         },
         {
           "word": "3D",
-          "guess": "BANGKOK"
+          "guess": "CELTICS"
         },
         {
-          "word": "4A",
-          "guess": "REBOUND"
+          "word": "4D",
+          "guess": "PLAYOFF"
         },
         {
-          "word": "5A",
-          "guess": "KEYS"
+          "word": "5D",
+          "guess": "LAUNCH"
         },
         {
-          "word": "6D",
-          "guess": "PDA"
+          "word": "6A",
+          "guess": "UNITY"
         },
         {
           "word": "7A",
-          "guess": "GALA"
+          "guess": "MARCHENKO"
+        },
+        {
+          "word": "8A",
+          "guess": "CHEF"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
           "word": "1D",
-          "guess": "INDONESIA"
+          "guess": "SAVANNAH"
         },
         {
           "word": "2A",
-          "guess": "RAVENS"
-        },
-        {
-          "word": "2D",
-          "guess": "ROVERS"
+          "guess": "TARIFFED"
         },
         {
           "word": "3D",
-          "guess": "BANGKOK"
+          "guess": "BOSTON"
         },
         {
-          "word": "4A",
-          "guess": "DESCENT"
+          "word": "4D",
+          "guess": "PLAYOFF"
         },
         {
-          "word": "5A",
-          "guess": "KRIS"
+          "word": "5D",
+          "guess": "LAUNCH"
         },
         {
-          "word": "6D",
-          "guess": "PDA"
+          "word": "6A",
+          "guess": "UNITY"
         },
         {
           "word": "7A",
-          "guess": "GALA"
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CHEF"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "1D",
-          "guess": "INDONESIA"
+          "guess": "SAVANNAH"
         },
         {
           "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": "ROVERS"
+          "guess": "SANCTION"
         },
         {
           "word": "3D",
-          "guess": "BANGKOK"
+          "guess": "CELTICS"
         },
         {
-          "word": "4A",
-          "guess": "DESCENT"
+          "word": "4D",
+          "guess": "PLAYOFF"
         },
         {
-          "word": "5A",
-          "guess": "KEYS"
+          "word": "5D",
+          "guess": "LAUNCH"
         },
         {
-          "word": "6D",
-          "guess": "PDA"
+          "word": "6A",
+          "guess": "UNITY"
         },
         {
           "word": "7A",
-          "guess": "GALA"
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CHEF"
         }
       ],
       "gave_up": false,

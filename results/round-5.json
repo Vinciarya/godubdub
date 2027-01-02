@@ -2,38 +2,40 @@
   "puzzle_id": "round-5",
   "news_date": "2026-12-30",
   "grid": [
-    "BRUINS#B#",
-    "O##S#A#A#",
-    "A##L#F#C#",
-    "T##A#E#K#",
-    "#SENATORS",
-    "###D#Y#O#",
-    "#POE###O#",
-    "###R#EMMY",
-    "###S###S#"
+    "###A#C##S",
+    "#B#L#HULA",
+    "#R#Z#A##N",
+    "RUSHING#T",
+    "#I#E#N##A",
+    "ENGINEER#",
+    "#S#M#L###",
+    "###E#####",
+    "#SURVEY##"
   ],
   "words": [
-    {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "BRUINS",
-      "clue": "Boston team that beat the hosts 5-2 at TD Garden",
-      "topic": "sports",
-      "source": {
-        "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
-        "url": "https://www.si.com/nhl/islanders/onsi/news/semyon-varlamov-came-up-big-when-ny-islanders-needed-him",
-        "published_date": "2026-12-30"
-      }
-    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "BOAT",
-      "clue": "Small vessel used by migrants to cross the Channel",
+      "col": 4,
+      "answer": "ALZHEIMER",
+      "clue": "Disease the Hawaii walk raises money to fight",
+      "hint": "A condition that affects memory and thinking",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hawai\u02bbi Walk to End Alzheimer's raises more than $1.1 million in 2026",
+        "url": "https://mauinow.com/2026/12/29/hawai%CA%BBi-walk-to-end-alzheimers-raises-more-than-1-1-million-in-2026/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "CHANNEL",
+      "clue": "Body of water crossed by small boats from France to the UK",
+      "hint": "The sea between England and France",
       "topic": "current_affairs",
       "source": {
         "title": "More than 25,000 small boat migrants arrived in UK this year",
@@ -42,54 +44,28 @@
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 4,
-      "answer": "ISLANDERS",
-      "clue": "Hockey team missing its starting goaltender to injury",
-      "topic": "sports",
-      "source": {
-        "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
-        "url": "https://www.si.com/nhl/islanders/onsi/news/semyon-varlamov-came-up-big-when-ny-islanders-needed-him",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
       "id": "3D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "SAFETY",
-      "clue": "Pro Bowl position of the Lion hurt in a Monday night collision",
-      "topic": "sports",
+      "col": 9,
+      "answer": "SANTA",
+      "clue": "Jolly visitor who stopped by the animal shelter reading event",
+      "hint": "Man in red who brings gifts on Christmas Eve",
+      "topic": "entertainment",
       "source": {
-        "title": "Lions get major update on injured safety Brian Branch",
-        "url": "https://www.newsweek.com/sports/nfl/lions-get-major-update-on-injured-safety-brian-branch-12890636",
+        "title": "Tails of Christmas: readers, Santa and five adoptions",
+        "url": "https://www.covnews.com/news/tails-of-christmas-readers-santa-and-five-adoptions/article_17e12b83-cb08-4b7a-962c-d7a752ede68e.html",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 1,
-      "col": 8,
-      "answer": "BACKROOMS",
-      "clue": "A24 film directed by Kane Parsons about endless rooms",
-      "topic": "entertainment",
-      "source": {
-        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
-        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 5,
+      "row": 2,
       "col": 2,
-      "answer": "SENATORS",
-      "clue": "Ottawa team tied for the Atlantic Division lead at 51 points",
+      "answer": "BRUINS",
+      "clue": "Boston hockey team that beat the Islanders 5-2 at TD Garden",
+      "hint": "Boston NHL team with a bear mascot",
       "topic": "sports",
       "source": {
         "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
@@ -98,30 +74,62 @@
       }
     },
     {
+      "id": "5A",
+      "direction": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "HULA",
+      "clue": "Bowl game invitation accepted by the All-American tackle",
+      "hint": "Annual all-star football game in Hawaii",
+      "topic": "sports",
+      "source": {
+        "title": "APSU Football's Joshua Sales Jr. Named AFCA First-Team All-American",
+        "url": "https://www.clarksvilleonline.com/2026/12/29/apsu-footballs-joshua-sales-jr-named-afca-first-team-all-american/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
       "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "POE",
-      "clue": "Technology used by the new mount to send power through network cable",
-      "topic": "current_affairs",
+      "row": 4,
+      "col": 1,
+      "answer": "RUSHING",
+      "clue": "Offense ranked third in the league that the left tackle helped pave",
+      "hint": "Running the ball forward on the ground",
+      "topic": "sports",
       "source": {
-        "title": "Apple HomeView Gets a New Ethernet Wall Mount on January 15",
-        "url": "https://www.analyticsinsight.net/news/apple-homeview-gets-a-new-ethernet-wall-mount-on-january-15",
+        "title": "APSU Football's Joshua Sales Jr. Named AFCA First-Team All-American",
+        "url": "https://www.clarksvilleonline.com/2026/12/29/apsu-footballs-joshua-sales-jr-named-afca-first-team-all-american/",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "EMMY",
-      "clue": "Award that Widow's Bay won for outstanding comedy series",
-      "topic": "entertainment",
+      "row": 6,
+      "col": 1,
+      "answer": "ENGINEER",
+      "clue": "TCL expert who confirmed OLED TV plans to Japanese media",
+      "hint": "A person who designs and builds technical products",
+      "topic": "current_affairs",
       "source": {
-        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
-        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
+        "title": "'Please look forward to it': TCL display engineers say the company is finally planning to launch OLED TVs -- but it may not be soon",
+        "url": "https://www.techradar.com/televisions/please-look-forward-to-it-tcl-display-engineers-say-the-company-is-finally-planning-to-launch-oled-tvs-but-it-may-not-be-soon",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "SURVEY",
+      "clue": "Online form for residents to share budget feedback",
+      "hint": "A set of questions to gather opinions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "City of Vernon asking for input into 2027 budget and financial plan",
+        "url": "https://www.castanetkamloops.net/news/Vernon/642497/City-of-Vernon-asking-for-input-into-2027-budget-and-financial-plan",
         "published_date": "2026-12-30"
       }
     }
@@ -131,36 +139,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "BRUINS"
-        },
-        {
           "word": "1D",
-          "guess": "BOAT"
+          "guess": "ALZHEIMER"
         },
         {
           "word": "2D",
-          "guess": "ISLANDERS"
+          "guess": "CHANNEL"
         },
         {
           "word": "3D",
-          "guess": "SAFETY"
+          "guess": "SANTA"
         },
         {
           "word": "4D",
-          "guess": "THEEND"
+          "guess": "BRUINS"
         },
         {
           "word": "5A",
-          "guess": "SENATORS"
+          "guess": "HULA"
         },
         {
           "word": "6A",
-          "guess": "POE"
+          "guess": "RUSHING"
         },
         {
           "word": "7A",
-          "guess": "EMMY"
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "SURVEY"
         }
       ],
       "gave_up": false,
@@ -170,79 +178,79 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "BRUINS"
-        },
-        {
           "word": "1D",
-          "guess": "BOAT"
+          "guess": "ALZHEIMER"
         },
         {
           "word": "2D",
-          "guess": "ISLANDERS"
+          "guess": "CHANNEL"
         },
         {
           "word": "3D",
-          "guess": "SACKER"
+          "guess": "SANTA"
         },
         {
           "word": "4D",
-          "guess": "BACKROOMS"
+          "guess": "BRUINS"
         },
         {
           "word": "5A",
-          "guess": "SENATORS"
+          "guess": ""
         },
         {
           "word": "6A",
-          "guess": "POE"
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "EMMY"
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "SURVEY"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "BRUINS"
-        },
-        {
           "word": "1D",
-          "guess": "BOAT"
+          "guess": "ALZHEIMER"
         },
         {
           "word": "2D",
-          "guess": "ISLANDERS"
+          "guess": "CHANNEL"
         },
         {
           "word": "3D",
-          "guess": "SAFETY"
+          "guess": "SANTA"
         },
         {
           "word": "4D",
-          "guess": "ENDLESS"
+          "guess": "BRUINS"
         },
         {
           "word": "5A",
-          "guess": "SENATORS"
+          "guess": ""
         },
         {
           "word": "6A",
-          "guess": "POE"
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "KUNIHIRO"
+        },
+        {
+          "word": "8A",
+          "guess": "SURVEY"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     }
   ]
 }

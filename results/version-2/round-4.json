@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-29",
+  "grid": [
+    "ABUJA####",
+    "#A###A###",
+    "#BRIDGE##",
+    "#Y###A#C#",
+    "##BORDER#",
+    "###N#I#A#",
+    "###C#RUN#",
+    "###F###E#",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "ABUJA",
+      "clue": "Federal capital where president returned",
+      "topic": "current_affairs",
+      "source": {
+        "title": "JUST IN: Tinubu Returns To Abuja [VIDEO]",
+        "url": "https://www.thetimes.com.ng/2026/12/just-in-tinubu-returns-to-abuja-video/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BABY",
+      "clue": "Hilary Swank's new arrival on Christmas Day",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Best Christmas gift ever': Hilary Swank gives birth to third child",
+        "url": "https://www.boston25news.com/news/trending/best-christmas-gift-ever-hilary-swank-gives-birth-third-child/33XHHZZ4OZHK7N3BZDMOS4QQZA/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "AGADIR",
+      "clue": "Moroccan city datelined in the railway story",
+      "topic": "sports",
+      "source": {
+        "title": "Spain's CAF Expands Morocco Rail Deal With 7 Additional Intercity Trains",
+        "url": "https://www.moroccoworldnews.com/2026/12/353365/spains-caf-expands-morocco-rail-deal-with-7-additional-intercity-trains/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "BRIDGE",
+      "clue": "E.J. Grizzaffi structure built across the Atchafalaya River",
+      "topic": "entertainment",
+      "source": {
+        "title": "Making way for the bridge: What was lost to progress",
+        "url": "https://www.stmarynow.com/news-local/making-way-bridge-what-was-lost-progress",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "CRANE",
+      "clue": "Mobile self-erecting tower product made by Spierings",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Spierings adds to sales team",
+        "url": "https://vertikal.net/en/news/story/49933/spierings-adds-to-sales-team",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "BORDER",
+      "clue": "Benapole-Petrapole crossing where standoff occurred",
+      "topic": "current_affairs",
+      "source": {
+        "title": "A reignited political storm",
+        "url": "https://tob.news/a-reignited-political-storm/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "ONCF",
+      "clue": "Moroccan railway operator buying new fleet",
+      "topic": "sports",
+      "source": {
+        "title": "Spain's CAF Expands Morocco Rail Deal With 7 Additional Intercity Trains",
+        "url": "https://www.moroccoworldnews.com/2026/12/353365/spains-caf-expands-morocco-rail-deal-with-7-additional-intercity-trains/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "RUN",
+      "clue": "Activity that starts each meetup in the comedy series",
+      "topic": "entertainment",
+      "source": {
+        "title": "Race Ventura sets January 2027 launch for 18-episode season",
+        "url": "https://www.affinitygrouppublishing.com/agp-article/965492067-race-ventura-sets-january-2027-launch-for-18-episode-season",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "RABAT"
+        },
+        {
+          "word": "2D",
+          "guess": "PINK"
+        },
+        {
+          "word": "3D",
+          "guess": "AGADIR"
+        },
+        {
+          "word": "4A",
+          "guess": "BRIDGE"
+        },
+        {
+          "word": "5D",
+          "guess": "TOWER"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7D",
+          "guess": "ONCF"
+        },
+        {
+          "word": "8A",
+          "guess": "RUN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ABUJA"
+        },
+        {
+          "word": "2D",
+          "guess": "BABY"
+        },
+        {
+          "word": "3D",
+          "guess": "TANGER"
+        },
+        {
+          "word": "4A",
+          "guess": "BRIDGE"
+        },
+        {
+          "word": "5D",
+          "guess": "SPIRE"
+        },
+        {
+          "word": "6A",
+          "guess": "BENAPO"
+        },
+        {
+          "word": "7D",
+          "guess": "ONCF"
+        },
+        {
+          "word": "8A",
+          "guess": "RUN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ABUJA"
+        },
+        {
+          "word": "2D",
+          "guess": "BABY"
+        },
+        {
+          "word": "3D",
+          "guess": "TETOUAN"
+        },
+        {
+          "word": "4A",
+          "guess": "BASINS"
+        },
+        {
+          "word": "5D",
+          "guess": "TOWER"
+        },
+        {
+          "word": "6A",
+          "guess": "BENAPO"
+        },
+        {
+          "word": "7D",
+          "guess": "ONCF"
+        },
+        {
+          "word": "8A",
+          "guess": "ICE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

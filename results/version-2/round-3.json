@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "##PARENT#",
+    "###N#####",
+    "###W#####",
+    "#DIASPORA",
+    "#E#R####Z",
+    "#P####S#E",
+    "SUBMARINE",
+    "#T####L#Z",
+    "DYCE##O##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "PARENT",
+      "clue": "Role that July people are a natural fit for",
+      "topic": "entertainment",
+      "source": {
+        "title": "3 Birth Months Who Make The Best Parents",
+        "url": "https://collective.world/3-birth-months-who-make-the-best-parents/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ANWAR",
+      "clue": "Prime Minister who advised accepting Zahid's resignation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Zahid's move to pre-empt proper channels could trigger further political turmoil, says analyst",
+        "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/28/zahid-s-move-to-pre-empt-proper-channels-could-trigger-further-political-turmoil-says-analyst",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "DIASPORA",
+      "clue": "Global community AIFF wanted to tap for talent",
+      "topic": "sports",
+      "source": {
+        "title": "No OCI, PIO Players for the Indian Football Team as Government Retains Citizens-Only Policy",
+        "url": "https://technosports.co.in/oci-pio-players-policy-indian-football-team/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "DEPUTY",
+      "clue": "Zahid resumed his duties as this minister after meeting the Agong",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Zahid's move to pre-empt proper channels could trigger further political turmoil, says analyst",
+        "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/28/zahid-s-move-to-pre-empt-proper-channels-could-trigger-further-political-turmoil-says-analyst",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "AZEEZ",
+      "clue": "Pulled a goal back with a long-range strike",
+      "topic": "sports",
+      "source": {
+        "title": "Carlisle's winning run ended by Hartlepool",
+        "url": "https://www.shropshirestar.com/uk-sports/carlisles-winning-run-ended-by-hartlepool-9529445",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "SILO",
+      "clue": "Rebecca Ferguson sci-fi series also on Apple TV",
+      "topic": "entertainment",
+      "source": {
+        "title": "Tom Hanks' (Very) Dystopian Sci-Fi Thriller Is a Massive Hit 5 Years Later",
+        "url": "https://collider.com/tom-hanks-sci-fi-movie-finch-streaming-success-apple-tv-2026/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "SUBMARINE",
+      "clue": "Seoul has begun work on this nuclear-powered vessel",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Seoul begins work on nuclear-powered submarine",
+        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/28/seoul-begins-work-on-nuclear-powered-submarine",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DYCE",
+      "clue": "Aldershot player sent off for wiping out Kendall",
+      "topic": "sports",
+      "source": {
+        "title": "Razzaq Coleman De-Graft produces quickfire hat-trick as Worthing beat Aldershot",
+        "url": "https://www.shropshirestar.com/uk-sports/razzaq-coleman-de-graft-produces-quickfire-hat-trick-as-worthing-beat-aldershot-9529444",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "COACH"
+        },
+        {
+          "word": "2D",
+          "guess": "ANWAR"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "AEZEE"
+        },
+        {
+          "word": "4D",
+          "guess": "AZEEZ"
+        },
+        {
+          "word": "5D",
+          "guess": "MIDN"
+        },
+        {
+          "word": "6A",
+          "guess": "SUBMARINE"
+        },
+        {
+          "word": "7A",
+          "guess": "DYCE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PARENT"
+        },
+        {
+          "word": "2D",
+          "guess": "ANWAR"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "\"\""
+        },
+        {
+          "word": "5D",
+          "guess": "SILO"
+        },
+        {
+          "word": "6A",
+          "guess": "SUBMARINE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "BELL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "ANWAR"
+        },
+        {
+          "word": "3A",
+          "guess": "U-23"
+        },
+        {
+          "word": "3D",
+          "guess": "DEPUTY"
+        },
+        {
+          "word": "4D",
+          "guess": "EQUAL"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "SUBMARINE"
+        },
+        {
+          "word": "7A",
+          "guess": "KYLE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

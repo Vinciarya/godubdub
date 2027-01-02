@@ -5,71 +5,63 @@
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
 | sports fan | 4.0 | 6 | no |
-| entertainment fan | 4.0 | 4 | no |
-| current affairs fan | 4.0 | 7 | no |
+| entertainment fan | 4.0 | 6 | no |
+| current affairs fan | 4.0 | 5 | no |
 
-What changed: Estimated solve rates: clues from the fan's own topic went from 50% to 69%; other clues that the headline tester solved went from 50% to 61%; other clues that the headline tester missed went from 50% to 50%.
+What changed: Estimated solve rates: clues from the fan's own topic went from 50% to 69%; other clues that the headline tester solved went from 50% to 70%; other clues that the headline tester missed went from 50% to 33%.
 
 ## Round 2, news of 2026-12-27
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 5.1 | 7 | no |
-| entertainment fan | 5.0 | 7 | no |
-| current affairs fan | 4.9 | 7 | no |
+| sports fan | 5.2 | 6 | no |
+| entertainment fan | 5.2 | 5 | no |
+| current affairs fan | 4.8 | 7 | no |
 
-What changed: Estimated solve rates: clues from the fan's own topic went from 69% to 79%; other clues that the headline tester solved went from 61% to 72%; other clues that the headline tester missed went from 50% to 50%.
+What changed: Estimated solve rates: clues from the fan's own topic went from 69% to 75%; other clues that the headline tester solved went from 70% to 72%; other clues that the headline tester missed went from 33% to 38%.
 
 ## Round 3, news of 2026-12-28
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 6.0 | 4 | no |
-| entertainment fan | 5.5 | 4 | no |
-| current affairs fan | 5.5 | 3 | no |
+| sports fan | 5.5 | 0 | yes |
+| entertainment fan | 5.5 | 5 | no |
+| current affairs fan | 5.1 | 3 | no |
 
-What changed: Estimated solve rates: clues from the fan's own topic went from 79% to 81%; other clues that the headline tester solved went from 72% to 61%; other clues that the headline tester missed went from 50% to 40%.
+What changed: Estimated solve rates: clues from the fan's own topic went from 75% to 77%; other clues that the headline tester solved went from 72% to 63%; other clues that the headline tester missed went from 38% to 30%.
 
 ## Round 4, news of 2026-12-29
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 5.1 | 4 | no |
-| entertainment fan | 5.1 | 5 | no |
-| current affairs fan | 5.3 | 3 | no |
+| sports fan | 5.5 | 7 | no |
+| entertainment fan | 5.0 | 7 | no |
+| current affairs fan | 5.1 | 5 | no |
 
-What changed: Estimated solve rates: clues from the fan's own topic went from 81% to 80%; other clues that the headline tester solved went from 61% to 59%; other clues that the headline tester missed went from 40% to 33%.
+What changed: Estimated solve rates: clues from the fan's own topic went from 77% to 82%; other clues that the headline tester solved went from 63% to 65%; other clues that the headline tester missed went from 30% to 32%.
 
 ## Round 5, news of 2026-12-30
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 5.3 | 7 | no |
-| entertainment fan | 4.9 | 7 | no |
-| current affairs fan | 5.1 | 6 | no |
+| sports fan | 5.7 | 7 | no |
+| entertainment fan | 5.1 | 5 | no |
+| current affairs fan | 5.5 | 5 | no |
 
-What changed: Estimated solve rates: clues from the fan's own topic went from 80% to 83%; other clues that the headline tester solved went from 59% to 61%; other clues that the headline tester missed went from 33% to 38%.
+What changed: Estimated solve rates: clues from the fan's own topic went from 82% to 83%; other clues that the headline tester solved went from 65% to 67%; other clues that the headline tester missed went from 32% to 29%.
 
-## Final puzzle 1, news of 2026-12-19
-
-| Persona | Predicted | Solved | Gave up |
-|---|---|---|---|
-| sports fan | 4.0 | 4 | no |
-| entertainment fan | 4.9 | 5 | no |
-| current affairs fan | 4.0 | 3 | no |
-
-## Final puzzle 2, news of 2026-12-20
+## Final puzzle 1, news of 2026-12-31
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 4.9 | 4 | no |
-| entertainment fan | 4.9 | 2 | no |
-| current affairs fan | 5.8 | 4 | no |
+| sports fan | 5.5 | 0 | yes |
+| entertainment fan | 5.6 | 7 | no |
+| current affairs fan | 5.4 | 8 | no |
 
-## Final puzzle 3, news of 2026-12-31
+## Final puzzle 2, news of 2027-01-01
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
-| sports fan | 5.4 | 5 | no |
-| entertainment fan | 5.1 | 6 | no |
-| current affairs fan | 5.1 | 5 | no |
+| sports fan | 5.8 | 7 | no |
+| entertainment fan | 5.4 | 7 | no |
+| current affairs fan | 5.3 | 4 | no |
