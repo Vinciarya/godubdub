@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>News Crossword</title>
+    <meta name="description" content="A 9 by 9 crossword made from one day of news." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>News Crossword</h1>
+
+      <div class="device" id="device" data-state="empty">
+        <div class="plate">
+          <span class="screw"></span><span class="screw"></span><span class="screw"></span><span class="screw"></span>
+          <p class="side-text">Eight words from one day of news</p>
+          <p class="side-text">Can you beat the three fans?</p>
+
+          <div class="letters" id="letters" role="group" aria-label="Crossword grid">
+            <p class="loading">The puzzle did not load. Open this page through the local server, as the README shows.</p>
+          </div>
+
+          <div class="panel">
+            <button class="knob" id="knob" aria-label="Change the puzzle. Your letters are kept."><span></span></button>
+            <button class="joystick" id="joystick" tabindex="-1" aria-label="Move around the grid. Push any side, or use the arrow keys."><span></span></button>
+
+            <div class="controls">
+              <button class="key" id="show" aria-label="Show the correct letter in this cell.">
+                <span class="cap"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6z" /></svg></span>
+              </button>
+              <button class="key" id="check" aria-label="Check your letters. Wrong ones turn pink. You can also press Enter.">
+                <span class="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 3 3 5-6.5" /></svg></span>
+              </button>
+              <button class="key" id="clear" aria-label="Clear this word. Solved words stay.">
+                <span class="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6m0-6-6 6" /></svg></span>
+              </button>
+              <button class="key" id="turn" aria-label="Switch between across and down. You can also press Space.">
+                <span class="cap"><svg viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M7 7v13m-4-4 4 4 4-4" /></svg></span>
+              </button>
+              <button class="key wide" id="read" aria-label="News: read the stories behind this puzzle.">
+                <span class="cap"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" /></svg>News</span>
+              </button>
+              <button class="key wide" id="hint" aria-label="Hint: first an easier clue, then the first letter, then a link to the story.">
+                <span class="cap"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.7-1 1.2-1 2H9c0-.8-.2-1.3-1-2z" /></svg>Hint <small id="hint-count"></small></span>
+              </button>
+            </div>
+
+            <button class="key clue" id="next-clue" aria-label="Go to the next clue.">
+              <span class="cap">
+                <small id="clue-title"></small>
+                <span id="clue-text"></span>
+                <small id="clue-hint"></small>
+              </span>
+            </button>
+            <a class="story-link" id="story-link" target="_blank" rel="noopener noreferrer" hidden>Read this story ↗</a>
+
+            <div class="bottom-row">
+              <button class="sound" id="sound" aria-label="Turn key sounds on or off." aria-pressed="true">
+                <span><svg viewBox="0 0 24 24">
+                  <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" />
+                  <path class="waves" d="M15 9a4 4 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11" />
+                  <path class="cross" d="m15.5 9.5 5 5m0-5-5 5" />
+                </svg></span>
+              </button>
+              <time id="news-date"></time>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="pills" id="pills">
+        <li data-state="empty">not started <b></b></li>
+        <li data-state="selected">this word <b></b></li>
+        <li data-state="started">partly filled <b></b></li>
+        <li data-state="solved">solved <b></b></li>
+        <li data-state="wrong">wrong <b></b></li>
+      </ul>
+
+      <section class="clue-list" id="clue-list">
+        <h2>Across</h2>
+        <h2>Down</h2>
+        <ul id="across"></ul>
+        <ul id="down"></ul>
+      </section>
+    </main>
+
+    <dialog id="news" aria-labelledby="news-title" closedby="any">
+      <form id="news-form" method="dialog">
+        <h2 id="news-title">Read the news first</h2>
+        <p>The AI fans read before they play: full stories on their own topic, and only headlines for the rest. Play like one of them, or read everything.</p>
+        <fieldset>
+          <legend>What do you want to read?</legend>
+          <label><input type="radio" name="topic" value="sports" checked autofocus />Sports</label>
+          <label><input type="radio" name="topic" value="entertainment" />Entertainment</label>
+          <label><input type="radio" name="topic" value="current_affairs" />Current affairs</label>
+          <label><input type="radio" name="topic" value="everything" />Everything</label>
+        </fieldset>
+        <section id="full-stories">
+          <h3>Read the full story</h3>
+          <ul></ul>
+        </section>
+        <section id="headlines">
+          <h3>Headlines only, like the AI fan</h3>
+          <ul></ul>
+        </section>
+        <button class="start">Start playing</button>
+      </form>
+    </dialog>
+  </body>
+</html>
