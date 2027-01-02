@@ -2,6 +2,8 @@
 
 **[Play the final puzzles in your browser](https://vinciarya.github.io/godubdub/game/)**
 
+[![The crossword game: a grid of white keys, a clue panel and the News and Hint keys](images/game.jpg)](https://vinciarya.github.io/godubdub/game/)
+
 This program makes a crossword from one day's news and learns from how it is played. Each
 puzzle is a 9x9 grid with exactly 8 connected words. The clues come from that day's articles.
 A day runs by UTC time, so a link can show the date of the next or previous day.
