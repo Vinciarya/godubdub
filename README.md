@@ -101,6 +101,12 @@ The report shows how far the scores are from the target for each memory and each
 from the evaluation reaches the creator. It needs about 30 creator requests and up to about 1,000
 player requests. If it stops, run it again and it continues.
 
+![Line chart: both versions get closer to the target with more learning rounds](images/learning.svg)
+
+Learning helped in both versions. After 5 rounds, version 2 was 0.40 words from the target and the
+current version is 0.81. The current version started further away, at 1.81 words against 0.93. The
+numbers come from `results/version-2/evaluation.md` and `results/evaluation.md`.
+
 `results/version-1/` holds the results of our first scoreboard. It used the topic and whether the
 answer was in a headline, and it did not improve. That is why we changed it.
 
