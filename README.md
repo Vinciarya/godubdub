@@ -1,5 +1,7 @@
 # Crossword engine
 
+**[Play the final puzzles in your browser](https://vinciarya.github.io/godubdub/game/)**
+
 This program makes a crossword from one day's news and learns from how it is played. Each
 puzzle is a 9x9 grid with exactly 8 connected words. The clues come from that day's articles.
 A day runs by UTC time, so a link can show the date of the next or previous day.
@@ -118,7 +120,8 @@ the new rules on the news of 21 to 24 December, which are also test days.
 
 ## Play the final puzzles
 
-This is an extra. It opens the 3 final puzzles as a game in your browser:
+This is an extra. Play the 3 final puzzles [online](https://vinciarya.github.io/godubdub/game/), or
+open them from your own copy:
 
 ```
 uv run run.py play
