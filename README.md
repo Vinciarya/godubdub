@@ -73,7 +73,7 @@ Run the commands in this order.
 | Command | What it does | What it writes |
 |---|---|---|
 | `uv run --env-file .env run.py learn` | Plays the 5 learning rounds on the news of 26 to 30 December 2026 | `results/round-1.json` to `round-5.json` and `results/improvement_log.md` |
-| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 31 December 2026, 1 January and 2 January 2027 | `results/final-1.json` to `final-3.json`, and adds them to the log |
+| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 20 December, 31 December and 1 January | `results/final-1.json` to `final-3.json`, and adds them to the log |
 | `uv run --env-file .env run.py evaluate` | Tests whether the creator improved, on 6 other days | `results/evaluation.md` |
 
 The program also saves articles and progress in `data/`, which Git ignores. If a run stops,

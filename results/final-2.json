@@ -1,136 +1,136 @@
 {
   "puzzle_id": "final-2",
-  "news_date": "2027-01-01",
+  "news_date": "2026-12-31",
   "grid": [
-    "####TIMES",
-    "#B#P####A",
-    "CUBA####T",
-    "#R#S#BAKE",
-    "#G#S####L",
-    "#E#PORTAL",
-    "#R#O####I",
-    "###REBOOT",
-    "###T####E"
+    "##W#YACHT",
+    "L#O###O##",
+    "I#O#B#M#E",
+    "BELGIUM#N",
+    "R###K#U#G",
+    "A###I#N#A",
+    "R#RUNNING",
+    "Y###I#T#E",
+    "######Y#D"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "TIMES",
-      "clue": "New York square where the ball drops at midnight",
-      "hint": "Public plaza in Manhattan",
-      "topic": "entertainment",
+      "col": 3,
+      "answer": "WOOL",
+      "clue": "Farm product with rising prices for Northern Ireland sheep farmers",
+      "hint": "Soft fiber from sheep used for clothing",
+      "topic": "current_affairs",
       "source": {
-        "title": "How to watch Dick Clark's New Year's Rockin' Eve 2027: Live stream, TV channel, performers, start time",
-        "url": "https://www.thebiglead.com/how-to-watch-dick-clarks-new-years-rockin-eve-2027/",
-        "published_date": "2027-01-01"
+        "title": "Farmgate wool returns set to increase for sheep farmers in 2027",
+        "url": "https://www.agriland.ie/farming-news/farmgate-wool-returns-set-to-increase-for-sheep-farmers-in-2027/",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
+      "id": "2A",
+      "direction": "across",
       "row": 1,
-      "col": 9,
-      "answer": "SATELLITE",
-      "clue": "Imagery source used in flight simulator for terrain",
-      "hint": "Object orbiting Earth taking pictures",
-      "topic": "current_affairs",
+      "col": 5,
+      "answer": "YACHT",
+      "clue": "Boat where photographers captured the couple kissing",
+      "hint": "Large private boat for pleasure trips",
+      "topic": "entertainment",
       "source": {
-        "title": "New Free Flight Simulator Released",
-        "url": "https://generalaviationnews.com/2026/12/31/new-free-flight-simulator-released/",
-        "published_date": "2027-01-01"
+        "title": "Katy Perry, Justin Trudeau 'could get engaged soon'",
+        "url": "https://tob.news/katy-perry-justin-trudeau-could-get-engaged-soon/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "BURGER",
-      "clue": "Food Hagrid pretends to eat at Wimpy restaurant",
-      "hint": "Sandwich with a meat patty in a bun",
-      "topic": "entertainment",
+      "row": 1,
+      "col": 7,
+      "answer": "COMMUNITY",
+      "clue": "Local area where city councils and school boards make decisions",
+      "hint": "Group of people living in the same area",
+      "topic": "current_affairs",
       "source": {
-        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
-        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
-        "published_date": "2027-01-01"
+        "title": "Opinion: Practice citizenship a little more intentionally in the New Year",
+        "url": "https://www.postregister.com/opinion/columnists/opinion-practice-citizenship-a-little-more-intentionally-in-the-new-year/article_bc10b12f-c40b-4e1c-8f99-c9544153f858.html",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 2,
-      "col": 4,
-      "answer": "PASSPORT",
-      "clue": "Almost one million Irish books and cards issued in 2026",
-      "hint": "Official document for international travel",
-      "topic": "sports",
-      "source": {
-        "title": "Almost 1m Irish passports issued in 2026",
-        "url": "https://www.rte.ie/news/2027/0101/1604438-one-million-passports-issued-ireland/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 3,
       "col": 1,
-      "answer": "CUBA",
-      "clue": "Communist nation whose government ties are under review",
-      "hint": "Caribbean island country near Florida",
-      "topic": "current_affairs",
+      "answer": "LIBRARY",
+      "clue": "Public building hosting the SPCA cat adoption event",
+      "hint": "Building full of books to borrow",
+      "topic": "entertainment",
       "source": {
-        "title": "Trump Directs Attorney General Todd Blanche to Target Potential Cuban Regime Ties Under McCarthy-Era Law, Per Memorandum",
-        "url": "https://radaronline.com/p/donald-trump-directs-attorney-general-todd-blanche-target-potential-cuban-regime-ties-mccarthy-era-law/",
-        "published_date": "2027-01-01"
+        "title": "Penticton SPCA hosting Cat Caf\u00e9 adoption event at public library",
+        "url": "https://www.castanetkamloops.net/news/Penticton/642571/Penticton-SPCA-hosting-Cat-Caf-adoption-event-at-public-library",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "6A",
-      "direction": "across",
-      "row": 4,
-      "col": 6,
-      "answer": "BAKE",
-      "clue": "Sale held ahead of the showcase to raise money",
-      "hint": "Event selling homemade cookies and cakes",
-      "topic": "sports",
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "BIKINI",
+      "clue": "Tiny taupe swimsuit Cindy Prado wore poolside",
+      "hint": "Two-piece swimwear for women",
+      "topic": "entertainment",
       "source": {
-        "title": "Saanich student turns capstone project into youth sports fundraiser - Peninsula News Review",
-        "url": "https://peninsulanewsreview.com/2026/12/31/saanich-student-turns-capstone-project-into-youth-sports-fundraiser/",
-        "published_date": "2027-01-01"
+        "title": "Cindy Prado's 'Dream Body' In Tiny Bikini Leaves Fans 'Gasping'",
+        "url": "https://theblast.com/908068/cindy-prados-dream-body-in-tiny-bikini-leaves-fans-gasping/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "ENGAGED",
+      "clue": "Katy Perry and Justin Trudeau may do this soon",
+      "hint": "Agree to marry each other",
+      "topic": "entertainment",
+      "source": {
+        "title": "Katy Perry, Justin Trudeau 'could get engaged soon'",
+        "url": "https://tob.news/katy-perry-justin-trudeau-could-get-engaged-soon/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "PORTAL",
-      "clue": "Transfer system Jayvin James plans to enter after one season",
-      "hint": "NCAA database for athletes changing schools",
-      "topic": "sports",
+      "row": 4,
+      "col": 1,
+      "answer": "BELGIUM",
+      "clue": "Home country of former Prime Minister Yves Leterme",
+      "hint": "European country known for chocolate and waffles",
+      "topic": "current_affairs",
       "source": {
-        "title": "Alabama Suffers Significant Offensive Line Loss to Transfer Portal",
-        "url": "https://heavy.com/sports/college-football/alabama-crimson-tide/alabama-football-jayvin-james-transfer-portal/",
-        "published_date": "2027-01-01"
+        "title": "Former Belgian PM Yves Leterme Launches European Diplomacy Summit 2027 In Geneva, Invites Young Leaders To Brussels",
+        "url": "https://www.scoop.co.nz/stories/WO2612/S00277/former-belgian-pm-yves-leterme-launches-european-diplomacy-summit-2027-in-geneva-invites-young-leaders-to-brussels.htm",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "REBOOT",
-      "clue": "New TV version of the Harry Potter series",
-      "hint": "Fresh start for an old franchise",
-      "topic": "entertainment",
+      "row": 7,
+      "col": 3,
+      "answer": "RUNNING",
+      "clue": "Type of back Chuba Hubbard plays for the Panthers",
+      "hint": "Moving fast on foot as a sport or exercise",
+      "topic": "sports",
       "source": {
-        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
-        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
-        "published_date": "2027-01-01"
+        "title": "Panthers' Jonathon Brooks is appalled at Bryce Young, Chuba Hubbard's Pro Bowl snubs",
+        "url": "https://clutchpoints.com/nfl/carolina-panthers/panthers-news-jonathon-brooks-appalled-bryce-young-chuba-hubbard-pro-bowl-snubs",
+        "published_date": "2026-12-31"
       }
     }
   ],
@@ -139,75 +139,55 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "TIMES"
+          "word": "1D",
+          "guess": "LAMB"
         },
         {
-          "word": "2D",
-          "guess": "SATELLITE"
+          "word": "2A",
+          "guess": ""
         },
         {
           "word": "3D",
-          "guess": "BURGER"
-        },
-        {
-          "word": "4D",
-          "guess": "PASSPORT"
-        },
-        {
-          "word": "5A",
-          "guess": "CUBA"
-        },
-        {
-          "word": "6A",
-          "guess": "BAKE"
-        },
-        {
-          "word": "7A",
-          "guess": "PORTAL"
-        },
-        {
-          "word": "8A",
-          "guess": "ROCKET"
+          "guess": "MUNICIPAL"
         }
       ],
-      "gave_up": false,
-      "words_solved": 7
+      "gave_up": true,
+      "words_solved": 0
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "TIMES"
+          "word": "1D",
+          "guess": "WOOL"
         },
         {
-          "word": "2D",
-          "guess": "SATELLITE"
+          "word": "2A",
+          "guess": "YACHT"
         },
         {
           "word": "3D",
-          "guess": "BURGER"
+          "guess": "COUNCILOR"
         },
         {
           "word": "4D",
-          "guess": "PASSPORT"
+          "guess": "LIBRARY"
         },
         {
-          "word": "5A",
-          "guess": "CUBA"
+          "word": "5D",
+          "guess": "BIKINI"
         },
         {
-          "word": "6A",
-          "guess": "SALE"
+          "word": "6D",
+          "guess": "ENGAGED"
         },
         {
           "word": "7A",
-          "guess": "PORTAL"
+          "guess": "BELGIUM"
         },
         {
           "word": "8A",
-          "guess": "REBOOT"
+          "guess": "RUNNING"
         }
       ],
       "gave_up": false,
@@ -217,40 +197,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "TIMES"
+          "word": "1D",
+          "guess": "WOOL"
         },
         {
-          "word": "2D",
-          "guess": "SATELLITE"
+          "word": "2A",
+          "guess": "YACHT"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "COMMUNITY"
         },
         {
           "word": "4D",
-          "guess": "PASSPORT"
+          "guess": "LIBRARY"
         },
         {
-          "word": "5A",
-          "guess": "CUBA"
+          "word": "5D",
+          "guess": "BIKINI"
         },
         {
-          "word": "6A",
-          "guess": "???"
+          "word": "6D",
+          "guess": "ENGAGED"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "BELGIUM"
         },
         {
           "word": "8A",
-          "guess": "RINGST"
+          "guess": "RUNNING"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 8
     }
   ]
 }
