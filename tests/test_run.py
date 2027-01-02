@@ -60,7 +60,7 @@ def test_final_names_each_day_that_is_not_over(
     assert main(["final"], SETTINGS, tmp_path) == 0
 
     shown = capsys.readouterr().out
-    assert shown == "2026-12-31 is not over yet. Run final again later to make its puzzle\n"
+    assert shown == f"{FINAL_DATES[-1]} is not over yet. Run final again later to make its puzzle\n"
 
 
 def test_a_stop_by_the_user_is_one_line(

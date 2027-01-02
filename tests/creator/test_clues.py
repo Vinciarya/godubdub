@@ -27,13 +27,13 @@ BAND = an_article(
     text="The band played a surprise set.",
 )
 NEWS = DailyNews(news_date=NEWS_DATE, articles=(PARK, BAND))
-WITHOUT_A_NAME_MARK = {"article": 1, "answer": "POND", "clue": "Water"}
+WITHOUT_A_NAME_MARK = {"article": 1, "answer": "POND", "clue": "Water", "hint": "Wet"}
 
 
 def test_a_reply_becomes_clues_with_their_article() -> None:
     ai = FakeAI(
         written(
-            entry(answer=" pond ", clue=" Where the fish swim "),
+            entry(answer=" pond ", clue=" Where the fish swim ", hint=" A little lake "),
             entry(answer="PARK", is_name=True),
         )
     )
@@ -44,6 +44,7 @@ def test_a_reply_becomes_clues_with_their_article() -> None:
         article=PARK,
         answer="POND",
         text="Where the fish swim",
+        hint="A little lake",
         is_name=False,
     )
     assert park.is_name
@@ -124,6 +125,7 @@ def test_a_bad_clue_does_not_hide_a_good_one_with_the_same_answer() -> None:
         {**WITHOUT_A_NAME_MARK, "is_name": False, "article": "1"},
         {**WITHOUT_A_NAME_MARK, "is_name": False, "answer": None},
         {**WITHOUT_A_NAME_MARK, "is_name": False, "clue": 7},
+        {**WITHOUT_A_NAME_MARK, "is_name": False, "hint": None},
     ],
 )
 def test_an_entry_without_the_exact_fields_is_skipped(bad: object) -> None:
@@ -241,8 +243,27 @@ def test_a_day_or_a_month_is_a_problem(answer: str) -> None:
     assert find_clue_problems(clue) == ["the answer is a day or a month"]
 
 
+@pytest.mark.parametrize(
+    ("text", "problems"),
+    [
+        ("Ask the VIP desk.", ["the answer is an abbreviation"]),
+        ("The VIP desk is for any vip.", []),
+    ],
+)
+def test_an_abbreviation_is_a_problem(text: str, problems: list[str]) -> None:
+    assert find_clue_problems(a_good_clue(article=an_article(text=text), answer="VIP")) == problems
+
+
 def test_an_empty_clue_is_a_problem() -> None:
     assert find_clue_problems(a_good_clue(text="")) == ["the clue is empty"]
+
+
+@pytest.mark.parametrize(
+    ("hint", "problem"),
+    [("", "the hint is empty"), ("Ponds are small", "the hint contains the answer")],
+)
+def test_a_hint_that_is_empty_or_prints_the_answer_is_a_problem(hint: str, problem: str) -> None:
+    assert find_clue_problems(a_good_clue(hint=hint)) == [problem]
 
 
 def test_clues_that_are_solved_blind_with_one_answer_are_kept() -> None:
@@ -362,6 +383,7 @@ def entry(**changes: Any) -> dict[str, Any]:
         "article": 1,
         "answer": "POND",
         "clue": "Small body of water",
+        "hint": "A little lake",
         "is_name": False,
         **changes,
     }
@@ -395,6 +417,7 @@ def a_good_clue(article: Article = PARK, **changes: Any) -> Clue:
         article=article,
         answer="POND",
         text="Small body of water",
+        hint="A little lake",
         is_name=False,
     )
     return replace(clue, **changes)

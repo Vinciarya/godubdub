@@ -2,6 +2,7 @@
 
 This program makes a crossword from one day's news and learns from how it is played. Each
 puzzle is a 9x9 grid with exactly 8 connected words. The clues come from that day's articles.
+A day runs by UTC time, so a link can show the date of the next or previous day.
 
 It has two AI agents. The creator writes and checks the clues, and the program builds the grid
 from them. The player solves the puzzle three times, as three personas:
@@ -72,7 +73,7 @@ Run the commands in this order.
 | Command | What it does | What it writes |
 |---|---|---|
 | `uv run --env-file .env run.py learn` | Plays the 5 learning rounds on the news of 26 to 30 December 2026 | `results/round-1.json` to `round-5.json` and `results/improvement_log.md` |
-| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 19, 20 and 31 December 2026 | `results/final-1.json` to `final-3.json`, and adds them to the log |
+| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 31 December 2026, 1 January and 2 January 2027 | `results/final-1.json` to `final-3.json`, and adds them to the log |
 | `uv run --env-file .env run.py evaluate` | Tests whether the creator improved, on 6 other days | `results/evaluation.md` |
 
 The program also saves articles and progress in `data/`, which Git ignores. If a run stops,
@@ -102,6 +103,12 @@ player requests. If it stops, run it again and it continues.
 
 `results/version-1/` holds the results of our first scoreboard. It used the topic and whether the
 answer was in a headline, and it did not improve. That is why we changed it.
+
+`results/version-2/` holds the results of the second version. Its creator improved, but many
+answers were names or abbreviations, and some clues made no sense without the article. We found
+this by playing the puzzles. So the creator now prefers everyday words, never uses an
+abbreviation, and writes an easy hint with every clue. Only human players see the hints. We tried
+the new rules on the news of 21 to 24 December, which are also test days.
 
 ## Check a puzzle
 

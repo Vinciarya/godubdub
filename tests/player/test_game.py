@@ -267,6 +267,7 @@ def test_what_the_creator_knows_about_a_clue_never_changes_what_the_player_sees(
                     topic=Topic.OTHER,
                     text="Plimsor",
                 ),
+                hint="Plimsor",
                 is_name=True,
                 is_solved_from_headlines=True,
             ),
