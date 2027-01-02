@@ -2,24 +2,25 @@
   "puzzle_id": "round-1",
   "news_date": "2026-12-26",
   "grid": [
-    "#########",
-    "####A####",
-    "AZTECS###",
-    "##H#H####",
-    "F#U#I###S",
-    "E#N#L###E",
-    "MEDAL#KEV",
-    "A#E#E###E",
-    "#FRESHMAN"
+    "#ACHILLES",
+    "##L##A###",
+    "##U##K###",
+    "#ESPRESSO",
+    "V#T##R###",
+    "I#E##SACK",
+    "N#R####A#",
+    "NOSTALGIC",
+    "Y######N#"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
-      "row": 2,
-      "col": 5,
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
       "answer": "ACHILLES",
-      "clue": "Tendon DiVincenzo tore in the postseason",
+      "clue": "Tendon DiVincenzo tore in postseason, missing start of season",
+      "hint": "Heel tendon named for Greek hero's weak spot",
       "topic": "sports",
       "source": {
         "title": "Live: Wolves get Donte DiVincenzo back for first-ever Christmas Day home game",
@@ -28,44 +29,47 @@
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "AZTECS",
-      "clue": "Ancient people who named the plant cuetlaxochitl",
-      "topic": "entertainment",
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "CLUSTERS",
+      "clue": "Groups of farms Jharkhand plans to establish for organic cultivation",
+      "hint": "Groups of similar things close together",
+      "topic": "current_affairs",
       "source": {
-        "title": "Why Do We Have Poinsettias, Candy Canes and Mistletoe at Christmas?",
-        "url": "https://www.clarksvilleonline.com/2026/12/25/why-do-we-have-poinsettias-candy-canes-and-mistletoe-at-christmas/",
+        "title": "Draft policy eyes linking 2 lakh Jharkhand farmers to organic farming by 2031",
+        "url": "https://timesofindia.indiatimes.com/city/ranchi/draft-policy-eyes-linking-2-lakh-jharkhand-farmers-to-organic-farming-by-2031/articleshow/137065243.cms",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 3,
-      "answer": "THUNDER",
-      "clue": "Oklahoma City opponent visiting Target Center Christmas",
+      "row": 1,
+      "col": 6,
+      "answer": "LAKERS",
+      "clue": "Los Angeles basketball team where Don\u010di\u0107 gave gifts",
+      "hint": "NBA team with purple and gold colors",
       "topic": "sports",
       "source": {
-        "title": "Live: Wolves get Donte DiVincenzo back for first-ever Christmas Day home game",
-        "url": "https://www.startribune.com/minnesota-timberwolves-thunder-score-today-nba-christmas-day-results-donte-divincenzo-injury-return/601946208",
+        "title": "Luka Don\u010di\u0107 gives $100 gift cards to 1,700 Crypto.com Arena workers",
+        "url": "https://www.nbclosangeles.com/news/local/luka-doncic-gives-100-gift-cards-to-1700-crypto-com-arena-workers/3986361/",
         "published_date": "2026-12-26"
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "FEMA",
-      "clue": "Act whose guidelines banks must follow for foreign funders",
-      "topic": "current_affairs",
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "ESPRESSO",
+      "clue": "Coffee drink Don\u010di\u0107 bought machines for teammates to make",
+      "hint": "Strong black coffee made by forcing steam through beans",
+      "topic": "sports",
       "source": {
-        "title": "RBI opens door for foreign litigation funders in banks' overseas debt recovery",
-        "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbi-opens-door-for-foreign-litigation-funders-in-banks-overseas-debt-recovery/articleshow/137048248.cms",
+        "title": "Luka Don\u010di\u0107 gives $100 gift cards to 1,700 Crypto.com Arena workers",
+        "url": "https://www.nbclosangeles.com/news/local/luka-doncic-gives-100-gift-cards-to-1700-crypto-com-arena-workers/3986361/",
         "published_date": "2026-12-26"
       }
     },
@@ -73,37 +77,10 @@
       "id": "5D",
       "direction": "down",
       "row": 5,
-      "col": 9,
-      "answer": "SEVEN",
-      "clue": "Number of Deadly Sins in upcoming action-packed story week",
-      "topic": "entertainment",
-      "source": {
-        "title": "Emmerdale officially confirms Cain Dingle's fate after Christmas cliffhanger",
-        "url": "https://www.digitalspy.com/soaps/emmerdale/a74788792/emmerdale-spoilers-cain-fate-christmas-cliffhanger/",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 7,
       "col": 1,
-      "answer": "MEDAL",
-      "clue": "Award Oldfield earned finishing 24th at state meet",
-      "topic": "sports",
-      "source": {
-        "title": "Daily Item Cross-Country All-Stars: Danville young stars named top runners",
-        "url": "https://www.cnhinews.com/pennsylvania/sports/article_73fd8310-ef4b-5758-8ab4-940e6309c30f.html",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 7,
-      "col": 7,
-      "answer": "KEV",
-      "clue": "Man who joins Nicola for dinner alongside his son Lewis",
+      "answer": "VINNY",
+      "clue": "Person whose deadly secret Kev kept after crash killing Jimmy",
+      "hint": "Short for Vincent",
       "topic": "entertainment",
       "source": {
         "title": "Emmerdale lines up devastating Christmas twist for Nicola and Kev",
@@ -112,16 +89,47 @@
       }
     },
     {
-      "id": "8A",
+      "id": "6A",
       "direction": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "FRESHMAN",
-      "clue": "Grade of Danville runner Isabella Gabrielsen",
+      "row": 6,
+      "col": 6,
+      "answer": "SACK",
+      "clue": "Tackling the quarterback behind the line of scrimmage",
+      "hint": "Football term for taking down the passer",
       "topic": "sports",
       "source": {
-        "title": "Daily Item Cross-Country All-Stars: Danville young stars named top runners",
-        "url": "https://www.cnhinews.com/pennsylvania/sports/article_73fd8310-ef4b-5758-8ab4-940e6309c30f.html",
+        "title": "Tytus Howard, Quincy Williams questionable to face Ravens; sack leader Mike Green out for Baltimore",
+        "url": "https://chroniclet.com/news/482600/tytus-howard-quincy-williams-questionable-to-face-ravens-sack-leader-mike-green-out-for-baltimore/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "CAIN",
+      "clue": "Dingle brother who survives Christmas Day hospital cliffhanger",
+      "hint": "Biblical first son of Adam and Eve",
+      "topic": "entertainment",
+      "source": {
+        "title": "Emmerdale officially confirms Cain Dingle's fate after Christmas cliffhanger",
+        "url": "https://www.digitalspy.com/soaps/emmerdale/a74788792/emmerdale-spoilers-cain-fate-christmas-cliffhanger/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "NOSTALGIC",
+      "clue": "Feeling Hamaguchi gets remembering PS3 development process",
+      "hint": "Sentimental longing for the past",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Final Fantasy 7 Revelation's Director Waxes Nostalgic About Working On Final Fantasy 13: 'I Look At It And Think How Good The Real-Time Visuals Are'",
+        "url": "https://kotaku.com/?p=2001013006",
         "published_date": "2026-12-26"
       }
     }
@@ -131,36 +139,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
+          "word": "1A",
           "guess": "ACHILLES"
         },
         {
-          "word": "2A",
-          "guess": "AZTECS"
+          "word": "2D",
+          "guess": "CLUSTERS"
         },
         {
           "word": "3D",
-          "guess": "THUNDER"
+          "guess": "LAKERS"
         },
         {
-          "word": "4D",
-          "guess": "FCPA"
+          "word": "4A",
+          "guess": "ESPRESSO"
         },
         {
           "word": "5D",
-          "guess": "SEVEN"
+          "guess": "KENNY"
         },
         {
           "word": "6A",
-          "guess": ""
+          "guess": "SACK"
         },
         {
-          "word": "7A",
-          "guess": "KEV"
+          "word": "7D",
+          "guess": "CAIN"
         },
         {
           "word": "8A",
-          "guess": "FRESHMAN"
+          "guess": "NOSTALGIA"
         }
       ],
       "gave_up": false,
@@ -170,79 +178,79 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": ""
+          "word": "1A",
+          "guess": "ACHILLES"
         },
         {
-          "word": "2A",
-          "guess": "AZTECS"
+          "word": "2D",
+          "guess": "COOPERAT"
         },
         {
           "word": "3D",
-          "guess": "TIGERS?"
+          "guess": "LAKERS"
         },
         {
-          "word": "4D",
-          "guess": "FEMA"
+          "word": "4A",
+          "guess": "ESPRESSO"
         },
         {
           "word": "5D",
-          "guess": "SEVEN"
+          "guess": "VINNY"
         },
         {
           "word": "6A",
-          "guess": "MASON"
+          "guess": "SACK"
         },
         {
-          "word": "7A",
-          "guess": "KEV"
+          "word": "7D",
+          "guess": "CAIN"
         },
         {
           "word": "8A",
-          "guess": "EIGHTH"
+          "guess": "NOSTALGIA"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "ACHILLES"
+          "word": "1A",
+          "guess": ""
         },
         {
-          "word": "2A",
-          "guess": "AZTECS"
+          "word": "2D",
+          "guess": "CLUSTERS"
         },
         {
           "word": "3D",
-          "guess": "THUNDER"
+          "guess": "LAKERS"
         },
         {
-          "word": "4D",
-          "guess": "FEMA"
+          "word": "4A",
+          "guess": "ESPRESSO"
         },
         {
           "word": "5D",
-          "guess": "SEVEN"
+          "guess": "KEVIN"
         },
         {
           "word": "6A",
-          "guess": "MEDAL"
+          "guess": "SACK"
         },
         {
-          "word": "7A",
-          "guess": "DAV"
+          "word": "7D",
+          "guess": "CAIN"
         },
         {
           "word": "8A",
-          "guess": "FRESHMAN"
+          "guess": "NOSTALGIA"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     }
   ]
 }

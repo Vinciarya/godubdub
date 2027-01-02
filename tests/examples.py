@@ -66,6 +66,7 @@ def a_clue(
         article=an_article(topic),
         answer=answer,
         text="Green space",
+        hint="Where children play",
         is_name=is_name,
         is_solved_from_headlines=is_solved_from_headlines,
     )
@@ -139,7 +140,7 @@ _TOPICS_WITH_CLUES: Final = (Topic.SPORTS, Topic.ENTERTAINMENT, Topic.CURRENT_AF
 def news_of(news_date: date, words: str) -> DailyNews:
     answers = words.split()
     articles = tuple(
-        an_article(topic, f"News {topic}", " ".join(answers[start::3]))
+        an_article(topic, f"News {topic}", " ".join(answers[start::3]).lower())
         for start, topic in enumerate(_TOPICS_WITH_CLUES)
     )
     return DailyNews(
@@ -196,14 +197,20 @@ class AnsweringAI:
         known = {word for words in DAY_WORDS for word in words.split()}
         entries = []
         for line in prompt.splitlines():
-            words = line.split()
+            words = line.upper().split()
             if words and set(words) <= known:
                 if not re.search(rf"\b{words[0]},|, {words[0]}\b", prompt):
                     words = words[: self.first_batch]
                 elif f"News {self.silent_on_retry}" in prompt:
                     return []
                 entries += [
-                    {"article": 1, "answer": word, "clue": _riddle(word), "is_name": False}
+                    {
+                        "article": 1,
+                        "answer": word,
+                        "clue": _riddle(word),
+                        "hint": "An easier clue",
+                        "is_name": False,
+                    }
                     for word in words
                 ]
         return entries

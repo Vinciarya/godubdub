@@ -2,38 +2,25 @@
   "puzzle_id": "round-4",
   "news_date": "2026-12-29",
   "grid": [
-    "ABUJA####",
-    "#A###A###",
-    "#BRIDGE##",
-    "#Y###A#C#",
-    "##BORDER#",
-    "###N#I#A#",
-    "###C#RUN#",
-    "###F###E#",
-    "#########"
+    "###EGGS##",
+    "##D###E##",
+    "#RAILWAY#",
+    "A#R###S##",
+    "BATHROOMS",
+    "U#S###N#A",
+    "J#######L",
+    "A#######E",
+    "####TWINS"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "ABUJA",
-      "clue": "Federal capital where president returned",
-      "topic": "current_affairs",
-      "source": {
-        "title": "JUST IN: Tinubu Returns To Abuja [VIDEO]",
-        "url": "https://www.thetimes.com.ng/2026/12/just-in-tinubu-returns-to-abuja-video/",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 2,
-      "answer": "BABY",
-      "clue": "Hilary Swank's new arrival on Christmas Day",
+      "col": 4,
+      "answer": "EGGS",
+      "clue": "What the actress froze at age 37 for later",
+      "hint": "Reproductive cells stored for future",
       "topic": "entertainment",
       "source": {
         "title": "'Best Christmas gift ever': Hilary Swank gives birth to third child",
@@ -42,16 +29,32 @@
       }
     },
     {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SEASON",
+      "clue": "Time period Irving calls 'personal' after Buccaneers fallout",
+      "hint": "Division of the year, also sports campaign",
+      "topic": "sports",
+      "source": {
+        "title": "Bucky Irving warns anyone standing in his way amid Buccaneers fallout",
+        "url": "https://www.thebiglead.com/bucky-irving-warns-anyone-buccaneers-fallout/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
       "id": "3D",
       "direction": "down",
       "row": 2,
-      "col": 6,
-      "answer": "AGADIR",
-      "clue": "Moroccan city datelined in the railway story",
+      "col": 3,
+      "answer": "DARTS",
+      "clue": "Sport where Bunting beat Van Barneveld at Alexandra Palace",
+      "hint": "Game throwing small missiles at a circular target",
       "topic": "sports",
       "source": {
-        "title": "Spain's CAF Expands Morocco Rail Deal With 7 Additional Intercity Trains",
-        "url": "https://www.moroccoworldnews.com/2026/12/353365/spains-caf-expands-morocco-rail-deal-with-7-additional-intercity-trains/",
+        "title": "Bunting sends Barney packing as Chisnall wins again",
+        "url": "https://ca.sports.yahoo.com/news/bunting-sends-barney-packing-chisnall-170400789.html",
         "published_date": "2026-12-29"
       }
     },
@@ -60,50 +63,9 @@
       "direction": "across",
       "row": 3,
       "col": 2,
-      "answer": "BRIDGE",
-      "clue": "E.J. Grizzaffi structure built across the Atchafalaya River",
-      "topic": "entertainment",
-      "source": {
-        "title": "Making way for the bridge: What was lost to progress",
-        "url": "https://www.stmarynow.com/news-local/making-way-bridge-what-was-lost-progress",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "CRANE",
-      "clue": "Mobile self-erecting tower product made by Spierings",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Spierings adds to sales team",
-        "url": "https://vertikal.net/en/news/story/49933/spierings-adds-to-sales-team",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "BORDER",
-      "clue": "Benapole-Petrapole crossing where standoff occurred",
-      "topic": "current_affairs",
-      "source": {
-        "title": "A reignited political storm",
-        "url": "https://tob.news/a-reignited-political-storm/",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "7D",
-      "direction": "down",
-      "row": 5,
-      "col": 4,
-      "answer": "ONCF",
-      "clue": "Moroccan railway operator buying new fleet",
+      "answer": "RAILWAY",
+      "clue": "National network Morocco is modernizing before 2030 World Cup",
+      "hint": "System of tracks for trains to run on",
       "topic": "sports",
       "source": {
         "title": "Spain's CAF Expands Morocco Rail Deal With 7 Additional Intercity Trains",
@@ -112,16 +74,62 @@
       }
     },
     {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "ABUJA",
+      "clue": "Nigerian capital where the president returned after holidays",
+      "hint": "Capital city of Nigeria",
+      "topic": "current_affairs",
+      "source": {
+        "title": "JUST IN: Tinubu Returns To Abuja [VIDEO]",
+        "url": "https://www.thetimes.com.ng/2026/12/just-in-tinubu-returns-to-abuja-video/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "BATHROOMS",
+      "clue": "Rooms with bathing facilities; the Mina Way home has six",
+      "hint": "Rooms containing a toilet and shower or bathtub",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How much did the 4 most expensive homes sell for in Saratoga, reported in the week of Nov. 16?",
+        "url": "https://www.mercurynews.com/2026/12/28/how-much-did-the-4-most-expensive-homes-sell-for-in-saratoga-reported-in-the-week-of-nov-16/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "SALES",
+      "clue": "Department where the new hire will work as area manager",
+      "hint": "Activity of selling products or services",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Spierings adds to sales team",
+        "url": "https://vertikal.net/en/news/story/49933/spierings-adds-to-sales-team",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
       "id": "8A",
       "direction": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "RUN",
-      "clue": "Activity that starts each meetup in the comedy series",
+      "row": 9,
+      "col": 5,
+      "answer": "TWINS",
+      "clue": "Two babies born to the couple in 2023",
+      "hint": "Two siblings born at once",
       "topic": "entertainment",
       "source": {
-        "title": "Race Ventura sets January 2027 launch for 18-episode season",
-        "url": "https://www.affinitygrouppublishing.com/agp-article/965492067-race-ventura-sets-january-2027-launch-for-18-episode-season",
+        "title": "'Best Christmas gift ever': Hilary Swank gives birth to third child",
+        "url": "https://www.boston25news.com/news/trending/best-christmas-gift-ever-hilary-swank-gives-birth-third-child/33XHHZZ4OZHK7N3BZDMOS4QQZA/",
         "published_date": "2026-12-29"
       }
     }
@@ -132,117 +140,117 @@
       "attempts": [
         {
           "word": "1A",
-          "guess": "RABAT"
-        },
-        {
-          "word": "2D",
-          "guess": "PINK"
-        },
-        {
-          "word": "3D",
-          "guess": "AGADIR"
-        },
-        {
-          "word": "4A",
-          "guess": "BRIDGE"
-        },
-        {
-          "word": "5D",
-          "guess": "TOWER"
-        },
-        {
-          "word": "6A",
           "guess": ""
         },
         {
+          "word": "2D",
+          "guess": "SEASON"
+        },
+        {
+          "word": "3D",
+          "guess": "DARTS"
+        },
+        {
+          "word": "4A",
+          "guess": "RAILWAY"
+        },
+        {
+          "word": "5D",
+          "guess": "ABUJA"
+        },
+        {
+          "word": "6A",
+          "guess": "BATHROOMS"
+        },
+        {
           "word": "7D",
-          "guess": "ONCF"
+          "guess": "SALES"
         },
         {
           "word": "8A",
-          "guess": "RUN"
+          "guess": "TWINS"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
           "word": "1A",
-          "guess": "ABUJA"
+          "guess": "EGGS"
         },
         {
           "word": "2D",
-          "guess": "BABY"
+          "guess": "SEASON"
         },
         {
           "word": "3D",
-          "guess": "TANGER"
+          "guess": "DARTS"
         },
         {
           "word": "4A",
-          "guess": "BRIDGE"
+          "guess": ""
         },
         {
           "word": "5D",
-          "guess": "SPIRE"
+          "guess": "ABUJA"
         },
         {
           "word": "6A",
-          "guess": "BENAPO"
+          "guess": "BATHROOMS"
         },
         {
           "word": "7D",
-          "guess": "ONCF"
+          "guess": "SALES"
         },
         {
           "word": "8A",
-          "guess": "RUN"
+          "guess": "TWINS"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "1A",
-          "guess": "ABUJA"
+          "guess": "BIKINI"
         },
         {
           "word": "2D",
-          "guess": "BABY"
+          "guess": "UNKNOWN"
         },
         {
           "word": "3D",
-          "guess": "TETOUAN"
+          "guess": "DARTS"
         },
         {
           "word": "4A",
-          "guess": "BASINS"
+          "guess": ""
         },
         {
           "word": "5D",
-          "guess": "TOWER"
+          "guess": "ABUJA"
         },
         {
           "word": "6A",
-          "guess": "BENAPO"
+          "guess": "BATHROOMS"
         },
         {
           "word": "7D",
-          "guess": "ONCF"
+          "guess": "SALES"
         },
         {
           "word": "8A",
-          "guess": "ICE"
+          "guess": "TWINS"
         }
       ],
       "gave_up": false,
-      "words_solved": 3
+      "words_solved": 5
     }
   ]
 }

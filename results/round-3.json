@@ -2,28 +2,29 @@
   "puzzle_id": "round-3",
   "news_date": "2026-12-28",
   "grid": [
-    "##PARENT#",
-    "###N#####",
-    "###W#####",
-    "#DIASPORA",
-    "#E#R####Z",
-    "#P####S#E",
-    "SUBMARINE",
-    "#T####L#Z",
-    "DYCE##O##"
+    "GREYHOUND",
+    "##X####U#",
+    "#BENCH#R#",
+    "##M####T#",
+    "##P####U#",
+    "RATES##R#",
+    "O#I####I#",
+    "O#O##WING",
+    "FINCH##G#"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "PARENT",
-      "clue": "Role that July people are a natural fit for",
+      "col": 1,
+      "answer": "GREYHOUND",
+      "clue": "WWII naval thriller Hanks made for Apple TV",
+      "hint": "Fast dog breed used for racing",
       "topic": "entertainment",
       "source": {
-        "title": "3 Birth Months Who Make The Best Parents",
-        "url": "https://collective.world/3-birth-months-who-make-the-best-parents/",
+        "title": "Tom Hanks' (Very) Dystopian Sci-Fi Thriller Is a Massive Hit 5 Years Later",
+        "url": "https://collider.com/tom-hanks-sci-fi-movie-finch-streaming-success-apple-tv-2026/",
         "published_date": "2026-12-28"
       }
     },
@@ -31,23 +32,10 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "ANWAR",
-      "clue": "Prime Minister who advised accepting Zahid's resignation",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Zahid's move to pre-empt proper channels could trigger further political turmoil, says analyst",
-        "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/28/zahid-s-move-to-pre-empt-proper-channels-could-trigger-further-political-turmoil-says-analyst",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 4,
-      "col": 2,
-      "answer": "DIASPORA",
-      "clue": "Global community AIFF wanted to tap for talent",
+      "col": 3,
+      "answer": "EXEMPTION",
+      "clue": "Special permission the AIFF requested for overseas players",
+      "hint": "Official release from a rule or requirement",
       "topic": "sports",
       "source": {
         "title": "No OCI, PIO Players for the Indian Football Team as Government Retains Citizens-Only Policy",
@@ -58,28 +46,45 @@
     {
       "id": "3D",
       "direction": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "DEPUTY",
-      "clue": "Zahid resumed his duties as this minister after meeting the Agong",
-      "topic": "current_affairs",
+      "row": 1,
+      "col": 8,
+      "answer": "NURTURING",
+      "clue": "Quality July parents show when raising children",
+      "hint": "Caring for and encouraging growth",
+      "topic": "entertainment",
       "source": {
-        "title": "Zahid's move to pre-empt proper channels could trigger further political turmoil, says analyst",
-        "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/28/zahid-s-move-to-pre-empt-proper-channels-could-trigger-further-political-turmoil-says-analyst",
+        "title": "3 Birth Months Who Make The Best Parents",
+        "url": "https://collective.world/3-birth-months-who-make-the-best-parents/",
         "published_date": "2026-12-28"
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "AZEEZ",
-      "clue": "Pulled a goal back with a long-range strike",
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "BENCH",
+      "clue": "Reserve players Philadelphia seeks to strengthen before playoffs",
+      "hint": "Seats where substitutes sit during a game",
       "topic": "sports",
       "source": {
-        "title": "Carlisle's winning run ended by Hartlepool",
-        "url": "https://www.shropshirestar.com/uk-sports/carlisles-winning-run-ended-by-hartlepool-9529445",
+        "title": "The Athletic Lists the Philadelphia 76ers Number One NBA Trade Deadline Need",
+        "url": "https://heavy.com/sports/nba/philadelphia-76ers/the-athletic-lists-the-philadelphia-76ers-number-one-nba-trade-deadline-need/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "RATES",
+      "clue": "CII proposes consolidating 37 TDS levels into two",
+      "hint": "Fixed percentages for tax deductions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "CII seeks time-bound tax appeals, rule-based refunds, two TDS rates in budget",
+        "url": "https://www.livemint.com/news/cii-seeks-time-bound-tax-appeals-rule-based-refunds-two-tds-rates-in-budget-11798362130057.html",
         "published_date": "2026-12-28"
       }
     },
@@ -87,27 +92,29 @@
       "id": "5D",
       "direction": "down",
       "row": 6,
-      "col": 7,
-      "answer": "SILO",
-      "clue": "Rebecca Ferguson sci-fi series also on Apple TV",
+      "col": 1,
+      "answer": "ROOF",
+      "clue": "Part of Red Rock fire hall being replaced next year",
+      "hint": "Covering on top of a building",
       "topic": "entertainment",
       "source": {
-        "title": "Tom Hanks' (Very) Dystopian Sci-Fi Thriller Is a Massive Hit 5 Years Later",
-        "url": "https://collider.com/tom-hanks-sci-fi-movie-finch-streaming-success-apple-tv-2026/",
+        "title": "Contract awarded for Red Rock fire hall roof replacement",
+        "url": "https://www.princegeorgecitizen.com/regional/contract-awarded-for-red-rock-fire-hall-roof-replacement-13123437",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "SUBMARINE",
-      "clue": "Seoul has begun work on this nuclear-powered vessel",
-      "topic": "current_affairs",
+      "row": 8,
+      "col": 6,
+      "answer": "WING",
+      "clue": "Defensive perimeter player the 76ers need at the trade deadline",
+      "hint": "Basketball position on the sides of the court",
+      "topic": "sports",
       "source": {
-        "title": "Seoul begins work on nuclear-powered submarine",
-        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/28/seoul-begins-work-on-nuclear-powered-submarine",
+        "title": "The Athletic Lists the Philadelphia 76ers Number One NBA Trade Deadline Need",
+        "url": "https://heavy.com/sports/nba/philadelphia-76ers/the-athletic-lists-the-philadelphia-76ers-number-one-nba-trade-deadline-need/",
         "published_date": "2026-12-28"
       }
     },
@@ -116,12 +123,13 @@
       "direction": "across",
       "row": 9,
       "col": 1,
-      "answer": "DYCE",
-      "clue": "Aldershot player sent off for wiping out Kendall",
-      "topic": "sports",
+      "answer": "FINCH",
+      "clue": "Post-apocalyptic film where Hanks befriends a robot",
+      "hint": "Small songbird also used as a surname",
+      "topic": "entertainment",
       "source": {
-        "title": "Razzaq Coleman De-Graft produces quickfire hat-trick as Worthing beat Aldershot",
-        "url": "https://www.shropshirestar.com/uk-sports/razzaq-coleman-de-graft-produces-quickfire-hat-trick-as-worthing-beat-aldershot-9529444",
+        "title": "Tom Hanks' (Very) Dystopian Sci-Fi Thriller Is a Massive Hit 5 Years Later",
+        "url": "https://collider.com/tom-hanks-sci-fi-movie-finch-streaming-success-apple-tv-2026/",
         "published_date": "2026-12-28"
       }
     }
@@ -132,78 +140,58 @@
       "attempts": [
         {
           "word": "1A",
-          "guess": "COACH"
+          "guess": "THELASTOF"
         },
         {
           "word": "2D",
-          "guess": "ANWAR"
-        },
-        {
-          "word": "3A",
-          "guess": ""
+          "guess": "SPORTSPASS"
         },
         {
           "word": "3D",
-          "guess": "AEZEE"
-        },
-        {
-          "word": "4D",
-          "guess": "AZEEZ"
-        },
-        {
-          "word": "5D",
-          "guess": "MIDN"
-        },
-        {
-          "word": "6A",
-          "guess": "SUBMARINE"
-        },
-        {
-          "word": "7A",
-          "guess": "DYCE"
+          "guess": "STABILITY"
         }
       ],
-      "gave_up": false,
-      "words_solved": 4
+      "gave_up": true,
+      "words_solved": 0
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
           "word": "1A",
-          "guess": "PARENT"
+          "guess": "GREYHOUND"
         },
         {
           "word": "2D",
-          "guess": "ANWAR"
-        },
-        {
-          "word": "3A",
-          "guess": ""
+          "guess": "E-PLAYERS"
         },
         {
           "word": "3D",
-          "guess": "\"\""
+          "guess": "NURTURING"
+        },
+        {
+          "word": "4A",
+          "guess": "DEPTH"
         },
         {
           "word": "5D",
-          "guess": "SILO"
-        },
-        {
-          "word": "6A",
-          "guess": "SUBMARINE"
-        },
-        {
-          "word": "4D",
-          "guess": ""
+          "guess": "ROOF"
         },
         {
           "word": "7A",
-          "guess": "BELL"
+          "guess": "FINCH"
+        },
+        {
+          "word": "5A",
+          "guess": "RATES"
+        },
+        {
+          "word": "6A",
+          "guess": "KANE"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
@@ -214,31 +202,31 @@
         },
         {
           "word": "2D",
-          "guess": "ANWAR"
-        },
-        {
-          "word": "3A",
-          "guess": "U-23"
+          "guess": "CLEARANCE"
         },
         {
           "word": "3D",
-          "guess": "DEPUTY"
+          "guess": "PARENTING"
         },
         {
-          "word": "4D",
-          "guess": "EQUAL"
+          "word": "4A",
+          "guess": "DEPTH"
+        },
+        {
+          "word": "5A",
+          "guess": "RATES"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "ROOF"
         },
         {
           "word": "6A",
-          "guess": "SUBMARINE"
+          "guess": "WING"
         },
         {
           "word": "7A",
-          "guess": "KYLE"
+          "guess": ""
         }
       ],
       "gave_up": false,

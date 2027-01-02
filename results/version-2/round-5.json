@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-30",
+  "grid": [
+    "BRUINS#B#",
+    "O##S#A#A#",
+    "A##L#F#C#",
+    "T##A#E#K#",
+    "#SENATORS",
+    "###D#Y#O#",
+    "#POE###O#",
+    "###R#EMMY",
+    "###S###S#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "BRUINS",
+      "clue": "Boston team that beat the hosts 5-2 at TD Garden",
+      "topic": "sports",
+      "source": {
+        "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
+        "url": "https://www.si.com/nhl/islanders/onsi/news/semyon-varlamov-came-up-big-when-ny-islanders-needed-him",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "BOAT",
+      "clue": "Small vessel used by migrants to cross the Channel",
+      "topic": "current_affairs",
+      "source": {
+        "title": "More than 25,000 small boat migrants arrived in UK this year",
+        "url": "https://www.express.co.uk/news/politics/2277791/small-boat-migrants-channel-crossings",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ISLANDERS",
+      "clue": "Hockey team missing its starting goaltender to injury",
+      "topic": "sports",
+      "source": {
+        "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
+        "url": "https://www.si.com/nhl/islanders/onsi/news/semyon-varlamov-came-up-big-when-ny-islanders-needed-him",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "SAFETY",
+      "clue": "Pro Bowl position of the Lion hurt in a Monday night collision",
+      "topic": "sports",
+      "source": {
+        "title": "Lions get major update on injured safety Brian Branch",
+        "url": "https://www.newsweek.com/sports/nfl/lions-get-major-update-on-injured-safety-brian-branch-12890636",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "BACKROOMS",
+      "clue": "A24 film directed by Kane Parsons about endless rooms",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
+        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "SENATORS",
+      "clue": "Ottawa team tied for the Atlantic Division lead at 51 points",
+      "topic": "sports",
+      "source": {
+        "title": "Semyon Varlamov Came up Big When NY Islanders Needed Him",
+        "url": "https://www.si.com/nhl/islanders/onsi/news/semyon-varlamov-came-up-big-when-ny-islanders-needed-him",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "POE",
+      "clue": "Technology used by the new mount to send power through network cable",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Apple HomeView Gets a New Ethernet Wall Mount on January 15",
+        "url": "https://www.analyticsinsight.net/news/apple-homeview-gets-a-new-ethernet-wall-mount-on-january-15",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "EMMY",
+      "clue": "Award that Widow's Bay won for outstanding comedy series",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Year in Entertainment 2026: Surprise horror hits took over - 106.5 The Arch",
+        "url": "https://www.1065thearch.com/arch-music-news/the-year-in-entertainment-2026-surprise-horror-hits-took-over/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BRUINS"
+        },
+        {
+          "word": "1D",
+          "guess": "BOAT"
+        },
+        {
+          "word": "2D",
+          "guess": "ISLANDERS"
+        },
+        {
+          "word": "3D",
+          "guess": "SAFETY"
+        },
+        {
+          "word": "4D",
+          "guess": "THEEND"
+        },
+        {
+          "word": "5A",
+          "guess": "SENATORS"
+        },
+        {
+          "word": "6A",
+          "guess": "POE"
+        },
+        {
+          "word": "7A",
+          "guess": "EMMY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BRUINS"
+        },
+        {
+          "word": "1D",
+          "guess": "BOAT"
+        },
+        {
+          "word": "2D",
+          "guess": "ISLANDERS"
+        },
+        {
+          "word": "3D",
+          "guess": "SACKER"
+        },
+        {
+          "word": "4D",
+          "guess": "BACKROOMS"
+        },
+        {
+          "word": "5A",
+          "guess": "SENATORS"
+        },
+        {
+          "word": "6A",
+          "guess": "POE"
+        },
+        {
+          "word": "7A",
+          "guess": "EMMY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BRUINS"
+        },
+        {
+          "word": "1D",
+          "guess": "BOAT"
+        },
+        {
+          "word": "2D",
+          "guess": "ISLANDERS"
+        },
+        {
+          "word": "3D",
+          "guess": "SAFETY"
+        },
+        {
+          "word": "4D",
+          "guess": "ENDLESS"
+        },
+        {
+          "word": "5A",
+          "guess": "SENATORS"
+        },
+        {
+          "word": "6A",
+          "guess": "POE"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

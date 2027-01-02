@@ -46,6 +46,7 @@ def _describe_word(word: PlacedWord) -> dict[str, Any]:
         "col": word.column,
         "answer": word.clue.answer,
         "clue": word.clue.text,
+        "hint": word.clue.hint,
         "topic": word.clue.topic,
         "source": {
             "title": article.title,

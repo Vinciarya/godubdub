@@ -48,10 +48,13 @@ def crash_while_replacing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(Path, "replace", crash)
 
 
-def test_dubdubs_sample_comes_back_as_it_was(tmp_path: Path) -> None:
+def test_dubdubs_sample_comes_back_with_only_our_hints_added(tmp_path: Path) -> None:
     puzzle_file = save_puzzle("final-1", sample_result(), tmp_path)
 
-    assert json.loads(puzzle_file.read_text(encoding="utf-8")) == SAMPLE
+    saved = json.loads(puzzle_file.read_text(encoding="utf-8"))
+    hints = [word.pop("hint") for word in saved["words"]]
+    assert saved == SAMPLE
+    assert all(hints)
 
 
 def test_the_file_is_named_after_the_puzzle_in_a_folder_made_for_it(tmp_path: Path) -> None:

@@ -82,8 +82,9 @@ def _is_allowed(clue: Clue, words: Sequence[PlacedWord]) -> bool:
     names = sum(word.clue.is_name for word in words)
     is_one_name_too_many = clue.is_name and names == MAX_NAMES_PER_PUZZLE
     gives_away = any(
-        _prints_answer(clue.text, word.clue.answer) or _prints_answer(word.clue.text, clue.answer)
+        _prints_answer(f"{giver.text} {giver.hint}", taker.answer)
         for word in words
+        for giver, taker in ((clue, word.clue), (word.clue, clue))
     )
     return not (is_repeat or is_one_name_too_many or gives_away)
 

@@ -1,100 +1,106 @@
 {
   "puzzle_id": "final-2",
-  "news_date": "2026-12-20",
+  "news_date": "2027-01-01",
   "grid": [
-    "##W####D#",
-    "#HALLMARK",
-    "G#R####A#",
-    "L#M#P#VIP",
-    "O###R##S#",
-    "V##MEDIAN",
-    "E###T##I#",
-    "SHOOTOUT#",
-    "####Y##L#"
+    "####TIMES",
+    "#B#P####A",
+    "CUBA####T",
+    "#R#S#BAKE",
+    "#G#S####L",
+    "#E#PORTAL",
+    "#R#O####I",
+    "###REBOOT",
+    "###T####E"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "WARM",
-      "clue": "Front passing Sunday morning bringing mixed precipitation",
-      "topic": "current_affairs",
+      "col": 5,
+      "answer": "TIMES",
+      "clue": "New York square where the ball drops at midnight",
+      "hint": "Public plaza in Manhattan",
+      "topic": "entertainment",
       "source": {
-        "title": "First Alert Weather: Tracking a mixed bag of precipitation for Sunday and a changing weather pattern Christmas week",
-        "url": "https://www.whec.com/top-news/first-alert-weather-tracking-mild-weather-thursday-and-timing-some-rain-for-friday-9/",
-        "published_date": "2026-12-20"
+        "title": "How to watch Dick Clark's New Year's Rockin' Eve 2027: Live stream, TV channel, performers, start time",
+        "url": "https://www.thebiglead.com/how-to-watch-dick-clarks-new-years-rockin-eve-2027/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "DRAISAITL",
-      "clue": "Oilers center tied with Anaheim forward for NHL goal lead",
-      "topic": "sports",
+      "col": 9,
+      "answer": "SATELLITE",
+      "clue": "Imagery source used in flight simulator for terrain",
+      "hint": "Object orbiting Earth taking pictures",
+      "topic": "current_affairs",
       "source": {
-        "title": "2027 NHL Prediction: A New Name Wins the Rocket",
-        "url": "https://sportsnaut.com/nhl/2027-nhl-prediction-a-new-name-wins-the-rocket",
-        "published_date": "2026-12-20"
+        "title": "New Free Flight Simulator Released",
+        "url": "https://generalaviationnews.com/2026/12/31/new-free-flight-simulator-released/",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "3A",
-      "direction": "across",
+      "id": "3D",
+      "direction": "down",
       "row": 2,
       "col": 2,
-      "answer": "HALLMARK",
-      "clue": "Channel airing the Christmas romance movie",
+      "answer": "BURGER",
+      "clue": "Food Hagrid pretends to eat at Wimpy restaurant",
+      "hint": "Sandwich with a meat patty in a bun",
       "topic": "entertainment",
       "source": {
-        "title": "'Barking All the Way' Hallmark Movie: How to Watch Ian Harding & Tori Anderson's Christmas Romance | Just Jared - Celebrity News, Entertainment News & Photos",
-        "url": "https://www.justjared.com/?p=2341353",
-        "published_date": "2026-12-20"
+        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
+        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "GLOVES",
-      "clue": "Fox Defend Fire model at \u00a324.99 with 55% off",
-      "topic": "current_affairs",
+      "row": 2,
+      "col": 4,
+      "answer": "PASSPORT",
+      "clue": "Almost one million Irish books and cards issued in 2026",
+      "hint": "Official document for international travel",
+      "topic": "sports",
       "source": {
-        "title": "\u00a35 off - Leisure Lakes Bikes NHS Discount Code (1 Verified) Dec 2026",
-        "url": "https://www.nhsdiscounts.org.uk/leisurelakesbikes.com",
-        "published_date": "2026-12-20"
+        "title": "Almost 1m Irish passports issued in 2026",
+        "url": "https://www.rte.ie/news/2027/0101/1604438-one-million-passports-issued-ireland/",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 4,
-      "col": 5,
-      "answer": "PRETTY",
-      "clue": "First word of the show that made Ian Harding famous",
-      "topic": "entertainment",
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "CUBA",
+      "clue": "Communist nation whose government ties are under review",
+      "hint": "Caribbean island country near Florida",
+      "topic": "current_affairs",
       "source": {
-        "title": "'Barking All the Way' Hallmark Movie: How to Watch Ian Harding & Tori Anderson's Christmas Romance | Just Jared - Celebrity News, Entertainment News & Photos",
-        "url": "https://www.justjared.com/?p=2341353",
-        "published_date": "2026-12-20"
+        "title": "Trump Directs Attorney General Todd Blanche to Target Potential Cuban Regime Ties Under McCarthy-Era Law, Per Memorandum",
+        "url": "https://radaronline.com/p/donald-trump-directs-attorney-general-todd-blanche-target-potential-cuban-regime-ties-mccarthy-era-law/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "6A",
       "direction": "across",
       "row": 4,
-      "col": 7,
-      "answer": "VIP",
-      "clue": "Club offering reward points and unadvertised perks",
-      "topic": "current_affairs",
+      "col": 6,
+      "answer": "BAKE",
+      "clue": "Sale held ahead of the showcase to raise money",
+      "hint": "Event selling homemade cookies and cakes",
+      "topic": "sports",
       "source": {
-        "title": "\u00a35 off - Leisure Lakes Bikes NHS Discount Code (1 Verified) Dec 2026",
-        "url": "https://www.nhsdiscounts.org.uk/leisurelakesbikes.com",
-        "published_date": "2026-12-20"
+        "title": "Saanich student turns capstone project into youth sports fundraiser - Peninsula News Review",
+        "url": "https://peninsulanewsreview.com/2026/12/31/saanich-student-turns-capstone-project-into-youth-sports-fundraiser/",
+        "published_date": "2027-01-01"
       }
     },
     {
@@ -102,27 +108,29 @@
       "direction": "across",
       "row": 6,
       "col": 4,
-      "answer": "MEDIAN",
-      "clue": "Annualised base salary measure used in Deel's global report",
-      "topic": "current_affairs",
+      "answer": "PORTAL",
+      "clue": "Transfer system Jayvin James plans to enter after one season",
+      "hint": "NCAA database for athletes changing schools",
+      "topic": "sports",
       "source": {
-        "title": "AI engineers cash in on salary premiums as global hiring slows down",
-        "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slows-down-126122000650_1.html",
-        "published_date": "2026-12-20"
+        "title": "Alabama Suffers Significant Offensive Line Loss to Transfer Portal",
+        "url": "https://heavy.com/sports/college-football/alabama-crimson-tide/alabama-football-jayvin-james-transfer-portal/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "8A",
       "direction": "across",
       "row": 8,
-      "col": 1,
-      "answer": "SHOOTOUT",
-      "clue": "High-scoring affair predicted between Bears and Bills offenses",
-      "topic": "sports",
+      "col": 4,
+      "answer": "REBOOT",
+      "clue": "New TV version of the Harry Potter series",
+      "hint": "Fresh start for an old franchise",
+      "topic": "entertainment",
       "source": {
-        "title": "Bears Week 15 Final Prediction: Caleb Williams Outduels Josh Allen, Bills in Statement Road Win",
-        "url": "https://athlonsports.com/nfl/bears-week-15-final-prediction-caleb-williams-outduels-josh-allen-bills-in-statement-road-win",
-        "published_date": "2026-12-20"
+        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
+        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
+        "published_date": "2027-01-01"
       }
     }
   ],
@@ -131,114 +139,114 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RAIN"
+          "word": "1A",
+          "guess": "TIMES"
         },
         {
           "word": "2D",
-          "guess": "DRAISAITL"
+          "guess": "SATELLITE"
         },
         {
-          "word": "3A",
-          "guess": "HALLMARK"
+          "word": "3D",
+          "guess": "BURGER"
         },
         {
           "word": "4D",
-          "guess": "FOXDEF"
+          "guess": "PASSPORT"
         },
         {
-          "word": "5D",
-          "guess": ""
+          "word": "5A",
+          "guess": "CUBA"
         },
         {
           "word": "6A",
-          "guess": "VIP"
+          "guess": "BAKE"
         },
         {
           "word": "7A",
-          "guess": "PAYDAY"
+          "guess": "PORTAL"
         },
         {
           "word": "8A",
-          "guess": "SHOOTOUT"
+          "guess": "ROCKET"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RAIN"
-        },
-        {
-          "word": "3A",
-          "guess": "HALLMARK"
+          "word": "1A",
+          "guess": "TIMES"
         },
         {
           "word": "2D",
-          "guess": "FOXDEF"
+          "guess": "SATELLITE"
+        },
+        {
+          "word": "3D",
+          "guess": "BURGER"
         },
         {
           "word": "4D",
-          "guess": "BOUNTY"
+          "guess": "PASSPORT"
         },
         {
-          "word": "5D",
-          "guess": "PRETTY"
+          "word": "5A",
+          "guess": "CUBA"
         },
         {
           "word": "6A",
-          "guess": "JCO"
+          "guess": "SALE"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "PORTAL"
         },
         {
           "word": "8A",
-          "guess": "SCORTERS"
+          "guess": "REBOOT"
         }
       ],
       "gave_up": false,
-      "words_solved": 2
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "FRONT"
-        },
-        {
-          "word": "3A",
-          "guess": "HALLMARK"
-        },
-        {
-          "word": "4D",
-          "guess": "GLOVES"
-        },
-        {
-          "word": "6A",
-          "guess": "VIP"
-        },
-        {
-          "word": "7A",
-          "guess": "MEDIAN"
+          "word": "1A",
+          "guess": "TIMES"
         },
         {
           "word": "2D",
+          "guess": "SATELLITE"
+        },
+        {
+          "word": "3D",
           "guess": ""
         },
         {
-          "word": "5D",
-          "guess": "THE"
+          "word": "4D",
+          "guess": "PASSPORT"
+        },
+        {
+          "word": "5A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6A",
+          "guess": "???"
+        },
+        {
+          "word": "7A",
+          "guess": ""
         },
         {
           "word": "8A",
-          "guess": "SLAMMING"
+          "guess": "RINGST"
         }
       ],
       "gave_up": false,
