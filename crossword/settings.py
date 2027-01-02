@@ -19,7 +19,7 @@ MAX_NAMES_PER_PUZZLE: Final = 4
 TARGET_SCORES: Final = (5, 6)
 
 LEARNING_DATES: Final = tuple(date(2026, 12, day) for day in range(26, 31))
-FINAL_DATES: Final = (date(2026, 12, 31), date(2027, 1, 1), date(2027, 1, 2))
+FINAL_DATES: Final = (date(2026, 12, 20), date(2026, 12, 31), date(2027, 1, 1))
 TEST_DATES: Final = tuple(date(2026, 12, day) for day in (21, 22, 23, 24, 25, 31))
 PLAYS_PER_PUZZLE: Final = 4
 

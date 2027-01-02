@@ -73,7 +73,7 @@ Run the commands in this order.
 | Command | What it does | What it writes |
 |---|---|---|
 | `uv run --env-file .env run.py learn` | Plays the 5 learning rounds on the news of 26 to 30 December 2026 | `results/round-1.json` to `round-5.json` and `results/improvement_log.md` |
-| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 31 December 2026, 1 January and 2 January 2027 | `results/final-1.json` to `final-3.json`, and adds them to the log |
+| `uv run --env-file .env run.py final` | Makes the 3 final puzzles from the news of 20 December, 31 December and 1 January | `results/final-1.json` to `final-3.json`, and adds them to the log |
 | `uv run --env-file .env run.py evaluate` | Tests whether the creator improved, on 6 other days | `results/evaluation.md` |
 
 The program also saves articles and progress in `data/`, which Git ignores. If a run stops,
@@ -100,6 +100,12 @@ never learns from these days: 21 to 25 December and 31 December 2026.
 The report shows how far the scores are from the target for each memory and each day. Nothing
 from the evaluation reaches the creator. It needs about 30 creator requests and up to about 1,000
 player requests. If it stops, run it again and it continues.
+
+![Line chart: both versions get closer to the target with more learning rounds](images/learning.svg)
+
+Learning helped in both versions. After 5 rounds, version 2 was 0.40 words from the target and the
+current version is 0.81. The current version started further away, at 1.81 words against 0.93. The
+numbers come from `results/version-2/evaluation.md` and `results/evaluation.md`.
 
 `results/version-1/` holds the results of our first scoreboard. It used the topic and whether the
 answer was in a headline, and it did not improve. That is why we changed it.

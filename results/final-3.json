@@ -1,0 +1,256 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "####TIMES",
+    "#B#P####A",
+    "CUBA####T",
+    "#R#S#BAKE",
+    "#G#S####L",
+    "#E#PORTAL",
+    "#R#O####I",
+    "###REBOOT",
+    "###T####E"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "TIMES",
+      "clue": "New York square where the ball drops at midnight",
+      "hint": "Public plaza in Manhattan",
+      "topic": "entertainment",
+      "source": {
+        "title": "How to watch Dick Clark's New Year's Rockin' Eve 2027: Live stream, TV channel, performers, start time",
+        "url": "https://www.thebiglead.com/how-to-watch-dick-clarks-new-years-rockin-eve-2027/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "SATELLITE",
+      "clue": "Imagery source used in flight simulator for terrain",
+      "hint": "Object orbiting Earth taking pictures",
+      "topic": "current_affairs",
+      "source": {
+        "title": "New Free Flight Simulator Released",
+        "url": "https://generalaviationnews.com/2026/12/31/new-free-flight-simulator-released/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "BURGER",
+      "clue": "Food Hagrid pretends to eat at Wimpy restaurant",
+      "hint": "Sandwich with a meat patty in a bun",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
+        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "PASSPORT",
+      "clue": "Almost one million Irish books and cards issued in 2026",
+      "hint": "Official document for international travel",
+      "topic": "sports",
+      "source": {
+        "title": "Almost 1m Irish passports issued in 2026",
+        "url": "https://www.rte.ie/news/2027/0101/1604438-one-million-passports-issued-ireland/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "CUBA",
+      "clue": "Communist nation whose government ties are under review",
+      "hint": "Caribbean island country near Florida",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump Directs Attorney General Todd Blanche to Target Potential Cuban Regime Ties Under McCarthy-Era Law, Per Memorandum",
+        "url": "https://radaronline.com/p/donald-trump-directs-attorney-general-todd-blanche-target-potential-cuban-regime-ties-mccarthy-era-law/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "BAKE",
+      "clue": "Sale held ahead of the showcase to raise money",
+      "hint": "Event selling homemade cookies and cakes",
+      "topic": "sports",
+      "source": {
+        "title": "Saanich student turns capstone project into youth sports fundraiser - Peninsula News Review",
+        "url": "https://peninsulanewsreview.com/2026/12/31/saanich-student-turns-capstone-project-into-youth-sports-fundraiser/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "PORTAL",
+      "clue": "Transfer system Jayvin James plans to enter after one season",
+      "hint": "NCAA database for athletes changing schools",
+      "topic": "sports",
+      "source": {
+        "title": "Alabama Suffers Significant Offensive Line Loss to Transfer Portal",
+        "url": "https://heavy.com/sports/college-football/alabama-crimson-tide/alabama-football-jayvin-james-transfer-portal/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "REBOOT",
+      "clue": "New TV version of the Harry Potter series",
+      "hint": "Fresh start for an old franchise",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Harry Potter' fans took to social media to call out Hagrid's fake eating flub in TV reboot",
+        "url": "https://ew.com/harry-potter-fans-call-out-hagrid-fake-eating-flub-hbo-reboot-12435307",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "TIMES"
+        },
+        {
+          "word": "2D",
+          "guess": "SATELLITE"
+        },
+        {
+          "word": "3D",
+          "guess": "BURGER"
+        },
+        {
+          "word": "4D",
+          "guess": "PASSPORT"
+        },
+        {
+          "word": "5A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6A",
+          "guess": "BAKE"
+        },
+        {
+          "word": "7A",
+          "guess": "PORTAL"
+        },
+        {
+          "word": "8A",
+          "guess": "ROCKET"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "TIMES"
+        },
+        {
+          "word": "2D",
+          "guess": "SATELLITE"
+        },
+        {
+          "word": "3D",
+          "guess": "BURGER"
+        },
+        {
+          "word": "4D",
+          "guess": "PASSPORT"
+        },
+        {
+          "word": "5A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6A",
+          "guess": "SALE"
+        },
+        {
+          "word": "7A",
+          "guess": "PORTAL"
+        },
+        {
+          "word": "8A",
+          "guess": "REBOOT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "TIMES"
+        },
+        {
+          "word": "2D",
+          "guess": "SATELLITE"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "PASSPORT"
+        },
+        {
+          "word": "5A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6A",
+          "guess": "???"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "RINGST"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

@@ -1,136 +1,136 @@
 {
   "puzzle_id": "final-1",
-  "news_date": "2026-12-31",
+  "news_date": "2026-12-20",
   "grid": [
-    "##W#YACHT",
-    "L#O###O##",
-    "I#O#B#M#E",
-    "BELGIUM#N",
-    "R###K#U#G",
-    "A###I#N#A",
-    "R#RUNNING",
-    "Y###I#T#E",
-    "######Y#D"
+    "#LAMBIASE",
+    "####A###N",
+    "#K##N###C",
+    "KIDNAP##O",
+    "#N##N#H#R",
+    "#G#GARAGE",
+    "#S####N##",
+    "######J##",
+    "#COUNCILS"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "WOOL",
-      "clue": "Farm product with rising prices for Northern Ireland sheep farmers",
-      "hint": "Soft fiber from sheep used for clothing",
-      "topic": "current_affairs",
+      "col": 2,
+      "answer": "LAMBIASE",
+      "clue": "Longtime Red Bull engineer moving to McLaren in July",
+      "hint": "Verstappen's former radio voice",
+      "topic": "sports",
       "source": {
-        "title": "Farmgate wool returns set to increase for sheep farmers in 2027",
-        "url": "https://www.agriland.ie/farming-news/farmgate-wool-returns-set-to-increase-for-sheep-farmers-in-2027/",
-        "published_date": "2026-12-31"
+        "title": "The key difference Verstappen wants to see between Lambiase and his successor",
+        "url": "https://www.gpblog.com/en/news/the-key-difference-verstappen-wants-to-see-between-lambiase-and-his-successor",
+        "published_date": "2026-12-20"
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
+      "id": "2D",
+      "direction": "down",
       "row": 1,
       "col": 5,
-      "answer": "YACHT",
-      "clue": "Boat where photographers captured the couple kissing",
-      "hint": "Large private boat for pleasure trips",
+      "answer": "BANANA",
+      "clue": "Flavor of the giant glowing milk bottle lantern at the festival",
+      "hint": "A curved yellow fruit often eaten as a snack",
       "topic": "entertainment",
       "source": {
-        "title": "Katy Perry, Justin Trudeau 'could get engaged soon'",
-        "url": "https://tob.news/katy-perry-justin-trudeau-could-get-engaged-soon/",
-        "published_date": "2026-12-31"
+        "title": "Seoul Lantern Festival Returns for Record 52 Days With Giant Banana Milk, Pok\u00e9mon, and Digital Art",
+        "url": "https://wakeup.sg/seoul-lantern-festival-returns-for-record-52-days/",
+        "published_date": "2026-12-20"
       }
     },
     {
       "id": "3D",
       "direction": "down",
       "row": 1,
-      "col": 7,
-      "answer": "COMMUNITY",
-      "clue": "Local area where city councils and school boards make decisions",
-      "hint": "Group of people living in the same area",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "ENCORE",
+      "clue": "Additional showings scheduled after the movie premiere",
+      "hint": "A repeat performance given by popular demand",
+      "topic": "entertainment",
       "source": {
-        "title": "Opinion: Practice citizenship a little more intentionally in the New Year",
-        "url": "https://www.postregister.com/opinion/columnists/opinion-practice-citizenship-a-little-more-intentionally-in-the-new-year/article_bc10b12f-c40b-4e1c-8f99-c9544153f858.html",
-        "published_date": "2026-12-31"
+        "title": "'Barking All the Way' Hallmark Movie: How to Watch Ian Harding & Tori Anderson's Christmas Romance | Just Jared - Celebrity News, Entertainment News & Photos",
+        "url": "https://www.justjared.com/?p=2341353",
+        "published_date": "2026-12-20"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "LIBRARY",
-      "clue": "Public building hosting the SPCA cat adoption event",
-      "hint": "Building full of books to borrow",
-      "topic": "entertainment",
+      "row": 3,
+      "col": 2,
+      "answer": "KINGS",
+      "clue": "Sacramento basketball team under coach Woodson",
+      "hint": "NBA franchise in California",
+      "topic": "sports",
       "source": {
-        "title": "Penticton SPCA hosting Cat Caf\u00e9 adoption event at public library",
-        "url": "https://www.castanetkamloops.net/news/Penticton/642571/Penticton-SPCA-hosting-Cat-Caf-adoption-event-at-public-library",
-        "published_date": "2026-12-31"
+        "title": "Mike Woodson is making the Kings accountable and it's working",
+        "url": "https://aroyalpain.com/mike-woodson-making-kings-accountable-its-working",
+        "published_date": "2026-12-20"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "BIKINI",
-      "clue": "Tiny taupe swimsuit Cindy Prado wore poolside",
-      "hint": "Two-piece swimwear for women",
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "KIDNAP",
+      "clue": "The crooks' plan to abduct a surrogate mother for ransom",
+      "hint": "To take someone away illegally and hold them captive",
       "topic": "entertainment",
       "source": {
-        "title": "Cindy Prado's 'Dream Body' In Tiny Bikini Leaves Fans 'Gasping'",
-        "url": "https://theblast.com/908068/cindy-prados-dream-body-in-tiny-bikini-leaves-fans-gasping/",
-        "published_date": "2026-12-31"
+        "title": "Benicio Del Toro And Ryan Phillippe Starred In A Neo-Western Movie Worth Revisiting",
+        "url": "https://www.slashfilm.com/2344982/benicio-del-toro-ryan-phillippe-neo-western-movie-the-way-of-the-gun/",
+        "published_date": "2026-12-20"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "ENGAGED",
-      "clue": "Katy Perry and Justin Trudeau may do this soon",
-      "hint": "Agree to marry each other",
+      "row": 5,
+      "col": 7,
+      "answer": "HANJI",
+      "clue": "Traditional Korean paper used for handcrafted lanterns",
+      "hint": "Mulberry-based paper used in Korean crafts and art",
       "topic": "entertainment",
       "source": {
-        "title": "Katy Perry, Justin Trudeau 'could get engaged soon'",
-        "url": "https://tob.news/katy-perry-justin-trudeau-could-get-engaged-soon/",
-        "published_date": "2026-12-31"
+        "title": "Seoul Lantern Festival Returns for Record 52 Days With Giant Banana Milk, Pok\u00e9mon, and Digital Art",
+        "url": "https://wakeup.sg/seoul-lantern-festival-returns-for-record-52-days/",
+        "published_date": "2026-12-20"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "BELGIUM",
-      "clue": "Home country of former Prime Minister Yves Leterme",
-      "hint": "European country known for chocolate and waffles",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 4,
+      "answer": "GARAGE",
+      "clue": "Red Bull workspace where Hart built relationship with driver",
+      "hint": "Team's technical area at track",
+      "topic": "sports",
       "source": {
-        "title": "Former Belgian PM Yves Leterme Launches European Diplomacy Summit 2027 In Geneva, Invites Young Leaders To Brussels",
-        "url": "https://www.scoop.co.nz/stories/WO2612/S00277/former-belgian-pm-yves-leterme-launches-european-diplomacy-summit-2027-in-geneva-invites-young-leaders-to-brussels.htm",
-        "published_date": "2026-12-31"
+        "title": "The key difference Verstappen wants to see between Lambiase and his successor",
+        "url": "https://www.gpblog.com/en/news/the-key-difference-verstappen-wants-to-see-between-lambiase-and-his-successor",
+        "published_date": "2026-12-20"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "RUNNING",
-      "clue": "Type of back Chuba Hubbard plays for the Panthers",
-      "hint": "Moving fast on foot as a sport or exercise",
-      "topic": "sports",
+      "row": 9,
+      "col": 2,
+      "answer": "COUNCILS",
+      "clue": "Bodies struggling to raise revenue for 2027",
+      "hint": "Elected local government bodies",
+      "topic": "current_affairs",
       "source": {
-        "title": "Panthers' Jonathon Brooks is appalled at Bryce Young, Chuba Hubbard's Pro Bowl snubs",
-        "url": "https://clutchpoints.com/nfl/carolina-panthers/panthers-news-jonathon-brooks-appalled-bryce-young-chuba-hubbard-pro-bowl-snubs",
-        "published_date": "2026-12-31"
+        "title": "2026-12-20",
+        "url": "http://island.lk/cartoon/2026-12-20/",
+        "published_date": "2026-12-20"
       }
     }
   ],
@@ -139,98 +139,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "LAMB"
+          "word": "1A",
+          "guess": "LAMBIASE"
         },
         {
-          "word": "2A",
-          "guess": ""
+          "word": "2D",
+          "guess": "BANANA"
         },
         {
           "word": "3D",
-          "guess": "MUNICIPAL"
+          "guess": "EXTRAS"
+        },
+        {
+          "word": "4D",
+          "guess": "KINGS"
+        },
+        {
+          "word": "5A",
+          "guess": "KIDNAP"
+        },
+        {
+          "word": "6D",
+          "guess": "HANJI"
+        },
+        {
+          "word": "7A",
+          "guess": "GARAGE"
+        },
+        {
+          "word": "8A",
+          "guess": "TAXATION"
         }
       ],
-      "gave_up": true,
-      "words_solved": 0
+      "gave_up": false,
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WOOL"
+          "word": "1A",
+          "guess": "ELOQUENT"
         },
         {
-          "word": "2A",
-          "guess": "YACHT"
+          "word": "2D",
+          "guess": "BANANA"
         },
         {
           "word": "3D",
-          "guess": "COUNCILOR"
+          "guess": "ENCORE"
         },
         {
           "word": "4D",
-          "guess": "LIBRARY"
+          "guess": "KINGS"
         },
         {
-          "word": "5D",
-          "guess": "BIKINI"
+          "word": "5A",
+          "guess": "KIDNAP"
         },
         {
           "word": "6D",
-          "guess": "ENGAGED"
+          "guess": "HANJI"
         },
         {
           "word": "7A",
-          "guess": "BELGIUM"
+          "guess": "SAHARA"
         },
         {
           "word": "8A",
-          "guess": "RUNNING"
+          "guess": "TAXATION"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WOOL"
+          "word": "1A",
+          "guess": ""
         },
         {
-          "word": "2A",
-          "guess": "YACHT"
+          "word": "2D",
+          "guess": "BANANA"
         },
         {
           "word": "3D",
-          "guess": "COMMUNITY"
+          "guess": "ADDONS"
         },
         {
           "word": "4D",
-          "guess": "LIBRARY"
+          "guess": "KINGS"
         },
         {
-          "word": "5D",
-          "guess": "BIKINI"
+          "word": "5A",
+          "guess": "KIDNAP"
         },
         {
           "word": "6D",
-          "guess": "ENGAGED"
+          "guess": "HANJI"
         },
         {
           "word": "7A",
-          "guess": "BELGIUM"
+          "guess": ""
         },
         {
           "word": "8A",
-          "guess": "RUNNING"
+          "guess": "COUNCILS"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 5
     }
   ]
 }

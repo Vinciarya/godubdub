@@ -50,7 +50,15 @@ What changed: Estimated solve rates: clues from the fan's own topic went from 77
 
 What changed: Estimated solve rates: clues from the fan's own topic went from 82% to 83%; other clues that the headline tester solved went from 65% to 67%; other clues that the headline tester missed went from 32% to 29%.
 
-## Final puzzle 1, news of 2026-12-31
+## Final puzzle 1, news of 2026-12-20
+
+| Persona | Predicted | Solved | Gave up |
+|---|---|---|---|
+| sports fan | 5.4 | 6 | no |
+| entertainment fan | 5.2 | 5 | no |
+| current affairs fan | 5.1 | 5 | no |
+
+## Final puzzle 2, news of 2026-12-31
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
@@ -58,7 +66,7 @@ What changed: Estimated solve rates: clues from the fan's own topic went from 82
 | entertainment fan | 5.6 | 7 | no |
 | current affairs fan | 5.4 | 8 | no |
 
-## Final puzzle 2, news of 2027-01-01
+## Final puzzle 3, news of 2027-01-01
 
 | Persona | Predicted | Solved | Gave up |
 |---|---|---|---|
