@@ -110,6 +110,18 @@ this by playing the puzzles. So the creator now prefers everyday words, never us
 abbreviation, and writes an easy hint with every clue. Only human players see the hints. We tried
 the new rules on the news of 21 to 24 December, which are also test days.
 
+## Play the final puzzles
+
+This is an extra. It opens the 3 final puzzles as a game in your browser:
+
+```
+uv run run.py play
+```
+
+It needs no keys and asks no AI. You can read the news first, like the personas do. Turn the round
+knob for the next puzzle. The Hint key gives an easier clue, then the first letter, then a link to
+the story. At the end you see your score next to the scores of the personas.
+
 ## Check a puzzle
 
 `check_puzzle.py` checks a puzzle file and needs only Python:

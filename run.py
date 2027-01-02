@@ -6,10 +6,11 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from functools import partial
 from pathlib import Path
-from typing import assert_never
+from typing import Literal, assert_never
 
 from crossword.ai_client import AIClient, AIRequestError, AIService
 from crossword.creator.grid import GridNotFoundError
+from crossword.game_server import play_game
 from crossword.loop.evaluation import evaluate_learning
 from crossword.loop.rounds import RoundsError, Run, run_final_puzzles, run_learning_rounds
 from crossword.news import NewsError, load_daily_news
@@ -27,6 +28,7 @@ class Command(StrEnum):
     LEARN = "learn"
     FINAL = "final"
     EVALUATE = "evaluate"
+    PLAY = "play"
 
 
 class SettingsError(Exception):
@@ -38,7 +40,10 @@ def main(arguments: Sequence[str], environment: Mapping[str, str], project: Path
     parser.add_argument("command", type=Command, choices=list(Command))
     command = parser.parse_args(arguments).command
     try:
-        _run_command(command, _set_up(environment, project))
+        if command is Command.PLAY:
+            play_game(project)
+        else:
+            _run_command(command, _set_up(environment, project))
     except (
         SettingsError,
         NewsError,
@@ -60,7 +65,9 @@ def _end_with(message: str, code: int) -> int:
     return code
 
 
-def _run_command(command: Command, run: Run) -> None:
+def _run_command(
+    command: Literal[Command.LEARN, Command.FINAL, Command.EVALUATE], run: Run
+) -> None:
     match command:
         case Command.LEARN:
             run_learning_rounds(LEARNING_DATES, run)
